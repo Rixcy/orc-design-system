@@ -30,8 +30,8 @@ values around.
   (`.orc-prose`, the Markdown typography block).
 - **Fonts** — opt-in Inter (body) and JetBrains Mono (code); the platform sans
   and mono stacks are the default so nothing is required.
-- **Preflight & assets** — the theme preflight snippet plus the packaged Orc
-  marks (`orc-logo.svg`, `orc-icon.svg`).
+- **Preflight & assets** — the theme preflight snippet plus the packaged 3D Orc
+  icon (`orc-icon.png`).
 
 ## Install
 
@@ -137,7 +137,7 @@ The **code** — tokens, components, styles, and scripts — is [MIT](LICENSE). 
 it, ship it, sell it; keep the copyright notice.
 
 The **marks are not**. The Orc name and the emblem, icon, and lockup artwork
-(`orc-logo.svg`, `orc-icon.svg`, `orc-design-system-logo.svg`) are reserved — no
+(`orc-icon.png`, `orc-mark.png`, `orc-design-system-logo.svg`) are reserved — no
 trademark or brand licence is granted here. Build on the system, but use your own
 identity. See [`src/assets/ASSETS.md`](src/assets/ASSETS.md) for their provenance.
 

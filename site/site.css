@@ -83,7 +83,7 @@ kbd {
 
 /* ---- navbar ---- */
 
-/* The brand lockup is <orc-logomark> now — it inlines the emblem and colours
+/* The brand lockup is <orc-logomark> now — it carries the 3D icon and colours
    the wordmark through the same tokens, so the page needs no .brand* CSS. */
 
 orc-navbar nav {
@@ -470,19 +470,10 @@ footer {
   font-size: 12px;
 }
 
+/* The footer wears the packaged lockup; its wordmark inherits the footer's
+   own muted-strong text colour. */
 .footer-logo {
-  width: 132px;
-  height: auto;
-}
-
-/* Wordmark reads on both themes: the slash rides the theme-adaptive green
-   token, "orc" inherits the footer's own muted-strong text colour. */
-.footer-logo-slash {
-  fill: var(--orc-green);
-}
-
-.footer-logo-word {
-  fill: currentColor;
+  --orc-heading: currentColor;
 }
 
 /* ---- responsive ---- */
