@@ -50,8 +50,7 @@
     "./scrollbar.css": "./dist/scrollbar.css",
     "./typography.css": "./dist/typography.css",
     "./preflight.js": "./dist/preflight.js",
-    "./assets/orc-logo.svg": "./dist/assets/orc-logo.svg",
-    "./assets/orc-icon.svg": "./dist/assets/orc-icon.svg",
+    "./assets/orc-icon.png": "./dist/assets/orc-icon.png",
     "./fonts/inter-latin-wght-normal.woff2": "./dist/fonts/inter-latin-wght-normal.woff2",
     "./fonts/jetbrains-mono-latin-wght-normal.woff2": "./dist/fonts/jetbrains-mono-latin-wght-normal.woff2"
   },

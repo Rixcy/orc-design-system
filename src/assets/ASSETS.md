@@ -1,29 +1,28 @@
 # Asset provenance
 
-The Orc marks are exact copies from the swamp-identity authority:
+The Orc icon is the 3D icon from the Orc repository:
 
 - Repository: `https://github.com/Rixcy/orc`
-- Commit: `d6c5b8279668ca215114f0e662150c58e4bdc38b`
-- `orc-logo.svg` source: `assets/orc-logo.svg`; SHA-256: `c37fcee66cfef7a827005213c56f330927f218f447a9f45196a0bf86b1ec0796`
-- `orc-icon.svg` source: `assets/orc-icon.svg`; SHA-256: `1c8baf6bace1e6ec2b615caa9568ead402327b3728423aa1e19075580a27a920`
+- Commit: `0c00aa8ac1d326eb85a5188f8ea6d8539703fc20`
+- Source: `assets/orc-desktop-icon-1024.png`; SHA-256: `0805fd25a6fedaa24cb22481f5814321de84fa2e750d162c4ec75f996e2bd59e`
+- `orc-icon.png`: the source cropped to its 830px centre (the tile without the
+  macOS icon-grid margin) and resized to 512px. Exported by the package.
+- `orc-mark.png`: the same crop at 96px. `<orc-logomark>` inlines it as a data
+  URI, and the landing site's confetti throws it.
 
-The landing site footer (`site/index.html`) inlines a first-party lockup that
-reuses this emblem geometry (unchanged) but recolours the `/orc` wordmark
-through theme tokens (`--orc-green` for the slash, footer text colour for
-`orc`) so it reads on both the light and dark footer. The vendored
-`orc-logo.svg` targets a light card and is left untouched.
+The old flat green emblem (`orc-logo.svg`, `orc-icon.svg`, `orc-emblem.svg`) is
+retired; nothing in this repository draws it.
 
 `orc-design-system-logo.svg` is a first-party project mascot lockup for this
-repo's README. It reuses the canonical emblem geometry from `orc-logo.svg`
-(unchanged) and adds the `DESIGN SYSTEM` wordmark and a neutral swamp swatch
-ramp closing on the interaction accent. Its swatch fills use the day-palette
-neutral scale plus `--orc-accent` as artwork; like the other marks, they do not
-define interface token meaning.
+repo's README. It embeds the 3D icon at 192px beside the `DESIGN SYSTEM`
+wordmark and a neutral swamp swatch ramp closing on the interaction accent. Its
+swatch fills use the day-palette neutral scale plus `--orc-accent` as artwork;
+like the other marks, they do not define interface token meaning.
 
 `.github/social-preview.png` is the repository's GitHub social card (1280×640,
 the size GitHub asks for). It is first-party and generated, never hand-edited:
 `scripts/render-social-preview.mjs` (`bun run social-preview`) inlines
-`orc-emblem.svg` unchanged, reads every colour from `src/theme/orc-tokens.json`,
+`orc-icon.png`, reads every colour from `src/theme/orc-tokens.json`,
 embeds the vendored Inter and JetBrains Mono faces, and screenshots the result
 through the existing `playwright` devDependency — so the card cannot drift from
 the night palette, and rendering fetches nothing over the network (an installed

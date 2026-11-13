@@ -51,9 +51,10 @@ describe("orc-logomark", () => {
     expect(mount({ size: "xl" }).getAttribute("size")).toBe("md");
   });
 
-  it("hides the emblem from assistive technology", () => {
-    const svg = mount().shadowRoot?.querySelector("svg");
-    expect(svg?.getAttribute("aria-hidden")).toBe("true");
-    expect(svg?.getAttribute("focusable")).toBe("false");
+  it("shows the 3D icon, hidden from assistive technology", () => {
+    const icon = mount().shadowRoot?.querySelector("img.mark");
+    expect(icon?.getAttribute("src")).toMatch(/^data:image\/png;base64,/);
+    expect(icon?.getAttribute("alt")).toBe("");
+    expect(mount().shadowRoot?.querySelector("svg")).toBeNull();
   });
 });

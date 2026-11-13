@@ -1,17 +1,17 @@
-import emblemUrl from "../src/assets/orc-emblem.svg?url";
+import emblemUrl from "../src/assets/orc-mark.png?url";
 
-// A click's worth of celebration: orc emblems thrown out of a button, arced
+// A click's worth of celebration: Orc icons thrown out of a button, arced
 // down, then dropped on the floor. ponytail: Web Animations API and a
 // throwaway layer per burst — no library, no canvas, no state to reconcile.
 const PIECES = 24;
 const DURATION = 1100;
-// Big enough that the mark still reads as an orc head in flight.
+// Big enough that the icon still reads as an orc in flight.
 const SIZE = 28;
 // Longest possible piece (DURATION × 1.25) plus a beat.
 const LIFETIME = DURATION * 1.25 + 100;
 
 /**
- * Spray orc emblems out of `origin`. Silent under `prefers-reduced-motion`
+ * Spray Orc icons out of `origin`. Silent under `prefers-reduced-motion`
  * and wherever the Web Animations API is unavailable.
  */
 export function burstConfetti(origin: Element): void {
