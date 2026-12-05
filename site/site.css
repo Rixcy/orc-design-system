@@ -211,6 +211,7 @@ pre, code {
 #catalogue .row > a { font: var(--orc-type-mono); }
 #example, .sample { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .sample { width: min(100%, 640px); justify-content: end; }
+.sample output { order: -1; }
 :is(#example, .sample) > :is(orc-input, orc-textarea, orc-select, orc-navbar, orc-tabs, orc-combobox) {
   width: 100%;
   min-width: min(320px, 100%);
@@ -260,6 +261,7 @@ pre, code {
   nav { font-size: 13px; }
   .reference h2 { font-size: 30px; }
   .sample { width: 100%; justify-content: start; }
+  .sample output { order: 0; }
   .palette { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 480px) {
