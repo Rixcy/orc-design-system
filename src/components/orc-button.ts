@@ -150,6 +150,10 @@ export class OrcButton extends HTMLElementBase {
     this.toggleAttribute("disabled", Boolean(next));
   }
 
+  focus(options?: FocusOptions): void {
+    this.button?.focus(options);
+  }
+
   private get button(): HTMLButtonElement | null {
     return this.shadowRoot?.querySelector("button") ?? null;
   }
