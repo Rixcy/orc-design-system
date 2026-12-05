@@ -72,8 +72,8 @@ the six `*-text` roles, `accent-strong`, `control-border`, and the three
 
 ## Brand assets
 
-The package exports `assets/orc-logo.svg` and `assets/orc-icon.svg`. Their
-first-party artwork may compose palette colors, but embedded artwork colors do
+The package exports `assets/orc-icon.png`, the 3D Orc icon (512px). Its
+first-party artwork may compose palette colors, but its colors do
 not create additional UI token meanings.
 
 ## Adoption

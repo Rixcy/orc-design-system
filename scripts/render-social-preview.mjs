@@ -1,6 +1,6 @@
 // Renders .github/social-preview.png — the 1280x640 card GitHub shows when the
 // repository is linked anywhere. Colors come from src/theme/orc-tokens.json and
-// the mascot geometry is inlined from src/assets/orc-emblem.svg, so the card
+// the mascot is the packaged 3D icon, src/assets/orc-icon.png, so the card
 // cannot drift from the palette or fork the mark. Regenerate with
 // `bun run social-preview`.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -15,12 +15,8 @@ const HEIGHT = 640;
 
 const { night } = JSON.parse(await readFile(resolve(root, 'src/theme/orc-tokens.json'), 'utf8'));
 
-// The emblem is used unchanged; only the outer <svg> attributes are replaced so
-// it can be sized by CSS (see src/assets/ASSETS.md).
-const emblem = (await readFile(resolve(root, 'src/assets/orc-emblem.svg'), 'utf8')).replace(
-  /^[\s\S]*?<svg[^>]*>/u,
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-84 -78 168 144" class="emblem" aria-hidden="true">',
-);
+const iconData = await readFile(resolve(root, 'src/assets/orc-icon.png'), 'base64');
+const emblem = `<img class="emblem" src="data:image/png;base64,${iconData}" alt="">`;
 
 const fontFace = async (family, file) => {
   const data = await readFile(resolve(root, 'src/assets/fonts', file), 'base64');

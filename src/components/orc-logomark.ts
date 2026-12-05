@@ -1,13 +1,14 @@
+import markUrl from "../assets/orc-mark.png?inline";
+
 const HTMLElementBase = (
   typeof HTMLElement === "undefined" ? class {} : HTMLElement
 ) as typeof HTMLElement;
 
-// The canonical Orc lockup: emblem, the `/orc` wordmark, then an optional
-// product word. The emblem geometry is the vendored mark from
-// src/assets/orc-emblem.svg, inlined so the element carries no external asset
-// reference (a background url() would not resolve for package consumers). Its
-// artwork colours stay first-party per src/assets/ASSETS.md; the wordmark is
-// theme-token coloured so it reads on light and dark surfaces alike.
+// The canonical Orc lockup: the 3D Orc icon, the `/orc` wordmark, then an
+// optional product word. The icon is src/assets/orc-mark.png inlined as a data
+// URI, so the element carries no asset URL a package consumer would have to
+// resolve. The wordmark is theme-token coloured so it reads on light and dark
+// surfaces alike.
 const template = `
   <style>
     :host {
@@ -33,6 +34,7 @@ const template = `
     }
 
     .mark {
+      display: block;
       width: 2em;
       height: 2em;
       flex: none;
@@ -53,27 +55,7 @@ const template = `
       display: none;
     }
   </style>
-  <svg class="mark" viewBox="-84 -78 168 144" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#9dc76b"/>
-        <stop offset="1" stop-color="#53743a"/>
-      </linearGradient>
-    </defs>
-    <path d="M-52 -14 L-78 -34 L-58 2 Z" fill="#53743a"/>
-    <path d="M52 -14 L78 -34 L58 2 Z" fill="#53743a"/>
-    <path d="M-54 -18 C-54 -52 -30 -64 0 -64 C30 -64 54 -52 54 -18 C54 10 40 30 26 40 C14 49 10 52 0 52 C-10 52 -14 49 -26 40 C-40 30 -54 10 -54 -18 Z" fill="url(#skin)" stroke="#202722" stroke-width="4"/>
-    <path d="M-40 -24 L-8 -14 L-8 -4 L-42 -12 Z" fill="#202722"/>
-    <path d="M40 -24 L8 -14 L8 -4 L42 -12 Z" fill="#202722"/>
-    <circle cx="-24" cy="0" r="6.5" fill="#eceeec"/>
-    <circle cx="24" cy="0" r="6.5" fill="#eceeec"/>
-    <circle cx="-23" cy="1" r="3" fill="#16181b"/>
-    <circle cx="25" cy="1" r="3" fill="#16181b"/>
-    <path d="M0 8 L-9 24 L9 24 Z" fill="#202722"/>
-    <path d="M-16 36 Q0 44 16 36" fill="none" stroke="#202722" stroke-width="4" stroke-linecap="round"/>
-    <path d="M-16 40 L-22 14 L-9 36 Z" fill="#eceeec" stroke="#202722" stroke-width="2.5" stroke-linejoin="round"/>
-    <path d="M16 40 L22 14 L9 36 Z" fill="#eceeec" stroke="#202722" stroke-width="2.5" stroke-linejoin="round"/>
-  </svg>
+  <img class="mark" src="${markUrl}" alt="" draggable="false">
   <span class="word" translate="no"><span class="slash">/</span>orc <span class="product"></span></span>
 `;
 
@@ -109,8 +91,8 @@ export class OrcLogomark extends HTMLElementBase {
     const size = this.getAttribute("size");
     if (size !== null && !SIZES.has(size)) this.setAttribute("size", "md");
     const product = this.shadowRoot?.querySelector<HTMLElement>(".product");
-    // The lockup's visible text is its accessible name — the emblem is
-    // aria-hidden, so nothing announces twice.
+    // The lockup's visible text is its accessible name — the icon has empty
+    // alt text, so nothing announces twice.
     if (product) product.textContent = this.getAttribute("product")?.trim() ?? "";
   }
 }

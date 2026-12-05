@@ -16,7 +16,7 @@ interface MenuArgs {
 
 function item(
   label: string,
-  role: "menuitem" | "menuitemradio" = "menuitem",
+  role: "menuitem" | "menuitemradio" | "menuitemcheckbox" = "menuitem",
 ): HTMLButtonElement {
   const button = document.createElement("button");
   button.type = "button";
@@ -123,6 +123,34 @@ export const KeyboardNavigation = meta.story({
     await expect(document.activeElement).toBe(last);
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(menu.trigger).toHaveAttribute("aria-expanded", "false"));
+    await expect(menu.shadowRoot?.activeElement).toBe(menu.trigger);
+  },
+});
+
+export const CheckedItems = meta.story({
+  render: (args: MenuArgs) => {
+    const radio = item("All runs ✓", "menuitemradio");
+    const checkbox = item("Show details", "menuitemcheckbox");
+    radio.setAttribute("aria-checked", "true");
+    checkbox.setAttribute("aria-checked", "true");
+    return renderMenu(args, [item("Refresh"), radio, checkbox]);
+  },
+  play: async ({ canvasElement }) => {
+    const menu = getMenu(canvasElement);
+    menu.trigger!.focus();
+    await userEvent.keyboard("{ArrowDown}");
+    const checked = menu.querySelectorAll<HTMLElement>('[aria-checked="true"]');
+    await expect(checked).toHaveLength(2);
+    for (const option of checked) {
+      const style = getComputedStyle(option);
+      await expect(style.borderInlineStartWidth).toBe("0px");
+      await expect(style.backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
+      await expect(style.fontWeight).toBe("600");
+      await userEvent.keyboard("{ArrowDown}");
+      await expect(document.activeElement).toBe(option);
+      await expect(style.outlineStyle).not.toBe("none");
+    }
+    await userEvent.keyboard("{Escape}");
     await expect(menu.shadowRoot?.activeElement).toBe(menu.trigger);
   },
 });
