@@ -25,483 +25,242 @@
   --orc-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
 body {
   margin: 0;
   background: var(--orc-bg);
   color: var(--orc-text);
-  font: var(--orc-type-body, 400 14px/1.6 var(--orc-font-sans, Inter, sans-serif));
-  font-family: var(--orc-font-sans, Inter, ui-sans-serif, system-ui, sans-serif);
+  font: var(--orc-type-body);
 }
-
-a {
-  color: var(--orc-green-text, var(--orc-green));
-}
-
-code,
-kbd {
-  font-family: var(--orc-font-mono, "JetBrains Mono", ui-monospace, monospace);
-  font-size: 0.92em;
-  background: var(--orc-chip);
-  border-radius: 4px;
-  padding: 0.1em 0.35em;
-}
-
-/* ---- skip link ---- */
-
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 0;
-  z-index: 10;
-  padding: 8px 14px;
-  background: var(--orc-panel);
-  color: var(--orc-heading);
-  border: 1px solid var(--orc-border);
-  border-radius: var(--orc-radius-md, 8px);
-  font-weight: 600;
+h1, h2, h3, p, pre { margin: 0; }
+h1, h2, h3, strong { color: var(--orc-heading); }
+button, a {
+  background: none;
+  color: inherit;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
   text-decoration: none;
+  padding: 0;
 }
-
-.skip-link:focus-visible {
-  left: 8px;
-  top: 8px;
-}
-
-/* ---- navbar ---- */
-
-/* The brand lockup is <orc-logomark> now — it inlines the emblem and colours
-   the wordmark through the same tokens, so the page needs no .brand* CSS. */
-
-orc-navbar nav {
-  display: flex;
-  gap: var(--orc-space-3, 0.75rem);
-}
-
-orc-navbar nav a {
-  color: var(--orc-text);
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 600;
-  /* Top padding absorbs the 2px hover underline so the label stays centred. */
-  padding: calc(0.25rem + 2px) 0.1rem 0.25rem;
-  border-bottom: 2px solid transparent;
-}
-
-orc-navbar nav a:hover {
-  color: var(--orc-green-text, var(--orc-green));
-  border-bottom-color: currentColor;
-}
-
-/* ---- hero ---- */
-
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
-  gap: var(--orc-space-5, 2rem);
-  align-items: center;
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: clamp(3rem, 8vw, 6rem) var(--orc-space-4, 1.25rem) clamp(2rem, 5vw, 4rem);
-}
-
-.hero h1 {
-  margin: 0 0 var(--orc-space-3, 0.75rem);
-  color: var(--orc-heading);
-  font-size: clamp(2rem, 5vw, 3.4rem);
-  line-height: 1.06;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-
-.hero-lede {
-  max-width: 44ch;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--orc-text);
-}
-
-.hero-actions {
-  display: flex;
-  gap: var(--orc-space-2, 0.5rem);
-  margin-top: var(--orc-space-4, 1.25rem);
-}
-
-/* Hero CTAs are real links (navigation semantics) styled in orc-button's
-   vocabulary. */
-.cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: var(--orc-space-2, 0.5rem) var(--orc-space-3, 0.75rem);
-  border-radius: var(--orc-radius-md, 8px);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.25;
-  text-decoration: none;
-  border: 1px solid transparent;
-  transition: background-color 120ms ease, border-color 120ms ease;
-}
-
-.cta:focus-visible {
+a:hover { text-decoration: underline; text-underline-offset: 4px; }
+:focus-visible {
   outline: var(--orc-focus-ring, 1px solid var(--orc-accent));
   outline-offset: var(--orc-focus-offset, 3px);
 }
-
-.cta-primary {
-  background: var(--orc-green);
-  border-color: var(--orc-green);
-  color: var(--orc-panel);
+.skip {
+  position: absolute;
+  inset: 8px auto auto 8px;
+  z-index: 1;
+  padding: 10px;
+  background: var(--orc-panel);
 }
-
-.cta-primary:hover {
-  background: color-mix(in srgb, var(--orc-green) 86%, var(--orc-heading));
-  border-color: color-mix(in srgb, var(--orc-green) 86%, var(--orc-heading));
+.skip:not(:focus) { clip-path: inset(50%); }
+svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
 }
-
-/* Mirrors orc-button's ghost variant so the hero CTAs stay in step with it. */
-.cta-ghost {
-  border-color: var(--orc-control-border, var(--orc-border));
-  color: var(--orc-heading);
-  background: color-mix(in srgb, var(--orc-text) 6%, transparent);
-}
-
-.cta-ghost:hover {
-  background: color-mix(in srgb, var(--orc-green) 12%, transparent);
-  border-color: var(--orc-green);
-  color: var(--orc-green-text, var(--orc-green));
-}
-
-.cta-ghost:active {
-  background: color-mix(in srgb, var(--orc-green) 20%, transparent);
-  border-color: var(--orc-green);
-}
-
-/* In the navbar the CTA stands next to <orc-theme-toggle>, whose control is
-   2.25rem square — match that box so the two hover fills line up, and match
-   the tap behaviour the toggle and the navbar's own links already set. */
-.nav-cta {
-  block-size: 2.25rem;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* Storybook's mark carries its own brand pink (ASSETS.md: artwork colour, not
-   an interface token). Sized off the label so it scales with the type. */
-.nav-cta-mark {
-  block-size: 1em;
-  inline-size: auto;
-  flex: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cta {
-    transition: none;
-  }
-}
-
-.composer-footer {
+.masthead, nav, .brand, #theme, .row, .pane-header, .utilities, .type-row {
   display: flex;
   align-items: center;
-  gap: var(--orc-space-2, 0.5rem);
-  width: 100%;
-}
-
-.composer-hint {
-  flex: 1;
-  font-size: 11px;
-  color: var(--orc-muted-strong, var(--orc-muted));
-}
-
-/* ---- sections ---- */
-
-main {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 0 var(--orc-space-4, 1.25rem);
-}
-
-section {
-  padding: clamp(2.5rem, 6vw, 4.5rem) 0 1rem;
-  border-top: 1px solid var(--orc-border);
-}
-
-h2 {
-  margin: 0 0 var(--orc-space-2, 0.5rem);
-  color: var(--orc-heading);
-  font-size: 1.55rem;
-  letter-spacing: -0.01em;
-}
-
-h3 {
-  margin: var(--orc-space-5, 2rem) 0 var(--orc-space-2, 0.5rem);
-  color: var(--orc-heading);
-  font-size: 1.02rem;
-}
-
-.section-lede {
-  margin: 0 0 var(--orc-space-4, 1.25rem);
-  max-width: 60ch;
-  color: var(--orc-text);
-}
-
-/* ---- palette ---- */
-
-.palette {
-  display: grid;
-  /* 16 tokens: exact column counts so no filler cells show through. */
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--orc-border);
-  border: 1px solid var(--orc-border);
-  border-radius: var(--orc-radius-md, 8px);
-  overflow: hidden;
-}
-
-.swatch {
-  min-height: 72px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 2px;
-  padding: 8px;
-  background: var(--swatch);
-}
-
-.swatch-name,
-.swatch-hex {
-  font-family: var(--orc-font-mono, monospace);
-  font-size: 10.5px;
-  line-height: 1.3;
-  background: var(--orc-panel);
-  color: var(--orc-heading);
-  border-radius: 3px;
-  padding: 1px 5px;
-  align-self: flex-start;
-}
-
-/* ---- type specimen ---- */
-
-.type-specimen {
-  border: 1px solid var(--orc-border);
-  border-radius: var(--orc-radius-md, 8px);
-  overflow: hidden;
-}
-
-/* One row per role: the sample rendered in its own style on the left, its
-   live spec (weight · size/line-height · family) as a quiet mono annotation
-   on the right — the type equivalent of the palette's name + hex swatch. */
-.type-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  column-gap: var(--orc-space-4, 1.25rem);
-  padding: var(--orc-space-3, 0.75rem) var(--orc-space-4, 1.25rem);
-}
-
-.type-row + .type-row {
-  border-top: 1px solid color-mix(in srgb, var(--orc-border) 55%, transparent);
-}
-
-.type-row p {
-  margin: 0;
-  min-width: 0;
-}
-
-.type-spec {
-  justify-self: end;
-  font-family: var(--orc-font-mono, monospace);
-  font-size: 11px;
-  line-height: 1.4;
-  /* --orc-text (not --orc-muted): these are informational measurements, so
-     they must clear the 4.5:1 body-text floor; size + mono keep them quiet. */
-  color: var(--orc-text);
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-@media (max-width: 520px) {
-  .type-row {
-    grid-template-columns: 1fr;
-    row-gap: 4px;
-  }
-
-  .type-spec {
-    justify-self: start;
-  }
-}
-
-/* ---- component demos ---- */
-
-.demo {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: var(--orc-space-4, 1.25rem) var(--orc-space-5, 2rem);
-  padding: var(--orc-space-5, 2rem) 0;
-}
-
-.demo + .demo {
-  border-top: 1px solid
-    color-mix(in srgb, var(--orc-border) 55%, transparent);
-}
-
-.demo-head h3 {
-  margin-top: 0;
-}
-
-.demo-head p {
-  margin: 0;
-  color: var(--orc-text);
-  max-width: 38ch;
-}
-
-.demo-stage {
-  display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: var(--orc-space-2, 0.5rem);
-  border: 1px solid var(--orc-border);
-  border-radius: var(--orc-radius-md, 8px);
+  gap: 22px;
+}
+.masthead, .row, .pane-header, .type-row { justify-content: space-between; }
+.masthead {
   background: var(--orc-panel);
-  padding: var(--orc-space-4, 1.25rem);
+  padding: 16px 4vw;
+  color: var(--orc-heading);
+  font-weight: 540;
+  border-bottom: 1px solid var(--orc-border);
 }
-
-.demo-stage-block {
-  display: block;
-}
-
-/* Block stages lose the flex gap, so stacked demos need their own rhythm. */
-.demo-stage-block > * + * {
-  margin-top: var(--orc-space-4, 1.25rem);
-}
-
-/* Lockups stack so the size ramp reads as a ramp, not a row of near-twins. */
-.demo-stage-marks {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--orc-space-4, 1.25rem);
-}
-
-.demo-stage :is(orc-textarea, orc-input) {
-  display: block;
-}
-
-/* Checkbox hosts are inline-flex, so a block stage would still run them into
-   one line and blur which label belongs to which box. flex keeps each box
-   beside its own label while the hosts stack. */
-.demo-stage-block > orc-checkbox {
-  display: flex;
-}
-
-.dot-row {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 12px;
-  color: var(--orc-muted-strong, var(--orc-muted));
-}
-
-.demo-code {
-  grid-column: 2;
-  margin: 0;
-  overflow-x: auto;
+.brand { font-size: 18px; color: var(--orc-text); gap: 10px; }
+.brand b { color: var(--orc-green-text); }
+#theme {
+  font-size: 13px;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--orc-radius-md);
   border: 1px solid var(--orc-border);
-  border-radius: var(--orc-radius-md, 8px);
-  background: var(--orc-code, var(--orc-panel));
-  padding: var(--orc-space-3, 0.75rem) var(--orc-space-4, 1.25rem);
 }
+#theme:hover, aside button:hover { background: var(--orc-button-hover); }
+#theme[data-theme=light] #moon, #theme[data-theme=dark] #sun { display: none; }
 
-.demo-code code {
-  background: none;
-  padding: 0;
-  font-size: 12.5px;
-  line-height: 1.6;
-}
-
-/* ---- utilities + consume ---- */
-
-.util-list {
-  margin: 0;
-  padding-left: 1.2rem;
+.workbench {
   display: grid;
-  gap: var(--orc-space-2, 0.5rem);
-  max-width: 62ch;
+  grid-template-columns: 232px minmax(0, 1fr) max(440px, 33.33%);
+  border-bottom: 1px solid var(--orc-border);
 }
-
-#consume orc-stepper {
-  display: block;
-  margin-bottom: var(--orc-space-3, 0.75rem);
+aside, .pane-header { background: var(--orc-panel); }
+aside { padding: 20px 16px; }
+aside h2 {
+  font: 600 13px/1.5 var(--orc-font-sans);
+  padding: 0 12px 5px;
+  color: var(--orc-muted-strong);
 }
-
-#consume .demo-code {
-  grid-column: auto;
-  margin-bottom: var(--orc-space-3, 0.75rem);
+aside h2:not(:first-child) { margin-top: 14px; }
+aside button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 4px 12px;
+  font: 450 13px/1.55 var(--orc-font-mono);
+  border-radius: var(--orc-radius-md);
 }
-
-#consume p {
-  max-width: 62ch;
+aside button[aria-pressed=true] {
+  color: var(--orc-green-text);
+  background: var(--orc-chip);
 }
-
-/* ---- footer ---- */
-
-footer {
-  border-top: 1px solid var(--orc-border);
-  margin-top: clamp(2rem, 5vw, 4rem);
-  padding: var(--orc-space-5, 2rem) var(--orc-space-4, 1.25rem) 3rem;
+aside button[aria-pressed=true]::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--orc-green);
+}
+.mobile-controls { display: none; }
+.workbench section {
   display: flex;
   flex-direction: column;
+  border-left: 1px solid var(--orc-border);
+}
+.pane-header {
+  min-height: 76px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--orc-border);
+}
+#preview .pane-header { background: var(--orc-bg); }
+h1 { font: var(--orc-type-display); line-height: 1.25; letter-spacing: -.03em; }
+.stage {
+  width: min(100%, 616px);
+  padding: 24px 28px;
+  margin: auto;
+}
+#run {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
   align-items: center;
-  gap: var(--orc-space-2, 0.5rem);
-  color: var(--orc-muted-strong, var(--orc-muted));
-  font-size: 12px;
+  gap: 22px 16px;
+  --orc-textarea-min-height: 102px;
+  --orc-textarea-font-size: 15px;
 }
-
-.footer-logo {
-  width: 132px;
-  height: auto;
+#run > :not(orc-input, orc-select) { grid-column: 1/-1; }
+#run orc-segmented { justify-self: start; }
+#run [slot=footer] { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+#run .actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
 }
-
-/* Wordmark reads on both themes: the slash rides the theme-adaptive green
-   token, "orc" inherits the footer's own muted-strong text colour. */
-.footer-logo-slash {
-  fill: var(--orc-green);
+output { font-size: 13px; color: var(--orc-muted-strong); margin-right: auto; }
+#source, .reference pre { background: var(--orc-code); }
+#source h2 { font: var(--orc-type-title); }
+pre, code {
+  font: var(--orc-type-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
-
-.footer-logo-word {
-  fill: currentColor;
+#source pre {
+  padding: 16px 12px;
+  margin-block: auto;
+  counter-reset: line;
 }
+#source code { line-height: 1.66; }
+.line {
+  display: block;
+  padding-left: 37px;
+  position: relative;
+}
+.line::before {
+  counter-increment: line;
+  content: counter(line);
+  position: absolute;
+  left: 0;
+  width: 22px;
+  text-align: right;
+  color: var(--orc-muted-strong);
+  user-select: none;
+}
+.highlight { background: var(--orc-accent-soft); }
+.tag { color: var(--orc-cyan-text); }
+.attribute { color: var(--orc-purple-text); }
+.value { color: var(--orc-green-text); }
 
-/* ---- responsive ---- */
+.reference {
+  width: min(1300px, 92vw);
+  margin: 0 auto;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--orc-border);
+}
+.reference h2 { font-size: 36px; letter-spacing: -.035em; }
+.reference a { display: inline-flex; align-items: center; gap: 8px; color: var(--orc-accent-text); }
+.row { margin-block: 14px; }
+#catalogue .row { padding-block: 12px; }
+#catalogue .row + .row, .type-row + .type-row { border-top: 1px solid var(--orc-border); }
+#catalogue .row > a { font: var(--orc-type-mono); }
+#example, .sample { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sample { max-width: min(100%, 640px); justify-content: end; }
+:is(#example, .sample) > :is(orc-input, orc-textarea, orc-select, orc-navbar, orc-tabs, orc-combobox) {
+  width: 100%;
+  min-width: min(320px, 100%);
+}
+.palette { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; }
+.palette > div {
+  background: var(--swatch);
+  padding: 14px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.palette span, .palette code {
+  font: var(--orc-type-mono);
+  color: var(--orc-heading);
+  background: var(--orc-panel);
+  padding: 1px 4px;
+}
+#foundations h3 { margin: 32px 0 10px; }
+.type-row { padding: 10px 0; }
+.type-spec { font: var(--orc-type-mono); color: var(--orc-muted-strong); }
+.reference pre { padding: 18px; border-radius: var(--orc-radius-md); }
 
+@media (max-width: 1200px) {
+  .workbench { grid-template-columns: 190px 1fr 37%; }
+  aside { padding-inline: 4px; }
+  .stage { padding: 22px; }
+  #source code { font-size: 11.5px; }
+}
+@media (max-width: 1100px) {
+  .workbench { display: block; }
+  aside { display: none; }
+  .mobile-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: var(--orc-panel); padding: 14px 4vw; }
+  #picker { width: min(100%, 280px); }
+  [role=tab] { padding: 10px 6px; }
+  [aria-selected=true] { color: var(--orc-green-text); text-decoration: underline; text-underline-offset: 5px; }
+  .workbench section { border: 0; border-top: 1px solid var(--orc-border); }
+  .pane-header { min-height: auto; padding: 18px 4vw; }
+  h1 { font-size: 22px; }
+  #run { gap: 16px; }
+  #source pre { width: min(100%, 620px); margin: auto; }
+  #source code { font-size: 12.5px; }
+  .palette { grid-template-columns: repeat(4, 1fr); }
+}
 @media (max-width: 760px) {
-  .hero,
-  .demo {
-    grid-template-columns: 1fr;
-  }
-
-  .palette {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .demo-code {
-    grid-column: auto;
-  }
-
-  orc-navbar nav {
-    flex-wrap: wrap;
-  }
+  .masthead, nav, .row, .type-row { gap: 12px; }
+  nav { font-size: 13px; }
+  .reference h2 { font-size: 30px; }
+  .sample { width: 100%; justify-content: start; }
+  .palette { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  #picker { width: 100%; }
+  #run { grid-template-columns: 1fr; }
+  .stage { padding: 18px 4vw; }
 }
