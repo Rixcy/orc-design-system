@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/web-components-vite";
 import { expect, userEvent } from "storybook/test";
 
+import preview from "../../.storybook/preview";
 import { defineOrcElements } from "../define";
 
 defineOrcElements();
@@ -42,7 +42,7 @@ function getTextarea(
   return textarea;
 }
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Textarea",
   component: "orc-textarea",
   tags: ["autodocs", "test"],
@@ -60,13 +60,12 @@ const meta = {
     rows: { control: "number" },
     footer: { control: "text" },
   },
-  render: (args) => renderTextarea(args),
-} satisfies Meta<TextareaArgs>;
+  render: (args: TextareaArgs) => renderTextarea(args),
+});
 
 export default meta;
-type Story = StoryObj<TextareaArgs>;
 
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvasElement }) => {
     const field = canvasElement.querySelector("orc-textarea");
     const textarea = getTextarea(field);
@@ -79,11 +78,11 @@ export const Default: Story = {
       "Everything worked great.",
     );
   },
-};
+});
 
-export const Composer: Story = {
+export const Composer = meta.story({
   args: { label: "", footer: "Shift+Enter for a new line" },
-  render: (args) => {
+  render: (args: TextareaArgs) => {
     const surface = renderTextarea(args);
     // Documented at the width it ships at — the same 640px centred column
     // orc's new-conversation composer uses.
@@ -99,16 +98,16 @@ export const Composer: Story = {
     await expect(field?.shadowRoot?.querySelector("label")?.hidden).toBe(true);
     await expect(field?.shadowRoot?.querySelector("footer")?.hidden).toBe(false);
   },
-};
+});
 
-export const WithoutFooter: Story = {
+export const WithoutFooter = meta.story({
   play: async ({ canvasElement }) => {
     const field = canvasElement.querySelector("orc-textarea");
     await expect(field?.shadowRoot?.querySelector("footer")?.hidden).toBe(true);
   },
-};
+});
 
-export const Focused: Story = {
+export const Focused = meta.story({
   play: async ({ canvasElement }) => {
     // Focus is border-only however you reach the field: no outline from the
     // keyboard and none from a click — on the host as much as inside it, since
@@ -129,20 +128,20 @@ export const Focused: Story = {
     await expect(getComputedStyle(textarea).outlineStyle).toBe("none");
     await expect(getComputedStyle(field).outlineStyle).toBe("none");
   },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: { disabled: true },
   play: async ({ canvasElement }) => {
     const field = canvasElement.querySelector("orc-textarea");
     await expect(getTextarea(field)).toBeDisabled();
   },
-};
+});
 
-export const CustomRows: Story = {
+export const CustomRows = meta.story({
   args: { rows: 6 },
   play: async ({ canvasElement }) => {
     const field = canvasElement.querySelector("orc-textarea");
     await expect(getTextarea(field).rows).toBe(6);
   },
-};
+});

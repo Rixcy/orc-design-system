@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/web-components-vite";
 import { expect, userEvent, waitFor } from "storybook/test";
 
+import preview from "../../.storybook/preview";
 import { OrcButton } from "./orc-button";
 
 if (!customElements.get("orc-button")) {
@@ -31,7 +31,7 @@ function getButton(host: Element | null | undefined): HTMLButtonElement {
   return button;
 }
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Button",
   component: "orc-button",
   tags: ["autodocs", "test"],
@@ -49,13 +49,12 @@ const meta = {
     disabled: { control: "boolean" },
     type: { control: "radio", options: ["button", "submit"] },
   },
-  render: (args) => createButton(args),
-} satisfies Meta<ButtonArgs>;
+  render: (args: ButtonArgs) => createButton(args),
+});
 
 export default meta;
-type Story = StoryObj<ButtonArgs>;
 
-export const Primary: Story = {
+export const Primary = meta.story({
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-button");
     const button = getButton(host);
@@ -67,9 +66,9 @@ export const Primary: Story = {
     await userEvent.click(button);
     await waitFor(() => expect(clicks).toBe(1));
   },
-};
+});
 
-export const Ghost: Story = {
+export const Ghost = meta.story({
   args: {
     label: "Copy",
     variant: "ghost",
@@ -79,16 +78,16 @@ export const Ghost: Story = {
     await expect(host).toHaveAttribute("variant", "ghost");
     await expect(getButton(host)).toHaveAccessibleName("Copy");
   },
-};
+});
 
-export const Compact: Story = {
+export const Compact = meta.story({
   args: {
     label: "Copy",
     size: "compact",
   },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
     label: "Send",
     disabled: true,
@@ -103,9 +102,9 @@ export const Disabled: Story = {
     await userEvent.click(button, { pointerEventsCheck: 0 });
     await expect(clicks).toBe(0);
   },
-};
+});
 
-export const SubmitType: Story = {
+export const SubmitType = meta.story({
   args: {
     label: "Submit",
     type: "submit",
@@ -114,4 +113,4 @@ export const SubmitType: Story = {
     const host = canvasElement.querySelector("orc-button");
     await expect(getButton(host).type).toBe("submit");
   },
-};
+});

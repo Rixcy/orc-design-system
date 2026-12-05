@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/web-components-vite";
 import { expect, userEvent } from "storybook/test";
 
+import preview from "../../.storybook/preview";
 import { defineOrcElements } from "../define";
 import {
   createThemeController,
@@ -68,7 +68,7 @@ function surfaceWith(...children: HTMLElement[]): HTMLElement {
   return surface;
 }
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Theme Toggle",
   component: "orc-theme-toggle",
   tags: ["autodocs", "test"],
@@ -78,17 +78,16 @@ const meta = {
   argTypes: {
     label: { control: "text" },
   },
-  render: (args) => {
+  render: (args: ToggleArgs) => {
     useController();
     return surfaceWith(createToggle(args.label));
   },
-} satisfies Meta<ToggleArgs>;
+});
 
 export default meta;
-type Story = StoryObj<ToggleArgs>;
 
 /** Cycles system -> light -> dark -> system, the toggle's whole state machine. */
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvasElement }) => {
     const button = getButton(canvasElement.querySelector("orc-theme-toggle"));
     const steps: ThemeMode[] = ["system", "light", "dark", "system"];
@@ -101,10 +100,10 @@ export const Default: Story = {
       if (index < steps.length - 1) await userEvent.click(button);
     }
   },
-};
+});
 
-export const MultipleInstancesStayInSync: Story = {
-  render: (args) => {
+export const MultipleInstancesStayInSync = meta.story({
+  render: (args: ToggleArgs) => {
     useController();
     return surfaceWith(createToggle(`${args.label} A`), createToggle(`${args.label} B`));
   },
@@ -120,10 +119,10 @@ export const MultipleInstancesStayInSync: Story = {
     await expect(second).toHaveAccessibleName("Theme B: light — switch to dark");
     await expect(controller?.mode).toBe("light");
   },
-};
+});
 
-export const Disabled: Story = {
-  render: (args) => {
+export const Disabled = meta.story({
+  render: (args: ToggleArgs) => {
     useController();
     const toggle = createToggle(args.label);
     toggle.setAttribute("disabled", "");
@@ -132,4 +131,4 @@ export const Disabled: Story = {
   play: async ({ canvasElement }) => {
     await expect(getButton(canvasElement.querySelector("orc-theme-toggle"))).toBeDisabled();
   },
-};
+});
