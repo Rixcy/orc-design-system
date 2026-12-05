@@ -1,26 +1,10 @@
 <!doctype html>
-<!--
-THESIS: a design system that proves itself — every control on this page IS the
-system, live; it refuses the screenshot-grid landing every component library ships.
-OWN-WORLD: the orc swamp — slate-green canvas (#e3e5e4/#1a1c20), moss green
-primaries, tinted chips, 1px borders for depth (no shadows), Inter + JetBrains
-Mono, one animated artifact: the green conic beam.
-STORY: a developer arrives, recognizes orc's restrained field, watches the beam
-breathe, toggles the theme, prods real components, copies the import, leaves
-knowing consumption is one package away.
-FIRST VIEWPORT: navbar (live), display heading left with one-line offer, the
-composer right with its beam running — the system's signature
-artifact at full scale; primary action is the green send button inside it.
-FORM: single scrolling field guide, foundations before components, quickstart
-as a live stepper; chosen directly — surface sits inside the committed orc
-world, no concept tournament (direction settled at the Orc plan gate).
--->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Orc Design System — components that carry the swamp</title>
-    <link rel="icon" type="image/svg+xml" href="../src/assets/orc-icon.svg" />
+    <title>Orc Design System — Component workbench</title>
+    <link rel="icon" type="image/png" href="./orc-mark.png" />
     <meta
       name="description"
       content="Framework-neutral Web Components, tokens, and utilities extracted from orc. Zero dependencies, native-first accessibility."
@@ -38,104 +22,78 @@ world, no concept tournament (direction settled at the Orc plan gate).
     </script>
     <script type="module" src="./main.ts"></script>
   </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <orc-navbar brand-label="Orc Design System" home-href="#top">
-      <orc-logomark slot="brand" product="design-system"></orc-logomark>
-      <nav slot="nav" aria-label="Sections">
-        <a href="#foundations">Foundations</a>
+  <body id="top">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="masthead">
+      <a class="brand" href="#top" aria-label="Orc Design System home">
+        <img src="./orc-mark.png" alt="" width="36" height="36" />
+        <span><strong><b>/</b>orc</strong> design-system</span>
+      </a>
+      <nav aria-label="Sections">
         <a href="#components">Components</a>
+        <a href="#foundations">Foundations</a>
         <a href="#utilities">Utilities</a>
-        <a href="#consume">Consume</a>
+        <a href="#setup">Setup</a>
       </nav>
-      <a
-        class="cta cta-ghost nav-cta"
-        slot="actions"
-        href="https://storybook.orc.tools"
-        target="_blank"
-        rel="noopener"
-        translate="no"
-      >
-        <!-- Storybook's own mark, inlined from the storybookjs/brand icon (see
-             src/assets/ASSETS.md). Its pink is Storybook's brand artwork, not
-             an orc interface token — the button's own chrome stays on --orc-*
-             tokens like every other control in the bar. -->
-        <svg class="nav-cta-mark" viewBox="0 0 52 64" aria-hidden="true" focusable="false">
-          <defs>
-            <path
-              id="sb-book"
-              d="M1.94279175,57.1309472 L0.0022554267,5.95476663 C-0.0618328758,4.26461814 1.24754196,2.83223697 2.95307926,2.72673418 L46.9330824,0.00617628491 C48.6691159,-0.10121296 50.1644074,1.2046298 50.2729096,2.92285771 C50.2769973,2.98759391 50.2790429,3.05244063 50.2790429,3.11730315 L50.2790429,58.8828028 C50.2790429,60.6043831 48.8689636,62 47.1295431,62 C47.0824212,62 47.0353056,61.9989534 46.9882313,61.9968606 L4.94876437,60.1280997 C3.31149338,60.0553189 2.00425692,58.751918 1.94279175,57.1309472 Z"
-            />
-          </defs>
-          <g transform="translate(1,1)" fill-rule="nonzero">
-            <path
-              fill="#FF4785"
-              d="M50.2729096,2.92285771 C50.2769973,2.98759391 50.2790429,3.05244063 50.2790429,3.11730315 L50.2790429,58.8828028 C50.2790429,60.6043831 48.8689636,62 47.1295431,62 C47.0824212,62 47.0353056,61.9989534 46.9882313,61.9968606 L4.94876437,60.1280997 C3.31149338,60.0553189 2.00425692,58.751918 1.94279175,57.1309472 L0.0022554267,5.95476663 C-0.0618328758,4.26461814 1.24754196,2.83223697 2.95307926,2.72673418 L37.427,0.594 L37.1272753,7.62078766 C37.1238721,7.70179664 37.1419373,7.78178731 37.179031,7.85305525 L37.2223772,7.92113026 C37.3791917,8.12573637 37.6738999,8.16578288 37.880626,8.0105767 L40.6382617,5.94019678 L42.9673936,7.75618537 C43.0546693,7.82423279 43.1634862,7.85946584 43.2745216,7.85562813 C43.5338374,7.84666553 43.7367132,7.6313391 43.7276576,7.37468316 L43.467,0.22 L46.9330824,0.00617628491 C48.6691159,-0.10121296 50.1644074,1.2046298 50.2729096,2.92285771 Z"
-            />
-            <mask id="sb-mask" fill="#fff"><use href="#sb-book" /></mask>
-            <path
-              fill="#FFF"
-              mask="url(#sb-mask)"
-              d="M29.4029796,23.368648 C29.4029796,24.58142 37.6567008,24.00017 38.7646901,23.1482813 C38.7646901,14.8895929 34.2873503,10.5497821 26.0885852,10.5497821 C17.88982,10.5497821 13.2961856,14.9571143 13.2961856,21.5681161 C13.2961856,33.0822778 28.9959487,33.3026444 28.9959487,39.5830962 C28.9959487,41.3460299 28.1237396,42.3927719 26.2048797,42.3927719 C23.7045471,42.3927719 22.7160434,41.1289316 22.832338,36.8317805 C22.832338,35.8995698 13.2961856,35.6089448 13.0054493,36.8317805 C12.2651161,47.2453073 18.8201763,50.248968 26.3211742,50.248968 C33.5895831,50.248968 39.2880157,46.4144645 39.2880157,39.4729126 C39.2880157,27.132376 23.3556634,27.4629261 23.3556634,21.3477494 C23.3556634,18.8686237 25.2163761,18.5380737 26.3211742,18.5380737 C27.4841196,18.5380737 29.5774214,18.7409467 29.4029796,23.368648 Z"
-            />
-            <path
-              fill="#FFF"
-              mask="url(#sb-mask)"
-              d="M37.1272753,7.62078766 L37.4276823,0.591583333 L43.4674595,0.218291667 L43.7276576,7.37468316 C43.7367132,7.6313391 43.5338374,7.84666553 43.2745216,7.85562813 C43.1634862,7.85946584 43.0546693,7.82423279 42.9673936,7.75618537 L40.6382617,5.94019678 L37.880626,8.0105767 C37.6738999,8.16578288 37.3791917,8.12573637 37.2223772,7.92113026 C37.1563661,7.83500129 37.1227378,7.72879963 37.1272753,7.62078766 Z"
-            />
-          </g>
-        </svg>
-        Storybook</a
-      >
-      <orc-theme-toggle slot="actions"></orc-theme-toggle>
-    </orc-navbar>
-
-    <header class="hero" id="top">
-      <div class="hero-copy">
-        <h1>Components that carry the&nbsp;swamp.</h1>
-        <p class="hero-lede">
-          The interface language of <a href="https://github.com/Rixcy/orc">orc</a>,
-          extracted: framework-neutral Web Components, a sixteen-color day/night
-          palette, and native-first accessibility. Zero runtime dependencies.
-        </p>
-        <p class="hero-actions">
-          <a class="cta cta-primary" href="#components">Browse components</a>
-          <a
-            class="cta cta-ghost"
-            href="https://github.com/Rixcy/orc-design-system"
-            target="_blank"
-            rel="noopener"
-            >View on GitHub</a
-          >
-        </p>
-      </div>
-      <div class="hero-demo">
-        <orc-textarea
-          id="hero-field"
-          aria-label="Try the composer"
-          placeholder="Everything on this page is a live component, including this one."
-        >
-          <span slot="footer" class="composer-footer">
-            <orc-status-dot tone="green" label="System live"></orc-status-dot>
-            <span class="composer-hint">the beam is the focus cue</span>
-            <orc-button id="hero-send" size="compact">Send</orc-button>
-          </span>
-        </orc-textarea>
-      </div>
+      <nav aria-label="Resources">
+        <a href="https://github.com/Rixcy/orc-design-system">GitHub</a>
+        <a href="https://storybook.orc.tools">Storybook</a>
+        <button id="theme" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path id="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+            <path id="sun" d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/>
+          </svg>
+          <span></span>
+        </button>
+      </nav>
     </header>
 
     <main id="main">
-      <section id="foundations" aria-labelledby="foundations-h">
-        <h2 id="foundations-h">Foundations</h2>
-        <p class="section-lede">
-          Sixteen semantic colors per theme, rendered here straight from
-          <code>tokens.json</code>, so this page can't drift from the source.
-        </p>
-        <h3>Day</h3>
-        <div class="palette" data-palette="day"></div>
-        <h3>Night</h3>
-        <div class="palette" data-palette="night"></div>
+      <div class="workbench">
+        <aside aria-label="Element index"></aside>
+        <div class="mobile-controls">
+          <orc-select id="picker" aria-label="Element" searchable></orc-select>
+          <div role="tablist" aria-label="Workbench">
+            <button role="tab" id="preview-tab" aria-controls="preview">Preview</button>
+            <button role="tab" id="source-tab" aria-controls="source">Source</button>
+          </div>
+        </div>
+        <section id="preview" aria-labelledby="example-title">
+          <div class="pane-header"><h1 id="example-title"></h1></div>
+          <div id="run" class="stage"></div>
+          <div id="example" class="stage" hidden></div>
+        </section>
+        <section id="source" aria-labelledby="source-title">
+          <div class="pane-header">
+            <h2 id="source-title">HTML</h2>
+            <orc-copy-button variant="ghost" id="copy-source">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="8" y="8" width="13" height="13" rx="2"/>
+                <path d="M15 5V3H3v12h2"/>
+              </svg>
+              Copy
+            </orc-copy-button>
+          </div>
+          <pre><code></code></pre>
+        </section>
+      </div>
 
+      <section class="reference" id="components">
+        <div class="row">
+          <h2>Components</h2>
+          <a href="https://storybook.orc.tools">Browse all 21 in Storybook
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+        <div id="catalogue"></div>
+      </section>
+
+      <section class="reference" id="foundations">
+        <div class="row"><h2>Foundations</h2><a href="#setup">Use the tokens</a></div>
+        <div class="row"><strong>Night</strong><code>data-theme="dark"</code></div>
+        <div class="palette" data-palette="night"></div>
+        <div class="row"><strong>Day</strong><code>data-theme="light"</code></div>
+        <div class="palette" data-palette="day"></div>
         <h3>Type</h3>
         <!-- Each row's .type-spec is filled at runtime from the matching
              --orc-type-* custom property (see site/main.ts), so the specs
@@ -168,364 +126,28 @@ world, no concept tournament (direction settled at the Orc plan gate).
         </div>
       </section>
 
-      <section id="components" aria-labelledby="components-h">
-        <h2 id="components-h">Components</h2>
-        <p class="section-lede">
-          Live instances, not screenshots. Prod them. Each ships as a custom
-          element registered by <code>defineOrcElements()</code>.
-        </p>
-
-        <article class="demo" aria-labelledby="d-button">
-          <div class="demo-head">
-            <h3 id="d-button">Button</h3>
-            <p>Green is the primary action: orc's "more green" shift, ported.</p>
+      <section class="reference" id="utilities">
+        <h2>Utilities</h2>
+        <div class="row">
+          <p>Apply Orc’s type scale, Markdown styles and scrollbars.</p>
+          <div class="utilities">
+            <code>typography.css</code><code>prose.css</code><code>scrollbar.css</code>
           </div>
-          <div class="demo-stage">
-            <orc-button>Primary</orc-button>
-            <orc-button variant="ghost">Ghost</orc-button>
-            <orc-button size="compact">Compact</orc-button>
-            <orc-button disabled>Disabled</orc-button>
-          </div>
-          <pre class="demo-code"><code>&lt;orc-button&gt;Primary&lt;/orc-button&gt;
-&lt;orc-button variant="ghost"&gt;Ghost&lt;/orc-button&gt;</code></pre>
-        </article>
-
-        <article class="demo" aria-labelledby="d-logomark">
-          <div class="demo-head">
-            <h3 id="d-logomark">Logomark</h3>
-            <p>The lockup itself: emblem, the green slash, the product word. The navbar above is this component.</p>
-          </div>
-          <div class="demo-stage demo-stage-marks">
-            <orc-logomark size="sm" product="design-system"></orc-logomark>
-            <orc-logomark product="design-system"></orc-logomark>
-            <orc-logomark size="lg" product="design-system"></orc-logomark>
-            <orc-logomark size="lg"></orc-logomark>
-          </div>
-          <pre class="demo-code"><code>&lt;orc-logomark product="design-system"&gt;&lt;/orc-logomark&gt;
-&lt;orc-logomark size="lg"&gt;&lt;/orc-logomark&gt;</code></pre>
-        </article>
-
-        <article class="demo" aria-labelledby="d-fields">
-          <div class="demo-head">
-            <h3 id="d-fields">Fields</h3>
-            <p>One glowing surface, two shapes. Focus either one and the border goes moss — no ring, however you got there.</p>
-          </div>
-          <div class="demo-stage demo-stage-block">
-            <orc-input
-              label="Run name"
-              placeholder="add-token-export"
-            ></orc-input>
-            <orc-textarea
-              label="Release notes"
-              placeholder="Focus me. The border goes moss."
-            ></orc-textarea>
-          </div>
-          <pre class="demo-code"><code>&lt;orc-input label="Run name"&gt;&lt;/orc-input&gt;
-&lt;orc-textarea label="Release notes"&gt;&lt;/orc-textarea&gt;</code></pre>
-        </article>
-
-        <article class="demo" aria-labelledby="d-checkbox">
-          <div class="demo-head">
-            <h3 id="d-checkbox">Checkbox</h3>
-            <p>A native checkbox under Orc's chrome: checked, indeterminate, and disabled all reflect real DOM state.</p>
-          </div>
-          <div class="demo-stage demo-stage-block">
-            <orc-checkbox label="Send me updates"></orc-checkbox>
-            <orc-checkbox label="Auto-merge on green" checked></orc-checkbox>
-            <orc-checkbox label="Select all rows" indeterminate></orc-checkbox>
-            <orc-checkbox label="Requires admin" disabled></orc-checkbox>
-          </div>
-          <pre class="demo-code"><code>&lt;orc-checkbox label="Send me updates"&gt;&lt;/orc-checkbox&gt;
-&lt;orc-checkbox label="Auto-merge on green" checked&gt;&lt;/orc-checkbox&gt;
-&lt;orc-checkbox label="Select all rows" indeterminate&gt;&lt;/orc-checkbox&gt;
-&lt;orc-checkbox label="Requires admin" disabled&gt;&lt;/orc-checkbox&gt;</code></pre>
-        </article>
-
-        <article class="demo" aria-labelledby="d-select">
-          <div class="demo-head">
-            <h3 id="d-select">Select</h3>
-            <p>A light-DOM option list with a labelled trigger, native value holder, and full keyboard path.</p>
-          </div>
-          <div class="demo-stage demo-stage-block">
-            <orc-select label="Release channel">
-              <option value="stable" selected>Stable</option>
-              <option value="preview">Preview</option>
-              <option value="nightly">Nightly</option>
-            </orc-select>
-          </div>
-          <pre class="demo-code"><code>&lt;orc-select label="Release channel"&gt;
-  &lt;option value="stable" selected&gt;Stable&lt;/option&gt;
-  &lt;option value="preview"&gt;Preview&lt;/option&gt;
-  &lt;option value="nightly"&gt;Nightly&lt;/option&gt;
-&lt;/orc-select&gt;</code></pre>
-        </article>
-
-        <article class="demo" aria-labelledby="d-icon-button">
-          <div class="demo-head">
-            <h3 id="d-icon-button">Icon button</h3>
-            <p>Icon-only actions stay native: plain and ghost weights render as a button or link, each with its own name.</p>
-          </div>
-          <div class="demo-stage">
-            <orc-icon-button label="More actions">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <circle cx="5" cy="12" r="1.75" />
-                <circle cx="12" cy="12" r="1.75" />
-                <circle cx="19" cy="12" r="1.75" />
-              </svg>
-            </orc-icon-button>
-            <orc-icon-button label="Jump to install" variant="ghost" href="#consume">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </orc-icon-button>
-          </div>
-          <pre class="demo-code"><code>&lt;orc-icon-button label="More actions"&gt;
-  &lt;svg aria-hidden="true"&gt;…&lt;/svg&gt;
-&lt;/orc-icon-button&gt;
-&lt;orc-icon-button label="Jump to install" variant="ghost" href="#consume"&gt;
-  &lt;svg aria-hidden="true"&gt;…&lt;/svg&gt;
-&lt;/orc-icon-button&gt;</code></pre>
-        </article>
-
-        <article class="demo" aria-labelledby="d-copy-button">
-          <div class="demo-head">
-            <h3 id="d-copy-button">Copy button</h3>
-            <p>Clipboard success or failure replaces the label briefly and is announced in place.</p>
-          </div>
-          <div class="demo-stage">
-            <orc-copy-button
-              value="npm install @orc-tools/orc-design-system"
-              variant="ghost"
-            >Copy install command</orc-copy-button>
-          </div>
-          <pre class="demo-code"><code>&lt;orc-copy-button
-  value="npm install @orc-tools/orc-design-system"
-  variant="ghost"
-&gt;Copy install command&lt;/orc-copy-button&gt;</code></pre>
-        </article>
-
-        <article class="demo" aria-labelledby="d-chip">
-          <div class="demo-head">
-            <h3 id="d-chip">Chip &amp; status dot</h3>
-            <p>Run states as tinted pills; the dot pulses only when motion is welcome.</p>
-          </div>
-          <div class="demo-stage">
-            <orc-chip variant="green" dot>done</orc-chip>
-            <orc-chip variant="orange" dot>gate</orc-chip>
-            <orc-chip variant="accent" dot>working</orc-chip>
-            <orc-chip variant="purple" dot>merged</orc-chip>
-            <orc-chip variant="red" dot>escalated</orc-chip>
-            <orc-chip>neutral</orc-chip>
-            <span class="dot-row">
-              <orc-status-dot tone="green" pulse label="Build passing"></orc-status-dot>
-              <span>build passing</span>
-            </span>
-          </div>
-          <pre class="demo-code"><code>&lt;orc-chip variant="green" dot&gt;done&lt;/orc-chip&gt;
-&lt;orc-status-dot tone="green" pulse label="Build passing"&gt;&lt;/orc-status-dot&gt;</code></pre>
-        </article>
-
-        <article class="demo" aria-labelledby="d-callout">
-          <div class="demo-head">
-            <h3 id="d-callout">Callout</h3>
-            <p>Chip's colour recipe at panel scale, for the block a reader actually stops on.</p>
-          </div>
-          <div class="demo-stage demo-stage-block">
-            <orc-callout variant="orange" heading="Gate">Waiting on an approval before this run can proceed.</orc-callout>
-            <orc-callout variant="red" heading="Escalated">The last deploy failed and was rolled back.</orc-callout>
-            <orc-callout variant="neutral">No blockers on this run.</orc-callout>
-          </div>
-          <pre class="demo-code"><code>&lt;orc-callout variant="orange" heading="Gate"&gt;Waiting on an approval before this run can proceed.&lt;/orc-callout&gt;
-&lt;orc-callout variant="red" heading="Escalated"&gt;The last deploy failed and was rolled back.&lt;/orc-callout&gt;
-&lt;orc-callout variant="neutral"&gt;No blockers on this run.&lt;/orc-callout&gt;</code></pre>
-        </article>
-
-        <article class="demo" aria-labelledby="d-tabs">
-          <div class="demo-head">
-            <h3 id="d-tabs">Tabs</h3>
-            <p>WAI-ARIA APG behavior hand-rolled: roving tabindex, arrow keys, Home/End.</p>
-          </div>
-          <div class="demo-stage demo-stage-block">
-            <orc-tabs selected="0">
-              <div data-tab="Plan">The plan tab. Try ArrowRight.</div>
-              <div data-tab="Build">The build tab. Selection follows focus.</div>
-              <div data-tab="Review">The review tab. Underline, never color alone.</div>
-            </orc-tabs>
-          </div>
-          <pre class="demo-code"><code>&lt;orc-tabs selected="0"&gt;
-  &lt;div data-tab="Plan"&gt;…&lt;/div&gt;
-&lt;/orc-tabs&gt;</code></pre>
-        </article>
-
-        <article class="demo" aria-labelledby="d-segmented">
-          <div class="demo-head">
-            <h3 id="d-segmented">Segmented</h3>
-            <p>A radiogroup wearing a track: one choice, always visible, arrow keys included.</p>
-          </div>
-          <div class="demo-stage demo-stage-block">
-            <orc-segmented value="orc" label="Orc mode">
-              <button value="orc">/orc</button>
-              <button value="orc-quick">/orc-quick</button>
-            </orc-segmented>
-          </div>
-          <pre class="demo-code"><code>&lt;orc-segmented value="orc" label="Orc mode"&gt;
-  &lt;button value="orc"&gt;/orc&lt;/button&gt;
-&lt;/orc-segmented&gt;</code></pre>
-        </article>
-
-        <article class="demo" aria-labelledby="d-switch">
-          <div class="demo-head">
-            <h3 id="d-switch">Switch</h3>
-            <p>A real checkbox underneath: Space, label click and the switch role come from the platform. The thumb moves, so state is never color alone.</p>
-          </div>
-          <div class="demo-stage">
-            <orc-switch label="Auto-merge when green" checked></orc-switch>
-            <orc-switch label="Notify on escalation"></orc-switch>
-            <orc-switch label="Draft the PR body" disabled></orc-switch>
-          </div>
-          <pre class="demo-code"><code>&lt;orc-switch label="Auto-merge when green" checked&gt;&lt;/orc-switch&gt;</code></pre>
-        </article>
-
-        <article class="demo" aria-labelledby="d-stepper">
-          <div class="demo-head">
-            <h3 id="d-stepper">Stepper</h3>
-            <p>Phase pills with <code>aria-current</code> and a text affix for done. Never color alone.</p>
-          </div>
-          <div class="demo-stage demo-stage-block">
-            <orc-stepper steps="plan,build,review,qa,ship" current="review"></orc-stepper>
-          </div>
-          <pre class="demo-code"><code>&lt;orc-stepper steps="plan,build,review,qa,ship" current="review"&gt;&lt;/orc-stepper&gt;</code></pre>
-        </article>
-
-        <article class="demo" aria-labelledby="d-dialog">
-          <div class="demo-head">
-            <h3 id="d-dialog">Dialog</h3>
-            <p>Native <code>&lt;dialog&gt;</code> underneath: Esc, focus trap, and inert background come from the platform, not a dependency.</p>
-          </div>
-          <div class="demo-stage">
-            <orc-button id="open-dialog">Open dialog</orc-button>
-            <orc-dialog id="demo-dialog" heading="Native under the hood">
-              <p>
-                Focus is trapped here and returns to the trigger on close.
-                Press <kbd>Esc</kbd> or click the backdrop.
-              </p>
-              <span slot="footer">
-                <orc-button id="close-dialog" variant="ghost">Close</orc-button>
-              </span>
-            </orc-dialog>
-          </div>
-          <pre class="demo-code"><code>dialog.show();  // native showModal() underneath</code></pre>
-        </article>
+        </div>
       </section>
 
-      <section id="utilities" aria-labelledby="utilities-h">
-        <h2 id="utilities-h">Utilities</h2>
-        <p class="section-lede">
-          Opt-in CSS, exported from the package like everything else. This page
-          uses the first two.
-        </p>
-        <ul class="util-list">
-          <li>
-            <code>typography.css</code>: the six-role type scale above, as
-            <code>--orc-type-*</code> properties and <code>.orc-type-*</code> classes.
-          </li>
-          <li>
-            <code>scrollbar.css</code>: orc's bordered scrollbar; add
-            <code>.orc-scrollbar</code> to any scroll container.
-          </li>
-          <li>
-            <code>prose.css</code>: Markdown typography for headings, lists,
-            tables, code, and quotes inside <code>.orc-prose</code>.
-          </li>
-        </ul>
-      </section>
-
-      <section id="consume" aria-labelledby="consume-h">
-        <h2 id="consume-h">Consume</h2>
-        <orc-stepper steps="install,import,use" current="install"></orc-stepper>
-        <pre class="demo-code"><code>npm install @orc-tools/orc-design-system
-
-import "@orc-tools/orc-design-system/tokens.css";
+      <section class="reference" id="setup">
+        <h2 id="consume">Setup</h2>
+        <div class="row">
+          <code id="install">npm install @orc-tools/orc-design-system</code>
+          <orc-copy-button variant="ghost" id="copy-install">Copy command</orc-copy-button>
+        </div>
+        <pre><code>import "@orc-tools/orc-design-system/tokens.css";
 import "@orc-tools/orc-design-system/components.css";
 import { defineOrcElements } from "@orc-tools/orc-design-system";
 
 defineOrcElements();</code></pre>
-        <p>
-          This page is the primary reference. It imports the same source the
-          package builds from, so it is current by construction. Storybook
-          (<code>npm run storybook</code>) remains the secondary, per-component
-          workbench with autodocs and play tests.
-        </p>
       </section>
     </main>
-
-    <footer>
-      <!-- First-party footer lockup: reuses the canonical emblem geometry from
-           src/assets/orc-logo.svg (vendored, unchanged) but recolours the /orc
-           wordmark through theme tokens so it reads on both the light and dark
-           footer, and tightens the viewBox so the mark centres. -->
-      <svg
-        class="footer-logo"
-        viewBox="0 0 308 140"
-        role="img"
-        aria-label="/orc"
-      >
-        <defs>
-          <linearGradient id="footerSkin" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#9dc76b" />
-            <stop offset="1" stop-color="#53743a" />
-          </linearGradient>
-        </defs>
-        <g transform="translate(88 76)">
-          <path d="M-52 -14 L-78 -34 L-58 2 Z" fill="#53743a" />
-          <path d="M52 -14 L78 -34 L58 2 Z" fill="#53743a" />
-          <path
-            d="M-54 -18 C-54 -52 -30 -64 0 -64 C30 -64 54 -52 54 -18 C54 10 40 30 26 40 C14 49 10 52 0 52 C-10 52 -14 49 -26 40 C-40 30 -54 10 -54 -18 Z"
-            fill="url(#footerSkin)"
-            stroke="#202722"
-            stroke-width="4"
-          />
-          <path d="M-40 -24 L-8 -14 L-8 -4 L-42 -12 Z" fill="#202722" />
-          <path d="M40 -24 L8 -14 L8 -4 L42 -12 Z" fill="#202722" />
-          <circle cx="-24" cy="0" r="6.5" fill="#eceeec" />
-          <circle cx="24" cy="0" r="6.5" fill="#eceeec" />
-          <circle cx="-23" cy="1" r="3" fill="#16181b" />
-          <circle cx="25" cy="1" r="3" fill="#16181b" />
-          <path d="M0 8 L-9 24 L9 24 Z" fill="#202722" />
-          <path
-            d="M-16 36 Q0 44 16 36"
-            fill="none"
-            stroke="#202722"
-            stroke-width="4"
-            stroke-linecap="round"
-          />
-          <path
-            d="M-16 40 L-22 14 L-9 36 Z"
-            fill="#eceeec"
-            stroke="#202722"
-            stroke-width="2.5"
-            stroke-linejoin="round"
-          />
-          <path
-            d="M16 40 L22 14 L9 36 Z"
-            fill="#eceeec"
-            stroke="#202722"
-            stroke-width="2.5"
-            stroke-linejoin="round"
-          />
-        </g>
-        <text
-          x="168"
-          y="96"
-          font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="54"
-          font-weight="700"
-        >
-          <tspan class="footer-logo-slash">/</tspan
-          ><tspan class="footer-logo-word">orc</tspan>
-        </text>
-      </svg>
-      <p>© <span id="year">2026</span> Rixcy. Slate, moss, and 1px borders.</p>
-    </footer>
   </body>
 </html>
