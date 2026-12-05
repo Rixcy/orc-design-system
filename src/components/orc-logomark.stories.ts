@@ -11,6 +11,11 @@ if (!customElements.get("orc-navbar")) {
   customElements.define("orc-navbar", OrcNavbar);
 }
 
+interface LogomarkArgs {
+  size: "sm" | "md" | "lg";
+  product: string;
+}
+
 function createLogomark(size?: "sm" | "md" | "lg", product?: string): HTMLElement {
   const mark = document.createElement("orc-logomark");
   if (size) mark.setAttribute("size", size);
@@ -18,14 +23,22 @@ function createLogomark(size?: "sm" | "md" | "lg", product?: string): HTMLElemen
   return mark;
 }
 
-const meta = preview.meta({
+const meta = preview.type<{ args: LogomarkArgs }>().meta({
   title: "Components/Logomark",
   component: "orc-logomark",
   tags: ["autodocs", "test"],
-  render: () => {
+  args: {
+    size: "md",
+    product: "design-system",
+  },
+  argTypes: {
+    size: { control: "radio", options: ["sm", "md", "lg"] },
+    product: { control: "text" },
+  },
+  render: (args) => {
     const wrap = document.createElement("div");
     wrap.className = "story-surface story-stack";
-    wrap.append(createLogomark(undefined, "design-system"));
+    wrap.append(createLogomark(args.size, args.product));
     return wrap;
   },
 });
@@ -41,11 +54,8 @@ export const Default = meta.story({
 });
 
 export const WithoutProduct = meta.story({
-  render: () => {
-    const wrap = document.createElement("div");
-    wrap.className = "story-surface story-stack";
-    wrap.append(createLogomark());
-    return wrap;
+  args: {
+    product: "",
   },
   play: async ({ canvasElement }) => {
     const mark = canvasElement.querySelector("orc-logomark");
@@ -55,6 +65,9 @@ export const WithoutProduct = meta.story({
 });
 
 export const Sizes = meta.story({
+  parameters: {
+    controls: { disable: true },
+  },
   render: () => {
     const wrap = document.createElement("div");
     wrap.className = "story-surface story-stack";
@@ -82,13 +95,13 @@ export const Sizes = meta.story({
 });
 
 export const InNavbar = meta.story({
-  render: () => {
+  render: (args) => {
     const wrap = document.createElement("div");
     wrap.className = "story-surface";
 
     const navbar = document.createElement("orc-navbar");
     navbar.setAttribute("brand-label", "Orc Design System");
-    const brand = createLogomark("md", "design-system");
+    const brand = createLogomark(args.size, args.product);
     brand.setAttribute("slot", "brand");
     navbar.append(brand);
 
@@ -98,6 +111,9 @@ export const InNavbar = meta.story({
 });
 
 export const UnknownSizeFallsBackToMedium = meta.story({
+  parameters: {
+    controls: { disable: true },
+  },
   render: () => {
     const wrap = document.createElement("div");
     wrap.className = "story-surface story-stack";
