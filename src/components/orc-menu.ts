@@ -152,8 +152,8 @@ const template = `
       inline-size: 100%;
       min-block-size: 30px;
       padding: 5px 9px;
+      padding-inline-start: 11px;
       border: 0;
-      border-inline-start: 2px solid transparent;
       border-radius: var(--orc-radius-sm, 4px);
       background: transparent;
       color: var(--orc-text, #c7cfca);
@@ -181,7 +181,7 @@ const template = `
     }
 
     ::slotted(:is([role="menuitemradio"], [role="menuitemcheckbox"])[aria-checked="true"]) {
-      border-inline-start-color: var(--orc-green, #9dc76b);
+      background: color-mix(in srgb, var(--orc-heading, #e0e5e2) 11%, transparent);
       color: var(--orc-green-text, var(--orc-green, #9dc76b));
       font-weight: var(--orc-font-weight-semibold, 600);
     }
@@ -220,7 +220,7 @@ const template = `
       }
 
       ::slotted(:is([role="menuitemradio"], [role="menuitemcheckbox"])[aria-checked="true"]) {
-        border-inline-start-color: Highlight;
+        text-decoration: underline;
       }
     }
   </style>
