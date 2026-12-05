@@ -109,6 +109,7 @@ const template = `
  * bordered `ghost` button sharing size, focus-ring, and disabled behaviour.
  *
  * @customElement orc-button
+ * @csspart button
  * @attr {"primary"|"ghost"} variant - Visual weight. Defaults to `primary`.
  * @attr {"default"|"compact"} size - Control density. Defaults to `default`.
  * @attr {boolean} disabled - Disables the inner native button.

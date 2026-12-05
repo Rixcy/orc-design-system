@@ -124,6 +124,9 @@ const template = `
  * bare surface.
  *
  * @customElement orc-checkbox
+ * @csspart control
+ * @csspart box
+ * @csspart label
  * @attr {string} label - Visible label text, wired to the input via for/id.
  * @attr {string} aria-label - Accessible name used when no visible label is set.
  * @attr {string} description - Extra hint announced with the input (rendered visually hidden).

@@ -47,6 +47,9 @@ const template = `
  * label, or `aria-label` alone for a bare composer surface.
  *
  * @customElement orc-textarea
+ * @csspart label
+ * @csspart field
+ * @csspart input
  * @attr {string} label - Visible label text, wired to the textarea via for/id.
  * @attr {string} aria-label - Accessible name used when no visible label is set.
  * @attr {string} placeholder - Native placeholder text.

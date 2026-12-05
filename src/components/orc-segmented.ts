@@ -84,6 +84,8 @@ interface Segment {
  * `detail: { value, label }`. `label` sets the group's accessible name.
  *
  * @customElement orc-segmented
+ * @csspart group
+ * @csspart option
  * @attr {string} value - Selected segment value; stays in sync with selection.
  * @attr {string} label - Accessible name for the radiogroup.
  * @slot - Elements carrying a `value` attribute, read as segment data.

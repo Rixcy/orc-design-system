@@ -149,6 +149,9 @@ const VARIANTS = new Set([
  * optionally preceded by a status dot. With `href` it renders as a link chip.
  *
  * @customElement orc-chip
+ * @csspart chip
+ * @csspart label
+ * @csspart dot
  * @attr {"neutral"|"green"|"yellow"|"red"|"purple"|"cyan"|"orange"|"accent"} variant - Colour family. Unknown values fall back to `neutral`.
  * @attr {boolean} dot - Shows the leading status dot.
  * @attr {string} href - Renders the chip as an `<a>` with this destination.

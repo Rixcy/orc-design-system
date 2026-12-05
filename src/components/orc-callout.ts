@@ -139,6 +139,8 @@ const VARIANTS = new Set([
  * families, with an optional bold heading above a slotted body.
  *
  * @customElement orc-callout
+ * @csspart callout
+ * @csspart heading
  * @attr {"neutral"|"green"|"yellow"|"red"|"purple"|"cyan"|"orange"|"accent"} variant - Colour family. Unknown values fall back to `neutral`.
  * @attr {string} heading - Bold heading line shown above the body. Hidden when absent or empty.
  * @attr {boolean} live - Opts the callout into `role="status"` and `aria-live="polite"` for assistive-tech announcement. Off by default.

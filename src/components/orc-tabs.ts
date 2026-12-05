@@ -94,6 +94,10 @@ interface TabEntry {
  * (composed, bubbles) fires on selection with `detail: { index, label }`.
  *
  * @customElement orc-tabs
+ * @csspart tablist
+ * @csspart panels
+ * @csspart tab
+ * @csspart panel
  * @attr {string} selected - Selected tab, as a zero-based index or the tab label.
  * @slot - Elements marked with `data-tab="Label"`, each becoming a tab panel.
  * @fires change - `CustomEvent<{ index: number; label: string }>` on selection.

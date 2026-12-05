@@ -84,6 +84,8 @@ const nextMode = (mode: ThemeMode): ThemeMode =>
  * system -> light -> dark and mirrors the resolved mode in its icon.
  *
  * @customElement orc-theme-toggle
+ * @csspart button
+ * @csspart icon
  * @attr {boolean} disabled - Disables the control.
  * @attr {string} label - Base accessible name. Defaults to `Theme`.
  */

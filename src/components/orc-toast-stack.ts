@@ -158,6 +158,10 @@ export class OrcToastStack extends HTMLElementBase {
       if (!this.items.delete(item)) return;
       pause();
       card.remove();
+      if (this.focused && !this.shadowRoot?.activeElement) {
+        this.focused = false;
+        this.syncTimers();
+      }
     };
     const item = { pause, resume, dismiss };
     const handle: OrcToastHandle = {
@@ -176,6 +180,7 @@ export class OrcToastStack extends HTMLElementBase {
         if (heading.textContent !== title) heading.textContent = title;
         if (detail.textContent !== description) detail.textContent = description;
         if (patch.actions) {
+          if (actions.contains(this.shadowRoot?.activeElement ?? null)) close.focus();
           actions.replaceChildren(...patch.actions.map(action => {
             const button = document.createElement("button");
             button.type = "button";

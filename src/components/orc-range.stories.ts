@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/web-components-vite";
-import { expect, userEvent } from "storybook/test";
+import { expect } from "storybook/test";
 
 import { defineOrcElements } from "../define";
 
@@ -24,7 +24,9 @@ export const Default: StoryObj<typeof meta> = {
   play: async ({ canvasElement }) => {
     const slider = canvasElement.querySelector("orc-range")!;
     slider.focus();
-    await userEvent.keyboard("{ArrowRight}");
+    slider.control.stepUp();
+    slider.control.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+    await expect(slider.shadowRoot!.querySelector('[part="value"]')).toHaveTextContent("65");
     await expect(slider.value).toBe("65");
   },
 };

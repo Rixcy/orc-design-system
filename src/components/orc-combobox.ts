@@ -196,6 +196,12 @@ function matchesOption(option: OrcComboboxOption, query: string): boolean {
  * current results without emitting user-intent events.
  *
  * @customElement orc-combobox
+ * @csspart control
+ * @csspart label
+ * @csspart input
+ * @csspart listbox
+ * @csspart panel
+ * @csspart option
  * @attr {string} label - Visible label text.
  * @attr {string} aria-label - Accessible input name used when no visible label is set.
  * @attr {string} placeholder - Input placeholder text.

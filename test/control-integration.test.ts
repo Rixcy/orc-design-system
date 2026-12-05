@@ -51,6 +51,24 @@ it("submits repeated names in document order and restores initial choices on res
   expect(values()).toEqual(["a"]);
 });
 
+it("retains a changed selection across availability updates", async () => {
+  const { select, trigger, rows, values } = formWithOptions();
+  trigger.click();
+  rows[2].click();
+  const options = select.querySelectorAll("option");
+  options[0].disabled = true;
+  await Promise.resolve();
+  expect(values()).toEqual(["b"]);
+  options[2].disabled = true;
+  await Promise.resolve();
+  expect(values()).toEqual([]);
+  expect(rows[2].getAttribute("aria-disabled")).toBe("true");
+  options[2].disabled = false;
+  options[2].value = "c";
+  await Promise.resolve();
+  expect(values()).toEqual(["c"]);
+});
+
 it("keeps lists open across sibling scrolls and consumes Escape inside a dialog", () => {
   const { form, trigger, rows } = formWithOptions();
   const sibling = form.appendChild(document.createElement("div"));
