@@ -19,7 +19,7 @@ export class OrcTooltip extends HTMLElementBase {
   private readonly description = document.createElement("span");
   private readonly observer = new MutationObserver(() => this.link());
   private control?: HTMLElement;
-  private title?: string;
+  private savedTitle?: string;
   private hovered = false;
   private focused = false;
   private timer?: number;
@@ -113,7 +113,7 @@ export class OrcTooltip extends HTMLElementBase {
       if (child?.shadowRoot) this.observer.observe(child.shadowRoot, { childList: true });
     }
     if (target.hasAttribute("title")) {
-      this.title = target.title;
+      this.savedTitle = target.title;
       target.removeAttribute("title");
     }
   }
@@ -125,8 +125,8 @@ export class OrcTooltip extends HTMLElementBase {
       .filter(id => id && id !== this.description.id);
     if (ids.length) this.control.setAttribute("aria-describedby", ids.join(" "));
     else this.control.removeAttribute("aria-describedby");
-    if (this.title !== undefined) this.control.title = this.title;
-    this.title = undefined;
+    if (this.savedTitle !== undefined) this.control.title = this.savedTitle;
+    this.savedTitle = undefined;
     this.description.remove();
     this.control = undefined;
   }
