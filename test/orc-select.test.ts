@@ -547,8 +547,8 @@ describe("orc-select", () => {
 
       const compactBlock = css.slice(css.indexOf('[size="compact"]) .trigger'));
       expect(compactBlock.slice(0, compactBlock.indexOf("}"))).toContain("padding: 3px 10px");
-      expect(compactBlock.slice(0, compactBlock.indexOf("}"))).toContain("font-size: 12px");
-      expect(compactBlock.slice(0, compactBlock.indexOf("}"))).toContain("font-weight: 600");
+      expect(compactBlock.slice(0, compactBlock.indexOf("}"))).toContain("font-size: var(--orc-font-size-xs, 12px)");
+      expect(compactBlock.slice(0, compactBlock.indexOf("}"))).toContain("font-weight: var(--orc-font-weight-semibold, 600)");
       expect(compactBlock.slice(0, compactBlock.indexOf("}"))).toContain(
         "border-radius: var(--orc-radius-chip, 12px)",
       );

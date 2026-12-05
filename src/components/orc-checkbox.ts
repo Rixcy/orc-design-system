@@ -18,7 +18,7 @@ const template = `
     }
 
     :host([disabled]) {
-      opacity: 0.72;
+      opacity: var(--orc-opacity-disabled, 0.55);
     }
 
     input {
@@ -27,8 +27,8 @@ const template = `
       flex-shrink: 0;
       width: 16px;
       height: 16px;
-      border: 1px solid var(--orc-control-border, #757d79);
-      border-radius: var(--orc-radius-1, 4px);
+      border: var(--orc-border-width, 1px) solid var(--orc-control-border, #757d79);
+      border-radius: var(--orc-radius-sm, 4px);
       background: var(--orc-panel, #16181b);
       display: inline-grid;
       place-content: center;
@@ -74,7 +74,7 @@ const template = `
        stays selectable, because that one is prose worth copying. */
     label {
       color: var(--orc-text, #c7cfca);
-      font-size: 13px;
+      font-size: var(--orc-font-size-sm, 13px);
       cursor: pointer;
       -webkit-user-select: none;
       user-select: none;
@@ -103,7 +103,7 @@ const template = `
 
     @media (prefers-reduced-motion: no-preference) {
       input::before {
-        transition: transform 0.12s ease-out;
+        transition: transform var(--orc-duration-fast, 120ms) var(--orc-ease-out, cubic-bezier(0, 0, 0.2, 1));
       }
     }
 
