@@ -44,7 +44,30 @@ button, a {
   text-decoration: none;
   padding: 0;
 }
-a:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* Hovered links draw a 2px line in from the left and slide it out to the
+   right. It is green under neutral text; a link with its own colour (the
+   blue reference links) sets --link-line to keep it. The brand lockup, the
+   skip link and menu items have hover looks of their own. */
+a:not(.brand, .skip, [role^=menuitem]) { position: relative; }
+a:not(.brand, .skip, [role^=menuitem])::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -6px;
+  height: 2px;
+  background: var(--link-line, var(--orc-green));
+  transform: scaleX(0);
+  transform-origin: right center;
+  pointer-events: none;
+}
+a:not(.brand, .skip, [role^=menuitem]):hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  a::after { transition: transform 180ms cubic-bezier(.16, 1, .3, 1); }
+  [role=tab] { transition: color 120ms ease, border-color 120ms ease; }
+}
 :focus-visible {
   outline: var(--orc-focus-ring, 1px solid var(--orc-accent));
   outline-offset: var(--orc-focus-offset, 3px);
@@ -249,7 +272,13 @@ pre, code {
   border-bottom: 1px solid var(--orc-border);
 }
 .reference h2 { font-size: 36px; letter-spacing: -.035em; }
-.reference a { display: inline-flex; align-items: center; gap: 8px; color: var(--orc-accent-text); }
+.reference a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--orc-accent-text);
+  --link-line: currentColor;
+}
 .row { margin-block: 14px; }
 #catalogue .row { padding-block: 12px; }
 #catalogue .row:first-child { padding-top: 0; }
@@ -297,8 +326,9 @@ pre, code {
   aside { display: none; }
   .mobile-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: var(--orc-panel); padding: 14px 4vw; }
   #picker { width: min(100%, 280px); }
-  [role=tab] { padding: 10px 6px; }
-  .mobile-controls [aria-selected=true] { color: var(--orc-green-text); text-decoration: underline; text-underline-offset: 5px; }
+  /* The selected tab carries the same 2px green line as <orc-tabs>. */
+  [role=tab] { padding: 10px 6px; border-bottom: 2px solid transparent; }
+  .mobile-controls [aria-selected=true] { color: var(--orc-green-text); border-bottom-color: var(--orc-green); }
   .workbench section { border: 0; border-top: 1px solid var(--orc-border); }
   .pane-header { min-height: auto; padding: 18px 4vw; }
   h1 { font-size: 22px; }
