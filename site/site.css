@@ -206,10 +206,11 @@ pre, code {
 .reference a { display: inline-flex; align-items: center; gap: 8px; color: var(--orc-accent-text); }
 .row { margin-block: 14px; }
 #catalogue .row { padding-block: 12px; }
+#catalogue .row:first-child { padding-top: 0; }
 #catalogue .row + .row, .type-row + .type-row { border-top: 1px solid var(--orc-border); }
 #catalogue .row > a { font: var(--orc-type-mono); }
 #example, .sample { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.sample { max-width: min(100%, 640px); justify-content: end; }
+.sample { width: min(100%, 640px); justify-content: end; }
 :is(#example, .sample) > :is(orc-input, orc-textarea, orc-select, orc-navbar, orc-tabs, orc-combobox) {
   width: 100%;
   min-width: min(320px, 100%);

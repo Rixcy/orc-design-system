@@ -77,7 +77,7 @@ export function initWorkbench() {
   mountRun(run);
 
   function select(name: Example) {
-    const inRun = !!run.querySelector("orc-" + name);
+    const inRun = run.querySelector("orc-" + name) !== null;
     run.hidden = !inRun;
     example.hidden = inRun;
     if (!inRun) mountExample(example, name);

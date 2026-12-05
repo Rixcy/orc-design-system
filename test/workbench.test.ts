@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { defineOrcElements, type OrcSelect } from "../src/define";
 import { initWorkbench } from "../site/workbench";
 
@@ -14,8 +14,13 @@ function load(width: number) {
 
 it("pairs every registered element with a live example and copyable source", () => {
   load(1440);
-  const registered: string[] = [];
-  defineOrcElements({ get: () => undefined, define: (tag: string) => registered.push(tag) } as unknown as CustomElementRegistry);
+  const define = vi.fn();
+  const registry = Object.create(customElements, {
+    get: { value: () => undefined },
+    define: { value: define },
+  });
+  defineOrcElements(registry);
+  const registered = define.mock.calls.map(([tag]) => tag);
   const buttons = [...document.querySelectorAll<HTMLButtonElement>("aside button")];
   expect(buttons.map(button => button.textContent).sort()).toEqual(registered.sort());
   for (const button of buttons) {
