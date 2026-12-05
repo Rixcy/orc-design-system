@@ -1,0 +1,374 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "$description": "Canonical non-color foundation tokens for Orc Design System (W3C Design Tokens Format Module 2025.10).",
+  "space": {
+    "$type": "dimension",
+    "$description": "4px-grid spacing scale for padding, gaps, and section rhythm.",
+    "0": {
+      "$value": { "value": 0, "unit": "px" },
+      "$description": "Zero spacing."
+    },
+    "1": {
+      "$value": { "value": 4, "unit": "px" },
+      "$description": "Tight inline gap and hairline offset."
+    },
+    "2": {
+      "$value": { "value": 8, "unit": "px" },
+      "$description": "Compact control padding and small component gaps."
+    },
+    "3": {
+      "$value": { "value": 12, "unit": "px" },
+      "$description": "Standard control gap and horizontal button padding."
+    },
+    "4": {
+      "$value": { "value": 16, "unit": "px" },
+      "$description": "Default panel, dialog, and container padding."
+    },
+    "5": {
+      "$value": { "value": 24, "unit": "px" },
+      "$description": "Generous horizontal callout padding and section rhythm."
+    },
+    "6": {
+      "$value": { "value": 32, "unit": "px" },
+      "$description": "Major section spacing."
+    },
+    "7": {
+      "$value": { "value": 48, "unit": "px" },
+      "$description": "Large layout separation."
+    },
+    "8": {
+      "$value": { "value": 64, "unit": "px" },
+      "$description": "Hero and page-level spacing."
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "$description": "Corner radius scale from sharp edges to capsule pills.",
+    "none": {
+      "$value": { "value": 0, "unit": "px" },
+      "$description": "Square corners."
+    },
+    "sm": {
+      "$value": { "value": 4, "unit": "px" },
+      "$description": "Small inline controls, checkboxes, and menu items."
+    },
+    "md": {
+      "$value": { "value": 8, "unit": "px" },
+      "$description": "Buttons, inputs, menus, panels, and dialogs."
+    },
+    "lg": {
+      "$value": { "value": 12, "unit": "px" },
+      "$description": "Chips and compact badge triggers."
+    },
+    "xl": {
+      "$value": { "value": 16, "unit": "px" },
+      "$description": "Callouts and large surface containers."
+    },
+    "pill": {
+      "$value": { "value": 999, "unit": "px" },
+      "$description": "Full capsule radius for switches and pill elements."
+    },
+    "chip": {
+      "$value": "{radius.lg}",
+      "$description": "Semantic corner radius for chip badges."
+    },
+    "callout": {
+      "$value": "{radius.xl}",
+      "$description": "Semantic corner radius for callout containers."
+    }
+  },
+  "font": {
+    "$description": "Atomic typography primitives backing the six Orc type roles.",
+    "family": {
+      "$type": "fontFamily",
+      "$description": "Platform font stacks; Inter and JetBrains Mono are opt-in via fonts.css.",
+      "sans": {
+        "$value": ["-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+        "$description": "Default UI and prose sans-serif stack."
+      },
+      "mono": {
+        "$value": ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
+        "$description": "Default code and terminal monospace stack."
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "$description": "Type scale sizes in pixels.",
+      "label": {
+        "$value": { "value": 11, "unit": "px" },
+        "$description": "Uppercase tags, captions, and compact metadata."
+      },
+      "xs": {
+        "$value": { "value": 12, "unit": "px" },
+        "$description": "Chips, compact selects, and menu descriptions."
+      },
+      "mono": {
+        "$value": { "value": 12.5, "unit": "px" },
+        "$description": "Inline code, blocks, and terminal logs."
+      },
+      "sm": {
+        "$value": { "value": 13, "unit": "px" },
+        "$description": "Dense UI controls, field labels, and menu items."
+      },
+      "body": {
+        "$value": { "value": 14, "unit": "px" },
+        "$description": "Default body copy and prose."
+      },
+      "title": {
+        "$value": { "value": 15, "unit": "px" },
+        "$description": "Sidebar and H2-level titles."
+      },
+      "headline": {
+        "$value": { "value": 17, "unit": "px" },
+        "$description": "Section and run titles."
+      },
+      "display": {
+        "$value": { "value": 24, "unit": "px" },
+        "$description": "Page and H1 titles."
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "$description": "Three weights used across Orc typography.",
+      "regular": {
+        "$value": 400,
+        "$description": "Body prose and monospace code."
+      },
+      "semibold": {
+        "$value": 600,
+        "$description": "Section titles, labels, and interactive controls."
+      },
+      "bold": {
+        "$value": 700,
+        "$description": "Display headings and strong emphasis."
+      }
+    },
+    "lineHeight": {
+      "$type": "number",
+      "$description": "Unitless line-height multipliers.",
+      "tight": {
+        "$value": 1.25,
+        "$description": "Compact buttons and navbar brand."
+      },
+      "heading": {
+        "$value": 1.3,
+        "$description": "Headline and title headings."
+      },
+      "label": {
+        "$value": 1.4,
+        "$description": "Labels, chips, and list options."
+      },
+      "body": {
+        "$value": 1.55,
+        "$description": "Body copy and prose reading rhythm."
+      },
+      "display": {
+        "$value": 1.6,
+        "$description": "Display headings."
+      },
+      "mono": {
+        "$value": 1.7,
+        "$description": "Monospace code and logs."
+      }
+    },
+    "letterSpacing": {
+      "$type": "dimension",
+      "$description": "Tracking offsets for type roles.",
+      "normal": {
+        "$value": { "value": 0, "unit": "px" },
+        "$description": "Default tracking."
+      },
+      "label": {
+        "$value": { "value": 0.33, "unit": "px" },
+        "$description": "Subtle tracking (0.03em at 11px) for uppercase labels."
+      }
+    }
+  },
+  "typography": {
+    "$type": "typography",
+    "$description": "Composite typography roles exported via typography.css.",
+    "display": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.display}",
+        "fontWeight": "{font.weight.bold}",
+        "lineHeight": "{font.lineHeight.display}",
+        "letterSpacing": "{font.letterSpacing.normal}"
+      },
+      "$description": "Page and H1 titles."
+    },
+    "headline": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.headline}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "{font.lineHeight.heading}",
+        "letterSpacing": "{font.letterSpacing.normal}"
+      },
+      "$description": "Section and run titles."
+    },
+    "title": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.title}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "{font.lineHeight.heading}",
+        "letterSpacing": "{font.letterSpacing.normal}"
+      },
+      "$description": "Sidebar and H2-level titles."
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.body}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.lineHeight.body}",
+        "letterSpacing": "{font.letterSpacing.normal}"
+      },
+      "$description": "UI copy and prose."
+    },
+    "label": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.label}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "{font.lineHeight.label}",
+        "letterSpacing": "{font.letterSpacing.label}"
+      },
+      "$description": "Uppercase tags, captions, and compact metadata."
+    },
+    "mono": {
+      "$value": {
+        "fontFamily": "{font.family.mono}",
+        "fontSize": "{font.size.mono}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.lineHeight.mono}",
+        "letterSpacing": "{font.letterSpacing.normal}"
+      },
+      "$description": "Inline code, blocks, and logs."
+    }
+  },
+  "motion": {
+    "$description": "State-only transition timings disabled under prefers-reduced-motion: reduce.",
+    "duration": {
+      "$type": "duration",
+      "$description": "Transition durations.",
+      "instant": {
+        "$value": { "value": 0, "unit": "ms" },
+        "$description": "No delay or reduced-motion fallback."
+      },
+      "fast": {
+        "$value": { "value": 120, "unit": "ms" },
+        "$description": "Interactive color, border, and toggle state transitions."
+      },
+      "normal": {
+        "$value": { "value": 160, "unit": "ms" },
+        "$description": "Floating layer entrance and field border transitions."
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "$description": "Cubic Bezier timing curves.",
+      "standard": {
+        "$value": [0.25, 0.1, 0.25, 1],
+        "$description": "Standard symmetrical state transition curve (CSS ease)."
+      },
+      "out": {
+        "$value": [0, 0, 0.2, 1],
+        "$description": "Decelerating curve for entrances and exits (CSS ease-out)."
+      }
+    },
+    "transition": {
+      "$type": "transition",
+      "$description": "Composite state transitions.",
+      "fast": {
+        "$value": {
+          "duration": "{motion.duration.fast}",
+          "delay": "{motion.duration.instant}",
+          "timingFunction": "{motion.easing.standard}"
+        },
+        "$description": "Fast interactive control transition."
+      },
+      "normal": {
+        "$value": {
+          "duration": "{motion.duration.normal}",
+          "delay": "{motion.duration.instant}",
+          "timingFunction": "{motion.easing.out}"
+        },
+        "$description": "Normal surface and field transition."
+      }
+    }
+  },
+  "border": {
+    "$description": "Flat border-defined surface stroke primitives.",
+    "width": {
+      "$type": "dimension",
+      "$description": "Border thickness steps.",
+      "hairline": {
+        "$value": { "value": 1, "unit": "px" },
+        "$description": "Default 1px structural border."
+      },
+      "accent": {
+        "$value": { "value": 2, "unit": "px" },
+        "$description": "Active tab indicator and inset option highlight."
+      },
+      "quote": {
+        "$value": { "value": 3, "unit": "px" },
+        "$description": "Blockquote leading accent bar."
+      }
+    },
+    "style": {
+      "$type": "strokeStyle",
+      "$description": "Border stroke style.",
+      "solid": {
+        "$value": "solid",
+        "$description": "Solid stroke."
+      }
+    }
+  },
+  "focus": {
+    "$description": "Keyboard focus indicator geometry.",
+    "width": {
+      "$type": "dimension",
+      "$value": "{border.width.hairline}",
+      "$description": "Focus outline stroke width."
+    },
+    "offset": {
+      "$type": "dimension",
+      "$value": { "value": 3, "unit": "px" },
+      "$description": "Gap between focused element edge and focus ring."
+    }
+  },
+  "layer": {
+    "$type": "number",
+    "$description": "Z-index stacking tiers.",
+    "base": {
+      "$value": 0,
+      "$description": "Document flow level."
+    },
+    "raised": {
+      "$value": 1,
+      "$description": "Field chrome edge overlay."
+    },
+    "dropdown": {
+      "$value": 30,
+      "$description": "Floating menus, listboxes, and popovers."
+    },
+    "sticky": {
+      "$value": 50,
+      "$description": "Sticky headers and toolbars."
+    },
+    "modal": {
+      "$value": 100,
+      "$description": "Modal dialogs and skip links."
+    }
+  },
+  "opacity": {
+    "$type": "number",
+    "$description": "Semantic opacity levels.",
+    "disabled": {
+      "$value": 0.55,
+      "$description": "Opacity applied to disabled interactive controls."
+    }
+  }
+}

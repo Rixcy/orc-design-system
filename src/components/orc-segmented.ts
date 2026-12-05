@@ -15,7 +15,7 @@ const template = `
       flex-wrap: wrap;
       gap: var(--orc-space-1, 4px);
       padding: 3px;
-      border-radius: var(--orc-radius-2, 8px);
+      border-radius: var(--orc-radius-md, 8px);
       background: var(--orc-button-hover-chip, #374334);
       inline-size: fit-content;
     }
@@ -25,10 +25,10 @@ const template = `
       background: none;
       cursor: pointer;
       padding: 5px 12px;
-      border-radius: var(--orc-radius-1, 6px);
+      border-radius: var(--orc-radius-sm, 4px);
       font: inherit;
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: var(--orc-font-size-xs, 12px);
+      font-weight: var(--orc-font-weight-semibold, 600);
       color: var(--orc-muted-strong, #aeb5b0);
       white-space: nowrap;
       touch-action: manipulation;
@@ -52,7 +52,7 @@ const template = `
 
     @media (prefers-reduced-motion: no-preference) {
       [role="radio"] {
-        transition: color 120ms ease, background-color 120ms ease;
+        transition: color var(--orc-duration-fast, 120ms) var(--orc-ease-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), background-color var(--orc-duration-fast, 120ms) var(--orc-ease-standard, cubic-bezier(0.25, 0.1, 0.25, 1));
       }
     }
   </style>

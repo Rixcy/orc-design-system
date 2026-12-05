@@ -36,8 +36,8 @@ export function fieldChromeStyles(control: FieldControl): string {
       display: block;
       margin-bottom: 6px;
       color: var(--orc-text, #c7cfca);
-      font-size: 13px;
-      font-weight: 600;
+      font-size: var(--orc-font-size-sm, 13px);
+      font-weight: var(--orc-font-weight-semibold, 600);
     }
 
     label[hidden] { display: none; }
@@ -46,10 +46,10 @@ export function fieldChromeStyles(control: FieldControl): string {
       --orc-beam-angle: 24deg;
       position: relative;
       isolation: isolate;
-      border: 1px solid var(--orc-control-border, #757d79);
-      border-radius: var(--orc-radius-md, 0.5rem);
+      border: var(--orc-border-width, 1px) solid var(--orc-control-border, #757d79);
+      border-radius: var(--orc-radius-md, 8px);
       background: var(--orc-panel, #16181b);
-      transition: border-color 0.16s ease-out, outline-color 0.16s ease-out;
+      transition: border-color var(--orc-duration-normal, 160ms) var(--orc-ease-out, cubic-bezier(0, 0, 0.2, 1)), outline-color var(--orc-duration-normal, 160ms) var(--orc-ease-out, cubic-bezier(0, 0, 0.2, 1));
     }
 
     /* A native-CSS glowing surround: the conic gradient is masked down to a 1px
@@ -58,7 +58,7 @@ export function fieldChromeStyles(control: FieldControl): string {
       content: "";
       position: absolute;
       inset: -1px;
-      z-index: 1;
+      z-index: var(--orc-z-raised, 1);
       padding: 1px;
       border-radius: inherit;
       pointer-events: none;
@@ -115,7 +115,7 @@ export function fieldChromeStyles(control: FieldControl): string {
       background: transparent;
       color: var(--orc-text, #c7cfca);
       font: inherit;
-      font-size: 13px;
+      font-size: var(--orc-font-size-sm, 13px);
       line-height: 1.5;
     }
 
@@ -144,7 +144,7 @@ export function fieldChromeStyles(control: FieldControl): string {
     /* A disabled field that still glows reads as invitation. Dim the whole
        surround, beam included. */
     .field:has(${control}:disabled) {
-      opacity: 0.72;
+      opacity: var(--orc-opacity-disabled, 0.55);
     }
 
     @media (prefers-reduced-motion: reduce) {
