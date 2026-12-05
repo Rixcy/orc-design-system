@@ -35,9 +35,11 @@
         <a href="#utilities">Utilities</a>
         <a href="#setup">Setup</a>
       </nav>
-      <nav aria-label="Resources">
-        <a href="https://github.com/Rixcy/orc-design-system">GitHub</a>
-        <a href="https://storybook.orc.tools">Storybook</a>
+      <div class="header-actions">
+        <nav aria-label="Resources">
+          <a href="https://github.com/Rixcy/orc-design-system">GitHub</a>
+          <a href="https://storybook.orc.tools">Storybook</a>
+        </nav>
         <button id="theme" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path id="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
@@ -45,23 +47,24 @@
           </svg>
           <span></span>
         </button>
-      </nav>
+      </div>
     </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
       <div class="workbench">
         <aside aria-label="Element index"></aside>
         <div class="mobile-controls">
           <orc-select id="picker" aria-label="Element" searchable></orc-select>
           <div role="tablist" aria-label="Workbench">
-            <button role="tab" id="preview-tab" aria-controls="preview">Preview</button>
-            <button role="tab" id="source-tab" aria-controls="source">Source</button>
+            <button type="button" role="tab" id="preview-tab" aria-controls="preview">Preview</button>
+            <button type="button" role="tab" id="source-tab" aria-controls="source">Source</button>
           </div>
         </div>
         <section id="preview" aria-labelledby="example-title">
-          <div class="pane-header"><h1 id="example-title"></h1></div>
+          <div class="pane-header"><h1 id="example-title" tabindex="-1"></h1></div>
           <div id="run" class="stage"></div>
           <div id="example" class="stage" hidden></div>
+          <p id="workbench-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
         </section>
         <section id="source" aria-labelledby="source-title">
           <div class="pane-header">
@@ -71,7 +74,7 @@
                 <rect x="8" y="8" width="13" height="13" rx="2"/>
                 <path d="M15 5V3H3v12h2"/>
               </svg>
-              Copy
+              Copy<span class="sr-only"> HTML</span>
             </orc-copy-button>
           </div>
           <pre><code></code></pre>
@@ -90,9 +93,9 @@
 
       <section class="reference" id="foundations">
         <div class="row"><h2>Foundations</h2><a href="#setup">Use the tokens</a></div>
-        <div class="row"><strong>Night</strong><code>data-theme="dark"</code></div>
+        <div class="row"><h3 class="palette-heading">Night</h3><code>data-theme="dark"</code></div>
         <div class="palette" data-palette="night"></div>
-        <div class="row"><strong>Day</strong><code>data-theme="light"</code></div>
+        <div class="row"><h3 class="palette-heading">Day</h3><code>data-theme="light"</code></div>
         <div class="palette" data-palette="day"></div>
         <h3>Type</h3>
         <!-- Each row's .type-spec is filled at runtime from the matching

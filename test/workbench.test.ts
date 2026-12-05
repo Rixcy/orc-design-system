@@ -63,3 +63,118 @@ it("updates the mobile source while keeping the active tab", () => {
   document.getElementById("preview-tab")!.click();
   expect(document.getElementById("source")!.hidden).toBe(true);
 });
+
+it("exposes grouped listbox semantics and roving tabindex in the left menu", () => {
+  load(1440);
+  const aside = document.querySelector("aside")!;
+  expect(aside.querySelector("h2")).toBeNull();
+  const listbox = aside.querySelector('[role="listbox"]')!;
+  expect(listbox).toBeTruthy();
+  const groups = [...listbox.querySelectorAll('[role="group"]')];
+  expect(groups.length).toBe(4);
+  const options = [...listbox.querySelectorAll<HTMLButtonElement>('[role="option"]')];
+  expect(options.length).toBe(21);
+  expect(options.filter(o => o.tabIndex === 0).map(o => o.value)).toEqual(["textarea"]);
+  expect(options.filter(o => o.tabIndex === -1).length).toBe(20);
+  expect(options.every(o => !o.hasAttribute("aria-pressed"))).toBe(true);
+  expect(options.find(o => o.value === "textarea")?.getAttribute("aria-selected")).toBe("true");
+});
+
+it("navigates the left menu with arrow keys, Home, End, and type-ahead", () => {
+  load(1440);
+  const options = [...document.querySelectorAll<HTMLButtonElement>('aside [role="option"]')];
+  const press = (key: string) => {
+    const active = document.activeElement as HTMLElement;
+    active.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
+  };
+
+  // Start on textarea (index 5); ArrowUp crosses into Actions (split-button, index 3 -> input is 4, wait: button(0), copy-button(1), icon-button(2), split-button(3), input(4), textarea(5))
+  const textareaOpt = options.find(o => o.value === "textarea")!;
+  textareaOpt.focus();
+  press("ArrowUp");
+  expect((document.activeElement as HTMLButtonElement).value).toBe("input");
+  press("ArrowUp");
+  expect((document.activeElement as HTMLButtonElement).value).toBe("split-button");
+  expect(document.getElementById("example-title")?.textContent).toBe("orc-split-button");
+
+  // Home / End wrapping
+  press("Home");
+  expect((document.activeElement as HTMLButtonElement).value).toBe("button");
+  press("ArrowUp");
+  expect((document.activeElement as HTMLButtonElement).value).toBe("dialog");
+  press("ArrowDown");
+  expect((document.activeElement as HTMLButtonElement).value).toBe("button");
+  press("End");
+  expect((document.activeElement as HTMLButtonElement).value).toBe("dialog");
+
+  // Type-ahead: repeated single letter cycles, multi-letter narrows
+  press("s");
+  expect((document.activeElement as HTMLButtonElement).value).toBe("split-button");
+  press("s");
+  expect((document.activeElement as HTMLButtonElement).value).toBe("select");
+  press("s");
+  expect((document.activeElement as HTMLButtonElement).value).toBe("switch");
+
+  vi.useFakeTimers();
+  vi.advanceTimersByTime(600);
+  press("s");
+  press("t");
+  expect((document.activeElement as HTMLButtonElement).value).toBe("status-dot");
+  vi.useRealTimers();
+});
+
+it("moves focus to the preview title from catalogue links and announces changes", () => {
+  load(1440);
+  const link = document.querySelector<HTMLAnchorElement>("#catalogue .row a")!;
+  link.click();
+  const title = document.getElementById("example-title")!;
+  expect(document.activeElement).toBe(title);
+  expect(document.getElementById("workbench-status")?.textContent).toContain("Showing orc-");
+});
+
+it("toggles mobile tabpanel semantics cleanly and labels Copy HTML", () => {
+  const listeners: Array<() => void> = [];
+  let matches = true;
+  const origMatchMedia = window.matchMedia;
+  window.matchMedia = vi.fn().mockImplementation(() => ({
+    get matches() { return matches; },
+    media: "(max-width: 1100px)",
+    addEventListener: (_: string, cb: () => void) => { listeners.push(cb); },
+    removeEventListener: vi.fn(),
+  })) as unknown as typeof window.matchMedia;
+
+  try {
+    load(390);
+    const previewTab = document.getElementById("preview-tab") as HTMLButtonElement;
+    const sourceTab = document.getElementById("source-tab") as HTMLButtonElement;
+    expect(previewTab.type).toBe("button");
+    expect(sourceTab.type).toBe("button");
+
+    const preview = document.getElementById("preview")!;
+    const source = document.getElementById("source")!;
+    expect(preview.getAttribute("role")).toBe("tabpanel");
+    expect(preview.getAttribute("aria-labelledby")).toBe("preview-tab");
+    expect(source.getAttribute("aria-labelledby")).toBe("source-tab");
+
+    matches = false;
+    for (const cb of listeners) cb();
+    expect(preview.hasAttribute("role")).toBe(false);
+    expect(preview.getAttribute("aria-labelledby")).toBe("example-title");
+    expect(source.getAttribute("aria-labelledby")).toBe("source-title");
+  } finally {
+    window.matchMedia = origMatchMedia;
+  }
+
+  expect(document.getElementById("copy-source")?.textContent?.replace(/\s+/g, " ").trim()).toBe("Copy HTML");
+});
+
+it("announces demo resets and hides decorative status dots from AT", () => {
+  load(1440);
+  const [cancel] = document.querySelectorAll<HTMLElement>("#run .actions orc-button");
+  cancel.click();
+  expect(document.getElementById("workbench-status")?.textContent).toBe("Demo reset");
+
+  const dots = [...document.querySelectorAll("orc-status-dot")];
+  expect(dots.length).toBeGreaterThan(0);
+  expect(dots.every(d => d.getAttribute("aria-hidden") === "true" && !d.hasAttribute("label"))).toBe(true);
+});
