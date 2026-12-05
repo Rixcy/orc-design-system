@@ -2,6 +2,9 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 <Meta title="Foundations/Typography" />
 
+export const read = (name) =>
+  getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
 export const ROLES = [
   ["display", "Page and H1 titles", "The lazy path is the right path"],
   ["headline", "Section and run titles", "Grilling, plan, build, review"],
@@ -11,12 +14,21 @@ export const ROLES = [
   ["mono", "Inline and block code, logs", "orc-quick --mode quick"],
 ];
 
+export const PRIMITIVES = [
+  ["font-size-label", "font-weight-regular", "line-height-tight", "letter-spacing-normal"],
+  ["font-size-xs", "font-weight-semibold", "line-height-heading", "letter-spacing-label"],
+  ["font-size-mono", "font-weight-bold", "line-height-label", null],
+  ["font-size-sm", null, "line-height-body", null],
+  ["font-size-body", null, "line-height-display", null],
+  ["font-size-title", null, "line-height-mono", null],
+  ["font-size-headline", null, null, null],
+  ["font-size-display", null, null, null],
+];
+
 export const Specimen = () => (
   <div className="token-panel" style={{ display: "grid", gap: "28px" }}>
     {ROLES.map(([role, use, sample]) => {
-      const font = getComputedStyle(document.documentElement)
-        .getPropertyValue(`--orc-type-${role}`)
-        .trim();
+      const font = read(`--orc-type-${role}`);
       return (
         <div key={role}>
           <div
@@ -41,15 +53,40 @@ export const Specimen = () => (
   </div>
 );
 
+export const Primitives = () => (
+  <div className="token-panel" style={{ display: "grid", gap: "8px" }}>
+    {[
+      "font-size-label", "font-size-xs", "font-size-mono", "font-size-sm",
+      "font-size-body", "font-size-title", "font-size-headline", "font-size-display",
+      "font-weight-regular", "font-weight-semibold", "font-weight-bold",
+      "line-height-tight", "line-height-heading", "line-height-label",
+      "line-height-body", "line-height-display", "line-height-mono",
+      "letter-spacing-normal", "letter-spacing-label",
+    ].map((name) => (
+      <div key={name} style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+        <code style={{ fontSize: "12px", width: "26ch" }}>--orc-{name}</code>
+        <code style={{ fontSize: "12px", opacity: 0.7 }}>{read(`--orc-${name}`)}</code>
+      </div>
+    ))}
+  </div>
+);
+
 <div style={{ padding: "clamp(20px, 5vw, 56px)", maxWidth: "90ch" }}>
 
 # Typography
 
 Two families, six roles. Inter carries the interface; JetBrains Mono carries
-anything the machine wrote. The scale below is read live from
-`--orc-type-*` in `src/styles/typography.css`.
+anything the machine wrote. Both `--orc-type-*` shorthands and the granular
+atomic typography tokens are generated from `src/theme/foundations.tokens.json`.
 
 <Specimen />
+
+## Granular primitives
+
+`tokens.css` exposes the underlying size, weight, line-height, and
+letter-spacing tokens used across components and `typography.css`:
+
+<Primitives />
 
 ## Using it
 
@@ -57,7 +94,7 @@ anything the machine wrote. The scale below is read live from
 the `.orc-type-*` utility classes, or both:
 
 ```js
-import "@orc-tools/orc-design-system/tokens.css";     // --orc-font-sans / --orc-font-mono
+import "@orc-tools/orc-design-system/tokens.css";     // --orc-font-* primitives
 import "@orc-tools/orc-design-system/fonts.css";      // packaged Inter + JetBrains Mono
 import "@orc-tools/orc-design-system/typography.css"; // --orc-type-* + .orc-type-*
 ```
