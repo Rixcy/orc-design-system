@@ -33,8 +33,8 @@ const template = `
          room to breathe and a softer, panel-like corner. */
       padding: var(--orc-space-4, 16px) var(--orc-space-5, 24px);
       border-radius: var(--orc-radius-callout, 16px);
-      border: 1px solid transparent;
-      font-size: 14px;
+      border: var(--orc-border-width, 1px) solid transparent;
+      font-size: var(--orc-font-size-body, 14px);
       line-height: 1.5;
       overflow-wrap: break-word;
       color: var(--orc-text, #c7cfca);
@@ -47,7 +47,7 @@ const template = `
 
     .heading {
       margin: 0 0 var(--orc-space-1, 4px);
-      font-weight: 600;
+      font-weight: var(--orc-font-weight-semibold, 600);
       color: var(--orc-heading, #e0e5e2);
     }
 

@@ -24,14 +24,14 @@ const template = `
       align-items: center;
       justify-content: center;
       padding: 0;
-      border: 1px solid transparent;
-      border-radius: var(--orc-radius-md, 0.5rem);
+      border: var(--orc-border-width, 1px) solid transparent;
+      border-radius: var(--orc-radius-md, 8px);
       color: var(--orc-muted-strong, #aeb5b0);
       background: none;
       cursor: pointer;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
-      transition: background-color 120ms ease, border-color 120ms ease;
+      transition: background-color var(--orc-duration-fast, 120ms) var(--orc-ease-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), border-color var(--orc-duration-fast, 120ms) var(--orc-ease-standard, cubic-bezier(0.25, 0.1, 0.25, 1));
     }
 
     button:hover:not(:disabled) {
@@ -48,7 +48,7 @@ const template = `
 
     button:disabled {
       cursor: not-allowed;
-      opacity: 0.72;
+      opacity: var(--orc-opacity-disabled, 0.55);
     }
 
     svg {

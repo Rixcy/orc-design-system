@@ -79,7 +79,9 @@ describe("orc-tabs", () => {
       "border-bottom-color: var(--orc-green, #9dc76b)",
     );
     expect(selectedBlock).not.toContain("--orc-accent");
-    expect(css).toContain("border-bottom: 2px solid transparent");
+    expect(css).toContain(
+      "border-bottom: var(--orc-border-width-accent, 2px) solid transparent",
+    );
   });
 
   it("wires aria-controls and aria-labelledby between tabs and panels", () => {

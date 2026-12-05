@@ -100,7 +100,7 @@ const template = `
     }
 
     orc-menu::part(trigger):disabled {
-      opacity: 0.5;
+      opacity: var(--orc-opacity-disabled, 0.55);
     }
 
     :host([size="compact"]) orc-menu::part(trigger) {
