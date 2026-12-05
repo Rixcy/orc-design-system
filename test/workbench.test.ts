@@ -64,6 +64,9 @@ it("updates the mobile source while keeping the active tab", () => {
   expect(document.getElementById("source")!.hidden).toBe(true);
 });
 
+<<<<<<< HEAD
+=======
+>>>>>>> ad469f14e5b5f8a7c114be0db395fd053c021eb5
 it("exposes grouped listbox semantics and roving tabindex in the left menu", () => {
   load(1440);
   const aside = document.querySelector("aside")!;
@@ -177,4 +180,24 @@ it("announces demo resets and hides decorative status dots from AT", () => {
   const dots = [...document.querySelectorAll("orc-status-dot")];
   expect(dots.length).toBeGreaterThan(0);
   expect(dots.every(d => d.getAttribute("aria-hidden") === "true" && !d.hasAttribute("label"))).toBe(true);
+});
+
+it("places catalogue button status text on the left on desktop and resets below 760px", () => {
+  load(1440);
+  const rows = [...document.querySelectorAll<HTMLElement>("#catalogue .row")];
+  const buttonRow = rows.find(row => row.querySelector("a")?.firstChild?.textContent === "<orc-button>")!;
+  const splitRow = rows.find(row => row.querySelector("a")?.firstChild?.textContent === "<orc-split-button>")!;
+
+  buttonRow.querySelector<HTMLElement>("orc-button:not([variant])")!.click();
+  expect(buttonRow.querySelector(".sample output")?.textContent).toBe("Checks passed");
+
+  buttonRow.querySelector<HTMLElement>('orc-button[variant="ghost"]')!.click();
+  expect(buttonRow.querySelector(".sample output")?.textContent).toBe("Cancelled");
+
+  splitRow.querySelector<HTMLElement>("orc-button")!.click();
+  expect(splitRow.querySelector(".sample output")?.textContent).toBe("Checks passed");
+
+  const css = readFileSync("site/site.css", "utf8");
+  expect(css).toMatch(/\.sample output\s*\{\s*order:\s*-1;\s*\}/);
+  expect(css).toMatch(/@media\s*\(max-width:\s*760px\)\s*\{[\s\S]*\.sample output\s*\{\s*order:\s*0;\s*\}/);
 });
