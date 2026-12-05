@@ -1,15 +1,17 @@
+import type { OrcSelect } from "../src/define";
 import { examples, groups, mountExample, mountRun, runMarkup, type Example } from "./examples";
 
 // Tokenise only the static examples. Values entered in the demo never enter the source.
 function renderSource(markup: string, name: Example) {
   const code = document.querySelector("#source code")!;
   const tag = "orc-" + name;
+  const opening = new RegExp("<" + tag + "(?:\\s|>)");
   const lines = markup.split("\n");
   let selected = false;
   const nodes = lines.map((line, index) => {
     const row = document.createElement("span");
     row.className = "line";
-    if (new RegExp("<" + tag + "(?:\\s|>)").test(line)) selected = true;
+    if (opening.test(line)) selected = true;
     if (selected) row.classList.add("highlight");
     if (line.includes("</" + tag + ">")) selected = false;
 
@@ -67,7 +69,7 @@ function bindTabs() {
 
 export function initWorkbench() {
   const index = document.querySelector("aside")!;
-  const picker = document.querySelector("orc-select#picker") as import("../src/define").OrcSelect;
+  const picker = document.querySelector<OrcSelect>("#picker")!;
   const run = document.getElementById("run")!;
   const example = document.getElementById("example")!;
   const catalogue = document.getElementById("catalogue")!;
@@ -99,7 +101,11 @@ export function initWorkbench() {
       item.value = name;
       item.onclick = () => select(name);
       index.append(item);
-      picker.append(new Option(item.textContent, name, name === "textarea", name === "textarea"));
+      const option = document.createElement("option");
+      option.textContent = item.textContent;
+      option.value = name;
+      option.selected = name === "textarea";
+      picker.append(option);
     }
   }
   picker.syncCustomSelect();

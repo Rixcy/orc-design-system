@@ -160,7 +160,9 @@ h1 { font: var(--orc-type-display); line-height: 1.25; letter-spacing: -.03em; }
   flex-wrap: wrap;
   gap: 10px;
 }
-output { font-size: 13px; color: var(--orc-muted-strong); margin-right: auto; }
+output { font-size: 13px; color: var(--orc-muted-strong); }
+output:empty { display: none; }
+.actions output { margin-right: auto; }
 #source, .reference pre { background: var(--orc-code); }
 #source h2 { font: var(--orc-type-title); }
 pre, code {
@@ -243,7 +245,7 @@ pre, code {
   .mobile-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: var(--orc-panel); padding: 14px 4vw; }
   #picker { width: min(100%, 280px); }
   [role=tab] { padding: 10px 6px; }
-  [aria-selected=true] { color: var(--orc-green-text); text-decoration: underline; text-underline-offset: 5px; }
+  .mobile-controls [aria-selected=true] { color: var(--orc-green-text); text-decoration: underline; text-underline-offset: 5px; }
   .workbench section { border: 0; border-top: 1px solid var(--orc-border); }
   .pane-header { min-height: auto; padding: 18px 4vw; }
   h1 { font-size: 22px; }
