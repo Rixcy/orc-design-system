@@ -17,6 +17,7 @@ export interface FloatingLayerViewport {
 export interface FloatingLayerOptions {
   anchor: HTMLElement;
   layer: HTMLElement;
+  getAnchorRect?: () => Pick<DOMRect, "bottom" | "left" | "top">;
   gap?: number;
   padding?: number;
   onDismiss: (reason: FloatingLayerDismissReason) => boolean | void;
@@ -45,6 +46,20 @@ export function computeFloatingLayerPosition(
   return { left, top, placement };
 }
 
+// A separate scrolling pane leaves the anchor in place. Follow slots
+// and shadow hosts as well as ordinary ancestors.
+function scrollsAnchor(anchor: HTMLElement, event: Event): boolean {
+  const origin = event.composedPath()[0];
+  if (!(origin instanceof Node) || origin === anchor.ownerDocument) return true;
+  let node: Node | null = anchor;
+  while (node) {
+    if (node === origin) return true;
+    node = (node instanceof Element && node.assignedSlot) ||
+      (node instanceof ShadowRoot ? node.host : node.parentNode);
+  }
+  return false;
+}
+
 export class FloatingLayerController {
   private active = false;
   private readonly view: Window;
@@ -58,11 +73,14 @@ export class FloatingLayerController {
   private readonly onKeyDown = (event: KeyboardEvent): void => {
     if (event.key !== "Escape" || event.defaultPrevented) return;
     event.preventDefault();
+    event.stopPropagation();
     this.dismiss("escape");
   };
 
   private readonly onScroll = (event: Event): void => {
-    if (!this.eventIsWithin(this.options.layer, event)) this.dismiss("scroll");
+    if (!this.eventIsWithin(this.options.layer, event) && scrollsAnchor(this.options.anchor, event)) {
+      this.dismiss("scroll");
+    }
   };
 
   private readonly onViewportChange = (): void => this.update();
@@ -99,7 +117,7 @@ export class FloatingLayerController {
       return;
     }
 
-    const anchorRect = this.options.anchor.getBoundingClientRect();
+    const anchorRect = this.options.getAnchorRect?.() ?? this.options.anchor.getBoundingClientRect();
     const layerRect = this.options.layer.getBoundingClientRect();
     const position = computeFloatingLayerPosition(
       anchorRect,

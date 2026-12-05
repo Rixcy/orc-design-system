@@ -67,6 +67,7 @@ const stateStyles = `
  * `<orc-button>`, which it extends.
  *
  * @customElement orc-copy-button
+ * @csspart label
  * @attr {string} value - The text written to the clipboard.
  * @attr {"primary"|"ghost"} variant - Visual weight. Defaults to `primary`.
  * @attr {"default"|"compact"} size - Control density. Defaults to `default`.
@@ -90,6 +91,7 @@ export class OrcCopyButton extends OrcButton {
 
     const label = doc.createElement("span");
     label.className = "state-label";
+    label.setAttribute("part", "label");
     root.querySelector("button")?.append(label);
 
     const live = doc.createElement("span");

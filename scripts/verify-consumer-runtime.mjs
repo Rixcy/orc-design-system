@@ -67,6 +67,65 @@ try {
     await context.close();
   }
 
+  const controls = await browser.newPage();
+  await controls.goto(origin + "/?runtime=1", { waitUntil: "networkidle" });
+  await controls.evaluate(async () => {
+    const form = document.createElement("form");
+    form.innerHTML = `
+      <orc-accordion label="Settings" no-motion open>
+        <orc-select multiple name="tags" label="Tags">
+          <option selected>A</option>
+          <option disabled selected>B</option>
+          <option selected>C</option>
+        </orc-select>
+        <orc-range name="volume" label="Volume" value="25"></orc-range>
+        <orc-tooltip text="Pin the selection">
+          <orc-icon-button label="Pin" pressed="true"></orc-icon-button>
+        </orc-tooltip>
+      </orc-accordion>
+      <orc-toast-stack></orc-toast-stack>
+      <orc-split-button disabled label="Options">
+        <orc-button disabled>Run</orc-button>
+      </orc-split-button>`;
+    document.body.append(form);
+    await Promise.resolve();
+    const values = () => new URLSearchParams(new FormData(form)).toString();
+    if (values() !== "tags=A&tags=C&volume=25") throw new Error("Form submission failed: " + values());
+    form.querySelector("orc-range").value = 200;
+    if (!values().endsWith("volume=100")) throw new Error("Range was not clamped.");
+    form.reset();
+    if (!values().endsWith("volume=25")) throw new Error("Range was not reset.");
+    const split = form.querySelector("orc-split-button");
+    const menu = split.shadowRoot.querySelector("orc-menu");
+    const primary = split.querySelector("orc-button").shadowRoot.querySelector("button");
+    const opacity = () => [split, primary, menu.trigger].map(el => getComputedStyle(el).opacity).join();
+    if (opacity() !== "0.55,1,1") throw new Error("Uneven split opacity: " + opacity());
+    if (getComputedStyle(menu).marginInlineStart !== "-1px") throw new Error("Split seam did not overlap.");
+    split.querySelector("orc-button").disabled = false;
+    await Promise.resolve();
+    if (opacity() !== "1,1,0.55") throw new Error("Chevron disabled the primary: " + opacity());
+    const icon = form.querySelector("orc-icon-button");
+    icon.focus();
+    const popup = form.querySelector("orc-tooltip").shadowRoot.querySelector("[popover]");
+    if (!popup.matches(":popover-open") || icon.control.title) throw new Error("Tooltip focus failed.");
+    const stack = form.querySelector("orc-toast-stack");
+    const toast = stack.show("Saving", { tone: "loading" });
+    toast.update({ title: "Saved", tone: "success" });
+    if (stack.shadowRoot.querySelector('[role="status"]').textContent !== "Saved") throw new Error("Toast failed.");
+    toast.dismiss();
+  });
+  await controls.keyboard.press("Escape");
+  if (await controls.locator("orc-tooltip [popover]").isVisible()) throw new Error("Tooltip stayed open.");
+  const slider = controls.getByRole("slider", { name: "Volume" });
+  await slider.press("ArrowRight");
+  const submitted = await controls.locator("form").evaluate(form => new FormData(form).get("volume"));
+  if (submitted !== "26") throw new Error("Keyboard adjustment was not submitted: " + submitted);
+  await controls.getByRole("button", { name: "Settings" }).focus();
+  await controls.keyboard.press("Space");
+  if (await controls.getByRole("slider").isVisible()) throw new Error("Collapsed slider stayed visible.");
+  await controls.close();
+  console.log("Verified packaged fields, split button, tooltip, accordion and toast updates.");
+
   const cases = [
     { name: "system light", colorScheme: "light", saved: undefined, resolved: "light", palette: tokens.day },
     { name: "system dark", colorScheme: "dark", saved: undefined, resolved: "dark", palette: tokens.night },

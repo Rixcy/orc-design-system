@@ -1,4 +1,5 @@
 export {
+  OrcAccordion,
   OrcButton,
   OrcCallout,
   OrcCheckbox,
@@ -11,6 +12,7 @@ export {
   OrcLogomark,
   OrcMenu,
   OrcNavbar,
+  OrcRange,
   OrcSegmented,
   OrcSelect,
   OrcSplitButton,
@@ -20,6 +22,8 @@ export {
   OrcTabs,
   OrcTextarea,
   OrcThemeToggle,
+  OrcToastStack,
+  OrcTooltip,
   defineOrcElements,
 } from "./define";
 export type { OrcCopyDetail } from "./components/orc-copy-button";
@@ -37,6 +41,7 @@ export {
   type ThemeMode,
   type ThemeSubscriber,
 } from "./theme/controller";
+export type { OrcToastAction, OrcToastHandle, OrcToastOptions } from "./components/orc-toast-stack";
 export type {
   OrcColorRole,
   OrcDerivedColorRole,

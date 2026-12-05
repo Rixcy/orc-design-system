@@ -61,7 +61,7 @@ const template = `
       border: 0;
     }
   </style>
-  <span class="dot" aria-hidden="true"></span>
+  <span class="dot" part="dot" aria-hidden="true"></span>
   <span class="sr-only"></span>
 `;
 
@@ -70,6 +70,7 @@ const template = `
  * screen-reader-only label, optionally pulsing or announced live.
  *
  * @customElement orc-status-dot
+ * @csspart dot
  * @attr {"accent"|"muted"|"red"|"green"|"yellow"} tone - Dot colour.
  * @attr {boolean} pulse - Animates the dot; respects `prefers-reduced-motion`.
  * @attr {string} label - Text exposed to assistive technology.
