@@ -1,25 +1,66 @@
-import type { Meta, StoryObj } from "@storybook/web-components-vite";
 import { expect, userEvent } from "storybook/test";
 
+import preview from "../../.storybook/preview";
 import { defineOrcElements } from "../define";
 
 defineOrcElements();
 
-const meta = {
+interface AccordionArgs {
+  label: string;
+  body: string;
+  open: boolean;
+  headingLevel: number;
+  noMotion: boolean;
+}
+
+function renderAccordion(args: AccordionArgs): HTMLElement {
+  const surface = document.createElement("div");
+  surface.className = "story-surface story-stack";
+
+  const section = document.createElement("orc-accordion");
+  section.label = args.label;
+  if (args.open) section.setAttribute("open", "");
+  if (Number.isInteger(args.headingLevel) && args.headingLevel >= 1 && args.headingLevel <= 6) {
+    section.setAttribute("heading-level", String(args.headingLevel));
+  }
+  if (args.noMotion) section.setAttribute("no-motion", "");
+
+  const body = document.createElement("p");
+  body.textContent = args.body;
+  section.append(body);
+
+  surface.append(section);
+  return surface;
+}
+
+const meta = preview.type<{ args: AccordionArgs }>().meta({
   title: "Components/Accordion",
   component: "orc-accordion",
   tags: ["autodocs", "test"],
-  render: () => {
-    const section = document.createElement("orc-accordion");
-    section.label = "Advanced settings";
-    section.innerHTML = '<p>Changes take effect on the next run.</p>';
-    return section;
+  args: {
+    label: "Advanced settings",
+    body: "Changes take effect on the next run.",
+    open: false,
+    headingLevel: 0,
+    noMotion: false,
   },
-} satisfies Meta;
+  argTypes: {
+    label: { control: "text" },
+    body: { control: "text" },
+    open: { control: "boolean" },
+    headingLevel: {
+      control: { type: "number", min: 0, max: 6, step: 1 },
+      name: "heading-level",
+      description: "Heading rank (1-6); 0 omits the heading role.",
+    },
+    noMotion: { control: "boolean", name: "no-motion" },
+  },
+  render: (args) => renderAccordion(args),
+});
 
 export default meta;
 
-export const Default: StoryObj<typeof meta> = {
+export const Default = meta.story({
   play: async ({ canvasElement }) => {
     const section = canvasElement.querySelector("orc-accordion")!;
     await userEvent.click(section.shadowRoot!.querySelector("button")!);
@@ -27,4 +68,14 @@ export const Default: StoryObj<typeof meta> = {
     await userEvent.keyboard("{Enter}");
     await expect(section.open).toBe(false);
   },
-};
+});
+
+export const Open = meta.story({
+  args: {
+    open: true,
+  },
+  play: async ({ canvasElement }) => {
+    const section = canvasElement.querySelector("orc-accordion")!;
+    await expect(section.open).toBe(true);
+  },
+});
