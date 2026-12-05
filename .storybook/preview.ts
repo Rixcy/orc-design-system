@@ -1,15 +1,25 @@
 import addonA11y from "@storybook/addon-a11y";
 import addonDocs from "@storybook/addon-docs";
 import addonVitest from "@storybook/addon-vitest";
-import { definePreview } from "@storybook/web-components-vite";
+import {
+  definePreview,
+  setCustomElementsManifest,
+} from "@storybook/web-components-vite";
 import { GLOBALS_UPDATED } from "storybook/internal/core-events";
 import { addons } from "storybook/preview-api";
 
+import customElements from "../custom-elements.json";
 import "../src/styles/tokens.css";
 import "../src/styles/components.css";
 import "../src/styles/typography.css";
 import "./preview.css";
+import {
+  configureControlsArgTypes,
+  extractCustomElementArgTypes,
+} from "./controls";
 import { orcTheme } from "./orc-theme";
+
+setCustomElementsManifest(customElements);
 
 function applyTheme(mode: unknown): void {
   if (mode === "light" || mode === "dark") {
@@ -27,6 +37,7 @@ addons.getChannel().on(GLOBALS_UPDATED, ({ globals }) => {
 
 export default definePreview({
   addons: [addonDocs(), addonA11y(), addonVitest()],
+  argTypesEnhancers: [configureControlsArgTypes],
   decorators: [
     (Story, context) => {
       applyTheme(context.globals.theme);
@@ -56,13 +67,18 @@ export default definePreview({
     },
     controls: {
       expanded: true,
+      matchers: {
+        color: /(background|color)$/i,
+        date: /Date$/i,
+      },
     },
     // Docs pages render inside the preview but wear the manager's chrome, so
     // they take the same token-derived theme.
     docs: {
       theme: orcTheme(),
       toc: true,
-    },
+      extractArgTypes: extractCustomElementArgTypes,
+    } as Record<string, unknown>,
     layout: "fullscreen",
     options: {
       storySort: {

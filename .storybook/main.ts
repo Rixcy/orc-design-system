@@ -10,13 +10,10 @@ export default defineMain({
   ],
   framework: {
     name: "@storybook/web-components-vite",
-    options: {
-      customElementsManifest: "../custom-elements.json",
-    },
+    options: {},
   },
   features: {
     componentsManifest: true,
-    docgenServer: true,
   },
   staticDirs: ["../src/assets"],
 });
