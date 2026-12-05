@@ -35,7 +35,7 @@ ${modePicker}
 
 export const examples = {
   button: `<orc-button>Run checks</orc-button>
-<orc-button variant="ghost" disabled>Disabled</orc-button>`,
+<orc-button variant="ghost">Cancel</orc-button>`,
   switch: '<orc-switch label="Notify on escalation" checked></orc-switch>',
   "copy-button": '<orc-copy-button value="npm install @orc-tools/orc-design-system" variant="ghost">Copy install command</orc-copy-button>',
   "icon-button": `<orc-icon-button label="Jump to setup" href="#setup">
@@ -136,7 +136,16 @@ export function mountExample(container: HTMLElement, name: Example) {
     dialog.querySelector("orc-button")!.onclick = () => dialog.close();
   } else {
     const button = container.querySelector("orc-button");
-    if (button) button.onclick = () => burstConfetti(button);
+    if (button) {
+      const result = document.createElement("output");
+      container.append(result);
+      button.onclick = () => {
+        result.textContent = "Checks passed";
+        burstConfetti(button);
+      };
+      const cancel = container.querySelector<HTMLElement>('orc-button[variant="ghost"]');
+      if (cancel) cancel.onclick = () => { result.textContent = "Cancelled"; };
+    }
   }
   const branches = container.querySelector("orc-combobox");
   if (branches) {

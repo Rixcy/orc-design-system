@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { beforeEach, expect, it, vi } from "vitest";
+import { expect, it } from "vitest";
 import { defineOrcElements, type OrcSelect } from "../src/define";
 import { initWorkbench } from "../site/workbench";
 
@@ -12,21 +12,11 @@ function load(width: number) {
   initWorkbench();
 }
 
-beforeEach(() => {
-  vi.spyOn(window, "matchMedia").mockImplementation(query => ({
-    matches: query.includes("1100px") && window.innerWidth <= 1100,
-    addEventListener() {},
-    removeEventListener() {},
-    addListener() {},
-    removeListener() {},
-  }) as MediaQueryList);
-});
-
 it("pairs every registered element with a live example and copyable source", () => {
   load(1440);
   const registered: string[] = [];
   defineOrcElements({ get: () => undefined, define: (tag: string) => registered.push(tag) } as unknown as CustomElementRegistry);
-  const buttons = [...document.querySelectorAll("aside button")];
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("aside button")];
   expect(buttons.map(button => button.textContent).sort()).toEqual(registered.sort());
   for (const button of buttons) {
     button.click();
