@@ -9,11 +9,7 @@ import "../src/styles/tokens.css";
 import "../src/styles/components.css";
 import "../src/styles/typography.css";
 import "./preview.css";
-import {
-  configureControlsArgTypes,
-  extractCustomElementArgTypes,
-  extractCustomElementDescription,
-} from "./controls";
+import { configureControlsArgTypes } from "./controls";
 import { orcTheme } from "./orc-theme";
 
 function applyTheme(mode: unknown): void {
@@ -72,9 +68,7 @@ export default definePreview({
     docs: {
       theme: orcTheme(),
       toc: true,
-      extractArgTypes: extractCustomElementArgTypes,
-      extractComponentDescription: extractCustomElementDescription,
-    } as Record<string, unknown>,
+    },
     layout: "fullscreen",
     options: {
       storySort: {

@@ -12,7 +12,7 @@ interface RangeArgs {
   max: number;
   step: number;
   disabled: boolean;
-  ariaValuetext: string;
+  "aria-valuetext": string;
 }
 
 function renderRange(args: RangeArgs): HTMLElement {
@@ -26,8 +26,8 @@ function renderRange(args: RangeArgs): HTMLElement {
   slider.setAttribute("step", String(args.step));
   slider.setAttribute("value", String(args.value));
   if (args.disabled) slider.setAttribute("disabled", "");
-  if (args.ariaValuetext) {
-    slider.setAttribute("aria-valuetext", args.ariaValuetext);
+  if (args["aria-valuetext"]) {
+    slider.setAttribute("aria-valuetext", args["aria-valuetext"]);
   }
 
   surface.append(slider);
@@ -46,7 +46,7 @@ const meta = preview.type<{ args: RangeArgs }>().meta({
     max: 100,
     step: 5,
     disabled: false,
-    ariaValuetext: "",
+    "aria-valuetext": "",
   },
   argTypes: {
     label: { control: "text" },
@@ -55,7 +55,7 @@ const meta = preview.type<{ args: RangeArgs }>().meta({
     max: { control: "number" },
     step: { control: "number" },
     disabled: { control: "boolean" },
-    ariaValuetext: { control: "text", name: "aria-valuetext" },
+    "aria-valuetext": { control: "text" },
   },
   render: (args) => renderRange(args),
 });

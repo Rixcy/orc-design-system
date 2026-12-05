@@ -1,37 +1,28 @@
 import type {
   ArgTypesEnhancer,
+  InputType,
   StrictArgTypes,
-  StrictInputType,
 } from "storybook/internal/types";
 
 import customElements from "../custom-elements.json";
 
-interface ManifestType {
-  text?: string;
-}
-
 interface ManifestItem {
   kind?: string;
   name?: string;
-  description?: string;
-  default?: string;
-  defaultValue?: string;
-  static?: boolean;
-  readonly?: boolean;
   privacy?: string;
-  type?: ManifestType;
+  static?: boolean;
+  fieldName?: string;
 }
 
 interface ManifestDeclaration {
   tagName?: string;
-  description?: string;
   attributes?: ManifestItem[];
   members?: ManifestItem[];
-  properties?: ManifestItem[];
   events?: ManifestItem[];
   slots?: ManifestItem[];
   cssProperties?: ManifestItem[];
   cssParts?: ManifestItem[];
+  cssStates?: ManifestItem[];
 }
 
 interface ManifestModule {
@@ -40,40 +31,6 @@ interface ManifestModule {
 
 export interface CustomElementsManifest {
   modules?: ManifestModule[];
-}
-
-const NON_EDITABLE_CATEGORIES = new Set([
-  "events",
-  "slots",
-  "css custom properties",
-  "css shadow parts",
-]);
-
-const EDITABLE_CATEGORIES = new Set(["attributes", "properties"]);
-
-/**
- * Parses a JSDoc union of string literals (e.g. `"primary"|"ghost"`) into
- * option values for radio/select controls. Returns null for non-unions.
- */
-export function parseUnionLiteralOptions(
-  typeText: string | undefined,
-): string[] | null {
-  if (!typeText || !typeText.includes("|")) return null;
-
-  const segments = typeText.split("|").map((part) => part.trim());
-  if (segments.length < 2) return null;
-
-  const options: string[] = [];
-  for (const segment of segments) {
-    if (segment.length < 2) return null;
-    const quote = segment[0];
-    if ((quote !== '"' && quote !== "'") || segment[segment.length - 1] !== quote) {
-      return null;
-    }
-    options.push(segment.slice(1, -1));
-  }
-
-  return options;
 }
 
 function findDeclaration(
@@ -90,192 +47,152 @@ function findDeclaration(
   return undefined;
 }
 
-function addNonEditableEntries(
-  result: Record<string, StrictInputType>,
-  items: ManifestItem[] | undefined,
-  category: "events" | "slots" | "css custom properties" | "css shadow parts",
-  prefix: string,
-): void {
-  for (const item of items ?? []) {
-    const rawName = item.name ?? "";
-    const displayName = category === "slots" && rawName === "" ? "default" : rawName;
-    if (!displayName) continue;
-
-    // Keep attributes/properties intact when a CSS part, slot, or event shares
-    // the same identifier (e.g. `heading`, `label`, `dot`, `open`).
-    const key = displayName in result ? `${prefix}:${displayName}` : displayName;
-    const typeText = item.type?.text;
-    const defaultValue =
-      item.default !== undefined ? item.default : item.defaultValue;
-
-    const table: NonNullable<StrictInputType["table"]> = { category };
-    if (typeText) {
-      table.type = { summary: typeText };
-    }
-    if (defaultValue !== undefined) {
-      table.defaultValue = { summary: String(defaultValue) };
-    }
-
-    result[key] = {
-      name: displayName,
-      description: item.description,
-      type: { name: "other", value: "void" },
-      control: { disable: true },
-      table,
-    };
-  }
-}
-
-/**
- * Extracts a component's top-level JSDoc description from the Custom Elements
- * Manifest without relying on the deprecated runtime manifest setter.
- */
-export function extractCustomElementDescription(
-  tagName: string,
-  manifest: CustomElementsManifest = customElements as CustomElementsManifest,
-): string | undefined {
-  return findDeclaration(tagName, manifest)?.description;
-}
-
-/**
- * Extracts Storybook ArgTypes from a Custom Elements Manifest declaration
- * without letting CSS parts, slots, or events collide with attributes.
- */
-export function extractCustomElementArgTypes(
-  tagName: string,
-  manifest: CustomElementsManifest = customElements as CustomElementsManifest,
-): StrictArgTypes | undefined {
-  const declaration = findDeclaration(tagName, manifest);
-  if (!declaration) return undefined;
-
-  const result: Record<string, StrictInputType> = {};
-
-  for (const attr of declaration.attributes ?? []) {
-    if (!attr.name) continue;
-    const typeText = attr.type?.text;
-    const defaultValue =
-      attr.default !== undefined ? attr.default : attr.defaultValue;
-    const enumOptions = parseUnionLiteralOptions(typeText);
-
-    const table: NonNullable<StrictInputType["table"]> = {
-      category: "attributes",
-      ...(typeText ? { type: { summary: typeText } } : {}),
-      ...(defaultValue !== undefined
-        ? { defaultValue: { summary: String(defaultValue) } }
-        : {}),
-    };
-
-    if (enumOptions) {
-      result[attr.name] = {
-        name: attr.name,
-        description: attr.description,
-        type: { name: "enum", value: enumOptions },
-        options: enumOptions,
-        control: {
-          type: enumOptions.length <= 5 ? "radio" : "select",
-          disable: false,
-        },
-        table,
-      };
-    } else {
-      result[attr.name] = {
-        name: attr.name,
-        description: attr.description,
-        type: {
-          name:
-            typeText === "boolean" || typeText === "number" || typeText === "string"
-              ? typeText
-              : "string",
-        },
-        table,
-      };
-    }
-  }
-
-  const members = [
-    ...(declaration.members ?? []),
-    ...(declaration.properties ?? []),
-  ];
-  for (const member of members) {
-    if (!member.name) continue;
-    if (member.kind && member.kind !== "field") continue;
-    if (member.static || member.readonly || member.privacy === "private") continue;
-    if (member.name in result) continue;
-
-    const typeText = member.type?.text;
-    const defaultValue =
-      member.default !== undefined ? member.default : member.defaultValue;
-
-    result[member.name] = {
-      name: member.name,
-      description: member.description,
-      type: {
-        name:
-          typeText === "boolean" || typeText === "number" || typeText === "string"
-            ? typeText
-            : "string",
-      },
-      table: {
-        category: "properties",
-        ...(typeText ? { type: { summary: typeText } } : {}),
-        ...(defaultValue !== undefined
-          ? { defaultValue: { summary: String(defaultValue) } }
-          : {}),
-      },
-    };
-  }
-
-  addNonEditableEntries(result, declaration.events, "events", "event");
-  addNonEditableEntries(result, declaration.slots, "slots", "slot");
-  addNonEditableEntries(
-    result,
-    declaration.cssProperties,
-    "css custom properties",
-    "cssprop",
+function isPublicMember(member: ManifestItem): member is ManifestItem & { name: string } {
+  return (
+    Boolean(member.name) &&
+    member.privacy !== "private" &&
+    member.privacy !== "protected" &&
+    member.static !== true &&
+    !member.name!.startsWith("#")
   );
-  addNonEditableEntries(result, declaration.cssParts, "css shadow parts", "part");
+}
 
-  return result;
+function hasActiveControl(argType: InputType | undefined): boolean {
+  const control = argType?.control;
+  if (!control) return false;
+  if (typeof control === "string") return true;
+  if (typeof control === "object") {
+    return !("disable" in control && control.disable === true);
+  }
+  return false;
+}
+
+function backingField(
+  attribute: ManifestItem,
+  fields: Array<ManifestItem & { name: string }>,
+): (ManifestItem & { name: string }) | undefined {
+  if (attribute.fieldName === undefined) return undefined;
+  return fields.find((field) => field.name === attribute.fieldName);
+}
+
+function isAttributeField(
+  attribute: ManifestItem,
+  boundField: (ManifestItem & { name: string }) | undefined,
+  field: ManifestItem & { name: string },
+): boolean {
+  return (
+    boundField === field ||
+    (attribute.fieldName === undefined && attribute.name === field.name)
+  );
+}
+
+function disableKey(
+  next: Record<string, InputType>,
+  existingArgTypes: Record<string, InputType>,
+  key: string,
+): void {
+  if (hasActiveControl(existingArgTypes[key])) return;
+  next[key] = {
+    ...existingArgTypes[key],
+    control: { disable: true },
+  };
 }
 
 /**
- * Disables interactive controls on non-editable API documentation rows and on
- * custom-element attributes/properties that are not wired into `initialArgs`.
+ * Emits `{ control: { disable: true } }` overrides for Storybook 11's
+ * `docgen-worker` argType keys (`-event`, `-method`, `-slot`, `-part`,
+ * `-state`, CSS custom properties, and unwired attributes/properties) so
+ * `mergeServiceArgTypes` does not show dead `"Set string"` / `"Setup controls"`
+ * widgets while preserving full API documentation in Docs.
  */
-export const configureControlsArgTypes: ArgTypesEnhancer = ((context) => {
-  const argTypes = context.argTypes ?? {};
-  const initialArgs = context.initialArgs ?? {};
-  const next: StrictArgTypes = {};
+export function docgenDisabledArgTypes(
+  tagName: string,
+  initialArgs: Record<string, unknown>,
+  existingArgTypes: StrictArgTypes = {},
+  manifest: CustomElementsManifest = customElements as CustomElementsManifest,
+): StrictArgTypes {
+  const declaration = findDeclaration(tagName, manifest);
+  if (!declaration) return existingArgTypes;
 
-  for (const [key, argType] of Object.entries(argTypes)) {
-    const category = argType?.table?.category;
-    const hasExplicitActiveControl = Boolean(
-      argType?.control &&
-        typeof argType.control === "object" &&
-        "disable" in argType.control &&
-        argType.control.disable === false,
-    );
-    const isVoid =
-      argType?.type?.name === "other" &&
-      "value" in argType.type &&
-      argType.type.value === "void";
+  const existing = existingArgTypes as Record<string, InputType>;
+  const next: Record<string, InputType> = { ...existing };
 
-    if (
-      (category && NON_EDITABLE_CATEGORIES.has(category) && !hasExplicitActiveControl) ||
-      (category && EDITABLE_CATEGORIES.has(category) && !(key in initialArgs)) ||
-      (isVoid && !(key in initialArgs))
-    ) {
-      next[key] = {
-        ...argType,
-        control: { disable: true },
-      };
-      continue;
-    }
-
-    next[key] = argType;
+  for (const event of declaration.events ?? []) {
+    if (event.name) disableKey(next, existing, `${event.name}-event`);
   }
 
-  return next;
-}) as ArgTypesEnhancer;
+  for (const member of declaration.members ?? []) {
+    if (member.kind === "method" && isPublicMember(member)) {
+      disableKey(next, existing, `${member.name}-method`);
+    }
+  }
 
-configureControlsArgTypes.secondPass = true;
+  for (const slot of declaration.slots ?? []) {
+    disableKey(next, existing, `${slot.name || "default"}-slot`);
+  }
+
+  for (const part of declaration.cssParts ?? []) {
+    if (part.name) disableKey(next, existing, `${part.name}-part`);
+  }
+
+  for (const state of declaration.cssStates ?? []) {
+    if (state.name) disableKey(next, existing, `${state.name}-state`);
+  }
+
+  for (const prop of declaration.cssProperties ?? []) {
+    if (prop.name) disableKey(next, existing, prop.name);
+  }
+
+  const allFields = (declaration.members ?? []).filter(
+    (member): member is ManifestItem & { name: string } =>
+      member.kind === "field" && Boolean(member.name),
+  );
+  const publicFields = allFields.filter(isPublicMember);
+  const attributes = (declaration.attributes ?? []).flatMap((attribute) => {
+    if (!attribute.name) return [];
+    const bound = backingField(attribute, allFields);
+    if (bound && !isPublicMember(bound)) return [];
+    return [{ attribute, bound }];
+  });
+
+  const propertyKeys = new Set<string>();
+  for (const field of publicFields) {
+    const folds = attributes.some(
+      ({ attribute, bound }) =>
+        attribute.name === field.name && isAttributeField(attribute, bound, field),
+    );
+    if (folds) continue;
+
+    propertyKeys.add(field.name);
+    if (!(field.name in initialArgs)) {
+      disableKey(next, existing, field.name);
+    }
+  }
+
+  for (const { attribute } of attributes) {
+    const attrName = attribute.name!;
+    const key = propertyKeys.has(attrName) ? `${attrName}-attr` : attrName;
+    if (!(key in initialArgs)) {
+      disableKey(next, existing, key);
+    }
+  }
+
+  return next as StrictArgTypes;
+}
+
+/**
+ * First-pass argTypes enhancer (runs even when `features.docgenServer` is
+ * enabled) that merges `control: { disable: true }` overrides onto non-editable
+ * and unwired Custom Elements Manifest rows.
+ */
+export const configureControlsArgTypes: ArgTypesEnhancer = (context) => {
+  if (typeof context.component !== "string") {
+    return context.argTypes;
+  }
+
+  return docgenDisabledArgTypes(
+    context.component,
+    context.initialArgs ?? {},
+    context.argTypes ?? {},
+  );
+};
