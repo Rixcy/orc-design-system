@@ -64,9 +64,6 @@ it("updates the mobile source while keeping the active tab", () => {
   expect(document.getElementById("source")!.hidden).toBe(true);
 });
 
-<<<<<<< HEAD
-=======
->>>>>>> ad469f14e5b5f8a7c114be0db395fd053c021eb5
 it("exposes grouped listbox semantics and roving tabindex in the left menu", () => {
   load(1440);
   const aside = document.querySelector("aside")!;
