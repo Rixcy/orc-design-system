@@ -54,7 +54,7 @@
       <div class="workbench">
         <aside aria-label="Element index"></aside>
         <div class="mobile-controls">
-          <orc-select id="picker" aria-label="Element" searchable></orc-select>
+          <orc-select id="picker" label="Element" label-hidden searchable></orc-select>
           <div role="tablist" aria-label="Workbench">
             <button type="button" role="tab" id="preview-tab" aria-controls="preview">Preview</button>
             <button type="button" role="tab" id="source-tab" aria-controls="source">Source</button>
@@ -152,5 +152,20 @@ import { defineOrcElements } from "@orc-tools/orc-design-system";
 defineOrcElements();</code></pre>
       </section>
     </main>
+
+    <footer class="site-footer" aria-label="Accessibility status">
+      <div class="footer-inner">
+        <div class="a11y-status">
+          <orc-status-dot tone="green" aria-hidden="true"></orc-status-dot>
+          <strong>WCAG 2.2 AA</strong>
+          <span class="sep" aria-hidden="true">·</span>
+          <span class="scope">Checked with axe-core across all 25 components in Day &amp; Night themes</span>
+        </div>
+        <a class="footer-link" href="https://storybook.orc.tools">
+          Accessibility checks in Storybook
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+      </div>
+    </footer>
   </body>
 </html>

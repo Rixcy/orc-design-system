@@ -244,6 +244,7 @@ only, and nothing is pushed without `--pr`.
 ```bash
 bun run storybook       # component workbench + docs at :6006
 bun run test            # unit + browser tests (Vitest)
+bun run test:a11y       # Storybook + docs site WCAG 2.2 AA checks
 bun run typecheck       # type-only pass
 bun run build           # theme check → Vite build → static assets → verify
 ```
