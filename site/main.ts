@@ -17,9 +17,14 @@ theme.subscribe((mode, resolved) => {
   const label = resolved === "dark" ? "Night" : "Day";
   toggle.dataset.theme = resolved;
   toggle.querySelector("span")!.textContent = label;
-  const next = { system: "day", light: "night", dark: "system" }[mode];
-  toggle.title = `Theme: ${mode}. Switch to ${next}`;
-  toggle.setAttribute("aria-label", `${label} theme. Switch to ${next}`);
+  const description =
+    mode === "system"
+      ? `${label} (system). ${resolved === "light" ? "Lock to Day" : "Switch to Day"}`
+      : mode === "light"
+        ? "Day theme. Switch to Night"
+        : "Night theme. Switch to system";
+  toggle.title = description;
+  toggle.setAttribute("aria-label", description);
 });
 
 initWorkbench();
