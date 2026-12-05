@@ -9,8 +9,8 @@ interface AccordionArgs {
   label: string;
   body: string;
   open: boolean;
-  headingLevel: number;
-  noMotion: boolean;
+  "heading-level": number;
+  "no-motion": boolean;
 }
 
 function renderAccordion(args: AccordionArgs): HTMLElement {
@@ -20,10 +20,11 @@ function renderAccordion(args: AccordionArgs): HTMLElement {
   const section = document.createElement("orc-accordion");
   section.label = args.label;
   if (args.open) section.setAttribute("open", "");
-  if (Number.isInteger(args.headingLevel) && args.headingLevel >= 1 && args.headingLevel <= 6) {
-    section.setAttribute("heading-level", String(args.headingLevel));
+  const headingLevel = args["heading-level"];
+  if (Number.isInteger(headingLevel) && headingLevel >= 1 && headingLevel <= 6) {
+    section.setAttribute("heading-level", String(headingLevel));
   }
-  if (args.noMotion) section.setAttribute("no-motion", "");
+  if (args["no-motion"]) section.setAttribute("no-motion", "");
 
   const body = document.createElement("p");
   body.textContent = args.body;
@@ -41,19 +42,18 @@ const meta = preview.type<{ args: AccordionArgs }>().meta({
     label: "Advanced settings",
     body: "Changes take effect on the next run.",
     open: false,
-    headingLevel: 0,
-    noMotion: false,
+    "heading-level": 0,
+    "no-motion": false,
   },
   argTypes: {
     label: { control: "text" },
     body: { control: "text" },
     open: { control: "boolean" },
-    headingLevel: {
+    "heading-level": {
       control: { type: "number", min: 0, max: 6, step: 1 },
-      name: "heading-level",
       description: "Heading rank (1-6); 0 omits the heading role.",
     },
-    noMotion: { control: "boolean", name: "no-motion" },
+    "no-motion": { control: "boolean" },
   },
   render: (args) => renderAccordion(args),
 });
