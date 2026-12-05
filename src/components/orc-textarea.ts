@@ -51,6 +51,7 @@ const template = `
  * @csspart field
  * @csspart input
  * @attr {string} label - Visible label text, wired to the textarea via for/id.
+ * @attr {boolean} label-hidden - Visually hides the label while keeping it as the accessible name.
  * @attr {string} aria-label - Accessible name used when no visible label is set.
  * @attr {string} placeholder - Native placeholder text.
  * @attr {boolean} disabled - Disables the inner textarea.
@@ -65,7 +66,7 @@ const template = `
  */
 export class OrcTextarea extends HTMLElementBase {
   static get observedAttributes(): string[] {
-    return ["label", "aria-label", "placeholder", "disabled", "rows", "description"];
+    return ["label", "label-hidden", "aria-label", "placeholder", "disabled", "rows", "description"];
   }
 
   private readonly elementId = `orc-textarea-${++instanceCount}`;
@@ -123,6 +124,7 @@ export class OrcTextarea extends HTMLElementBase {
     const labelText = this.getAttribute("label")?.trim() ?? "";
     label.textContent = labelText;
     label.hidden = labelText === "";
+    label.classList.toggle("sr-only", labelText !== "" && this.hasAttribute("label-hidden"));
 
     // A composer with no visible label still needs a name; forward the host's
     // aria-label rather than inventing a second labelling attribute.

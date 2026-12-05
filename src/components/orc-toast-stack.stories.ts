@@ -2,6 +2,7 @@ import { expect, userEvent } from "storybook/test";
 
 import preview from "../../.storybook/preview";
 import { defineOrcElements } from "../define";
+import type { OrcToastStack } from "./orc-toast-stack";
 
 defineOrcElements();
 
@@ -15,7 +16,7 @@ interface ToastStackArgs {
 function renderToastStack(args: ToastStackArgs): HTMLElement {
   const surface = document.createElement("div");
   surface.className = "story-surface";
-  const stack = document.createElement("orc-toast-stack");
+  const stack = document.createElement("orc-toast-stack") as OrcToastStack;
   const button = document.createElement("button");
   button.type = "button";
   button.className = "story-action";
@@ -73,5 +74,47 @@ export const Default = meta.story({
     await expect(root.querySelector("strong")).toHaveTextContent("Uploaded");
     await userEvent.click(root.querySelector("button")!);
     await expect(root.querySelector("article")).toBeNull();
+  },
+});
+
+export const ActiveTones = meta.story({
+  render: () => {
+    const surface = document.createElement("div");
+    surface.className = "story-surface story-stack";
+    surface.style.minHeight = "360px";
+
+    const stack = document.createElement("orc-toast-stack") as OrcToastStack;
+    surface.append(stack);
+
+    stack.show("Syncing dependencies", {
+      tone: "loading",
+      description: "Checking lockfile parity.",
+      duration: 0,
+    });
+    stack.show("Deploy failed", {
+      tone: "error",
+      description: "Preview health check timed out.",
+      duration: 0,
+      actions: [{ label: "Retry", onClick: () => {} }],
+    });
+    stack.show("Checks passed", {
+      tone: "success",
+      description: "All 25 components verified.",
+      duration: 0,
+    });
+    stack.show("New update ready", {
+      tone: "info",
+      description: "Reload to apply workspace changes.",
+      duration: 0,
+      actions: [{ label: "Reload", onClick: () => {} }],
+    });
+
+    return surface;
+  },
+  play: async ({ canvasElement }) => {
+    const root = canvasElement.querySelector("orc-toast-stack")!.shadowRoot!;
+    await expect(root.querySelectorAll("article")).toHaveLength(4);
+    await expect(root.querySelectorAll('[role="alert"]')).toHaveLength(1);
+    await expect(root.querySelectorAll('[role="status"]')).toHaveLength(3);
   },
 });

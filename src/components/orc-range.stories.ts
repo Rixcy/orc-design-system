@@ -2,6 +2,7 @@ import { expect } from "storybook/test";
 
 import preview from "../../.storybook/preview";
 import { defineOrcElements } from "../define";
+import type { OrcRange } from "./orc-range";
 
 defineOrcElements();
 
@@ -19,7 +20,7 @@ function renderRange(args: RangeArgs): HTMLElement {
   const surface = document.createElement("div");
   surface.className = "story-surface story-stack";
 
-  const slider = document.createElement("orc-range");
+  const slider = document.createElement("orc-range") as OrcRange;
   slider.setAttribute("label", args.label);
   slider.setAttribute("min", String(args.min));
   slider.setAttribute("max", String(args.max));
@@ -76,9 +77,26 @@ export const Default = meta.story({
 export const Disabled = meta.story({
   args: {
     disabled: true,
+    value: 40 as never,
   },
   play: async ({ canvasElement }) => {
     const slider = canvasElement.querySelector("orc-range")!;
     await expect(slider.control).toBeDisabled();
+  },
+});
+
+export const CustomBounds = meta.story({
+  args: {
+    label: "Retry delay",
+    min: 0,
+    max: 10,
+    step: 2,
+    value: 6 as never,
+    "aria-valuetext": "6 seconds",
+  },
+  play: async ({ canvasElement }) => {
+    const slider = canvasElement.querySelector("orc-range")!;
+    await expect(slider.control).toHaveAttribute("aria-valuetext", "6 seconds");
+    await expect(slider.shadowRoot!.querySelector('[part="value"]')).toHaveTextContent("6");
   },
 });

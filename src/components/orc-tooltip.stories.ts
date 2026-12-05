@@ -2,6 +2,7 @@ import { expect, userEvent } from "storybook/test";
 
 import preview from "../../.storybook/preview";
 import { defineOrcElements } from "../define";
+import type { OrcTooltip } from "./orc-tooltip";
 
 defineOrcElements();
 
@@ -13,8 +14,9 @@ interface TooltipArgs {
 function renderTooltip(args: TooltipArgs): HTMLElement {
   const surface = document.createElement("div");
   surface.className = "story-surface";
+  surface.style.paddingTop = "56px";
 
-  const tip = document.createElement("orc-tooltip");
+  const tip = document.createElement("orc-tooltip") as OrcTooltip;
   tip.text = args.text;
 
   const trigger = document.createElement("button");
@@ -52,5 +54,43 @@ export const Default = meta.story({
     await expect(bubble).toBeVisible();
     await userEvent.keyboard("{Escape}");
     await expect(bubble).not.toBeVisible();
+  },
+});
+
+export const Visible = meta.story({
+  play: async ({ canvasElement }) => {
+    const tip = canvasElement.querySelector("orc-tooltip")!;
+    const trigger = tip.querySelector("button")!;
+    const bubble = tip.shadowRoot!.querySelector('[part="bubble"]')!;
+    trigger.focus();
+    await expect(bubble).toBeVisible();
+    await expect(trigger).toHaveAttribute("aria-describedby");
+  },
+});
+
+export const WithOrcButton = meta.story({
+  render: (args) => {
+    const surface = document.createElement("div");
+    surface.className = "story-surface";
+    surface.style.paddingTop = "56px";
+
+    const tip = document.createElement("orc-tooltip") as OrcTooltip;
+    tip.text = args.text;
+
+    const button = document.createElement("orc-button");
+    button.setAttribute("variant", "ghost");
+    button.textContent = args.triggerLabel;
+
+    tip.append(button);
+    surface.append(tip);
+    return surface;
+  },
+  play: async ({ canvasElement }) => {
+    const tip = canvasElement.querySelector("orc-tooltip")!;
+    const button = tip.querySelector("orc-button")!;
+    const bubble = tip.shadowRoot!.querySelector('[part="bubble"]')!;
+    button.focus();
+    await expect(bubble).toBeVisible();
+    await expect(button.shadowRoot!.querySelector("button")).toHaveAttribute("aria-describedby");
   },
 });

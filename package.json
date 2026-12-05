@@ -73,6 +73,8 @@
     "storybook": "bun run analyze && storybook dev -p 6006",
     "build-storybook": "bun run analyze && storybook build -o storybook-static",
     "test-storybook": "vitest run --project 'storybook*'",
+    "test:site-a11y": "vitest run --config vitest.site-a11y.config.ts",
+    "test:a11y": "bun run test-storybook && bun run test:site-a11y",
     "pack:proof": "node scripts/pack-proof.mjs",
     "consumer:proof": "bun run pack:proof && node scripts/install-consumer-package.mjs && bun run --cwd fixtures/vite-consumer build && node scripts/verify-consumer-runtime.mjs",
     "prepack": "bun run build",

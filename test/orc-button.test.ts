@@ -178,4 +178,11 @@ describe("orc-button", () => {
     host.shadowRoot?.querySelector("button")?.click();
     expect(clicks).toBe(0);
   });
+
+  it("forwards focus() to the inner button", () => {
+    const host = createButton();
+    const button = getButton(host);
+    host.focus();
+    expect(host.shadowRoot?.activeElement).toBe(button);
+  });
 });

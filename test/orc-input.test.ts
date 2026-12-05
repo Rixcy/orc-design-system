@@ -53,4 +53,19 @@ describe("orc-input", () => {
     expect(field.getAttribute("size")).toBe("compact");
     expect(field.shadowRoot!.querySelector("input")).toBeTruthy();
   });
+
+  it("visually hides the label with label-hidden while keeping it wired via for/id", () => {
+    const field = document.createElement("orc-input");
+    field.setAttribute("label", "Search");
+    field.setAttribute("label-hidden", "");
+    document.body.append(field);
+
+    const label = field.shadowRoot!.querySelector("label")!;
+    const input = field.shadowRoot!.querySelector("input")!;
+    expect(label.textContent).toBe("Search");
+    expect(label.hidden).toBe(false);
+    expect(label.classList.contains("sr-only")).toBe(true);
+    expect(label.getAttribute("for")).toBe(input.id);
+    expect(input.hasAttribute("aria-label")).toBe(false);
+  });
 });
