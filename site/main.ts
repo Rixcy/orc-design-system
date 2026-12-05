@@ -5,27 +5,14 @@ import "../src/styles/scrollbar.css";
 import "./site.css";
 
 import { initWorkbench } from "./workbench";
+import { bindThemeToggle } from "./theme-toggle";
 import { defineOrcElements } from "../src/define";
 import { createThemeController } from "../src/theme/controller";
 import tokens from "../src/theme/orc-tokens.json";
 
 defineOrcElements();
 const theme = createThemeController({ document });
-const toggle = document.querySelector<HTMLButtonElement>("#theme")!;
-toggle.onclick = () => theme.cycle();
-theme.subscribe((mode, resolved) => {
-  const label = resolved === "dark" ? "Night" : "Day";
-  toggle.dataset.theme = resolved;
-  toggle.querySelector("span")!.textContent = label;
-  const description =
-    mode === "system"
-      ? `${label} (system). ${resolved === "light" ? "Lock to Day" : "Switch to Day"}`
-      : mode === "light"
-        ? "Day theme. Switch to Night"
-        : "Night theme. Switch to system";
-  toggle.title = description;
-  toggle.setAttribute("aria-label", description);
-});
+bindThemeToggle(theme, document.querySelector<HTMLButtonElement>("#theme")!);
 
 initWorkbench();
 document.querySelector("#copy-install")!.setAttribute("value", document.querySelector("#install")!.textContent!);

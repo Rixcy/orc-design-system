@@ -137,6 +137,7 @@ svg {
   padding: 8px 14px;
   border-radius: var(--orc-radius-md);
   border: 1px solid var(--orc-border);
+  touch-action: manipulation;
 }
 #theme:hover, aside button:hover { background: var(--orc-button-hover); }
 #theme[data-theme=light] #moon, #theme[data-theme=dark] #sun { display: none; }
