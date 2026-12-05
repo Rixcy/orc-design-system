@@ -1,14 +1,10 @@
 import addonA11y from "@storybook/addon-a11y";
 import addonDocs from "@storybook/addon-docs";
 import addonVitest from "@storybook/addon-vitest";
-import {
-  definePreview,
-  setCustomElementsManifest,
-} from "@storybook/web-components-vite";
+import { definePreview } from "@storybook/web-components-vite";
 import { GLOBALS_UPDATED } from "storybook/internal/core-events";
 import { addons } from "storybook/preview-api";
 
-import customElements from "../custom-elements.json";
 import "../src/styles/tokens.css";
 import "../src/styles/components.css";
 import "../src/styles/typography.css";
@@ -16,10 +12,9 @@ import "./preview.css";
 import {
   configureControlsArgTypes,
   extractCustomElementArgTypes,
+  extractCustomElementDescription,
 } from "./controls";
 import { orcTheme } from "./orc-theme";
-
-setCustomElementsManifest(customElements);
 
 function applyTheme(mode: unknown): void {
   if (mode === "light" || mode === "dark") {
@@ -78,6 +73,7 @@ export default definePreview({
       theme: orcTheme(),
       toc: true,
       extractArgTypes: extractCustomElementArgTypes,
+      extractComponentDescription: extractCustomElementDescription,
     } as Record<string, unknown>,
     layout: "fullscreen",
     options: {

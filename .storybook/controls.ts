@@ -127,6 +127,17 @@ function addNonEditableEntries(
 }
 
 /**
+ * Extracts a component's top-level JSDoc description from the Custom Elements
+ * Manifest without relying on the deprecated runtime manifest setter.
+ */
+export function extractCustomElementDescription(
+  tagName: string,
+  manifest: CustomElementsManifest = customElements as CustomElementsManifest,
+): string | undefined {
+  return findDeclaration(tagName, manifest)?.description;
+}
+
+/**
  * Extracts Storybook ArgTypes from a Custom Elements Manifest declaration
  * without letting CSS parts, slots, or events collide with attributes.
  */
