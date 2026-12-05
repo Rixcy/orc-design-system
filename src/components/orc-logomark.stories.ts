@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/web-components-vite";
 import { expect } from "storybook/test";
 
+import preview from "../../.storybook/preview";
 import { OrcLogomark } from "./orc-logomark";
 import { OrcNavbar } from "./orc-navbar";
 
@@ -18,7 +18,7 @@ function createLogomark(size?: "sm" | "md" | "lg", product?: string): HTMLElemen
   return mark;
 }
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Logomark",
   component: "orc-logomark",
   tags: ["autodocs", "test"],
@@ -28,20 +28,19 @@ const meta = {
     wrap.append(createLogomark(undefined, "design-system"));
     return wrap;
   },
-} satisfies Meta;
+});
 
 export default meta;
-type Story = StoryObj;
 
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvasElement }) => {
     const mark = canvasElement.querySelector("orc-logomark");
     const word = mark?.shadowRoot?.querySelector(".word");
     await expect(word?.textContent?.trim()).toBe("/orc design-system");
   },
-};
+});
 
-export const WithoutProduct: Story = {
+export const WithoutProduct = meta.story({
   render: () => {
     const wrap = document.createElement("div");
     wrap.className = "story-surface story-stack";
@@ -53,9 +52,9 @@ export const WithoutProduct: Story = {
     const product = mark?.shadowRoot?.querySelector(".product");
     await expect(product?.textContent).toBe("");
   },
-};
+});
 
-export const Sizes: Story = {
+export const Sizes = meta.story({
   render: () => {
     const wrap = document.createElement("div");
     wrap.className = "story-surface story-stack";
@@ -80,9 +79,9 @@ export const Sizes: Story = {
       "lg",
     ]);
   },
-};
+});
 
-export const InNavbar: Story = {
+export const InNavbar = meta.story({
   render: () => {
     const wrap = document.createElement("div");
     wrap.className = "story-surface";
@@ -96,9 +95,9 @@ export const InNavbar: Story = {
     wrap.append(navbar);
     return wrap;
   },
-};
+});
 
-export const UnknownSizeFallsBackToMedium: Story = {
+export const UnknownSizeFallsBackToMedium = meta.story({
   render: () => {
     const wrap = document.createElement("div");
     wrap.className = "story-surface story-stack";
@@ -109,4 +108,4 @@ export const UnknownSizeFallsBackToMedium: Story = {
     const mark = canvasElement.querySelector("orc-logomark");
     await expect(mark?.getAttribute("size")).toBe("md");
   },
-};
+});

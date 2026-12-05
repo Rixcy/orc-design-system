@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/web-components-vite";
 import { expect, userEvent } from "storybook/test";
 
+import preview from "../../.storybook/preview";
 import { defineOrcElements } from "../define";
 
 defineOrcElements();
@@ -34,7 +34,7 @@ function getCheckbox(field: Element | null | undefined): HTMLInputElement {
   return input;
 }
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Checkbox",
   component: "orc-checkbox",
   tags: ["autodocs", "test"],
@@ -52,13 +52,12 @@ const meta = {
     disabled: { control: "boolean" },
     required: { control: "boolean" },
   },
-  render: (args) => renderCheckbox(args),
-} satisfies Meta<CheckboxArgs>;
+  render: (args: CheckboxArgs) => renderCheckbox(args),
+});
 
 export default meta;
-type Story = StoryObj<CheckboxArgs>;
 
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvasElement }) => {
     const field = canvasElement.querySelector("orc-checkbox");
     const input = getCheckbox(field);
@@ -73,9 +72,9 @@ export const Default: Story = {
     await expect(input.checked).toBe(false);
     await userEvent.keyboard("{Tab}");
   },
-};
+});
 
-export const KeyboardToggle: Story = {
+export const KeyboardToggle = meta.story({
   play: async ({ canvasElement }) => {
     const field = canvasElement.querySelector("orc-checkbox");
     const input = getCheckbox(field);
@@ -86,27 +85,27 @@ export const KeyboardToggle: Story = {
     await userEvent.keyboard(" ");
     await expect(input.checked).toBe(true);
   },
-};
+});
 
-export const Checked: Story = {
+export const Checked = meta.story({
   args: { checked: true },
   play: async ({ canvasElement }) => {
     const field = canvasElement.querySelector("orc-checkbox");
     await expect(getCheckbox(field).checked).toBe(true);
   },
-};
+});
 
-export const Indeterminate: Story = {
+export const Indeterminate = meta.story({
   args: { indeterminate: true },
   play: async ({ canvasElement }) => {
     const field = canvasElement.querySelector("orc-checkbox");
     await expect(getCheckbox(field).indeterminate).toBe(true);
   },
-};
+});
 
-export const Required: Story = {
+export const Required = meta.story({
   args: { required: true, label: "" },
-  render: (args) => {
+  render: (args: CheckboxArgs) => {
     const surface = renderCheckbox(args);
     surface
       .querySelector("orc-checkbox")
@@ -119,17 +118,17 @@ export const Required: Story = {
     await expect(input).toBeRequired();
     await expect(input).toHaveAccessibleName("Accept terms");
   },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: { disabled: true },
   play: async ({ canvasElement }) => {
     const field = canvasElement.querySelector("orc-checkbox");
     await expect(getCheckbox(field)).toBeDisabled();
   },
-};
+});
 
-export const Focused: Story = {
+export const Focused = meta.story({
   play: async ({ canvasElement }) => {
     const field = canvasElement.querySelector("orc-checkbox");
     const input = getCheckbox(field);
@@ -141,4 +140,4 @@ export const Focused: Story = {
     await expect(field?.shadowRoot?.activeElement).toBe(input);
     await expect(getComputedStyle(input).outlineStyle).not.toBe("none");
   },
-};
+});

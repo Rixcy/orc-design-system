@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/web-components-vite";
 import { expect, userEvent, waitFor } from "storybook/test";
 
+import preview from "../../.storybook/preview";
 import { OrcSwitch } from "./orc-switch";
 
 if (!customElements.get("orc-switch")) {
@@ -28,7 +28,7 @@ function renderSwitch(args: SwitchArgs): HTMLElement {
   return surface;
 }
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Switch",
   component: "orc-switch",
   tags: ["autodocs", "test"],
@@ -44,40 +44,39 @@ const meta = {
     disabled: { control: "boolean" },
     description: { control: "text" },
   },
-  render: (args) => renderSwitch(args),
-} satisfies Meta<SwitchArgs>;
+  render: (args: SwitchArgs) => renderSwitch(args),
+});
 
 export default meta;
-type Story = StoryObj<SwitchArgs>;
 
-export const Off: Story = {
+export const Off = meta.story({
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-switch");
     const input = host?.shadowRoot?.querySelector("input");
     await expect(input).not.toBeNull();
     await expect(input).not.toBeChecked();
   },
-};
+});
 
-export const Checked: Story = {
+export const Checked = meta.story({
   args: { checked: true },
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-switch");
     const input = host?.shadowRoot?.querySelector("input");
     await expect(input).toBeChecked();
   },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: { disabled: true },
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-switch");
     const input = host?.shadowRoot?.querySelector("input");
     await expect(input).toBeDisabled();
   },
-};
+});
 
-export const ClickAndKeyboardToggle: Story = {
+export const ClickAndKeyboardToggle = meta.story({
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-switch");
     const shadow = host?.shadowRoot;
@@ -92,4 +91,4 @@ export const ClickAndKeyboardToggle: Story = {
     await waitFor(() => expect(input()).not.toBeChecked());
     await expect(host).not.toHaveAttribute("checked");
   },
-};
+});

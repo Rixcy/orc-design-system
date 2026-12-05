@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/web-components-vite";
 import { expect, userEvent, waitFor } from "storybook/test";
 
+import preview from "../../.storybook/preview";
 import { defineOrcElements } from "../define";
 import type { OrcDialog } from "./orc-dialog";
 
@@ -60,7 +60,7 @@ function createStory(args: DialogArgs): HTMLElement {
   return surface;
 }
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Dialog",
   component: "orc-dialog",
   tags: ["autodocs", "test"],
@@ -76,13 +76,12 @@ const meta = {
     body: { control: "text" },
     noLightDismiss: { control: "boolean" },
   },
-  render: (args) => createStory(args),
-} satisfies Meta<DialogArgs>;
+  render: (args: DialogArgs) => createStory(args),
+});
 
 export default meta;
-type Story = StoryObj<DialogArgs>;
 
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvasElement }) => {
     const dialog = getDialog(canvasElement);
     const trigger = canvasElement.querySelector<HTMLElement>('[data-story="trigger"]');
@@ -106,9 +105,9 @@ export const Default: Story = {
     dialog.close();
     await waitFor(() => expect(dialog.hasAttribute("open")).toBe(false));
   },
-};
+});
 
-export const CloseButton: Story = {
+export const CloseButton = meta.story({
   play: async ({ canvasElement }) => {
     const dialog = getDialog(canvasElement);
     const trigger = canvasElement.querySelector<HTMLElement>('[data-story="trigger"]');
@@ -124,9 +123,9 @@ export const CloseButton: Story = {
     await userEvent.click(closeButton);
     await waitFor(() => expect(dialog.hasAttribute("open")).toBe(false));
   },
-};
+});
 
-export const FooterActions: Story = {
+export const FooterActions = meta.story({
   play: async ({ canvasElement }) => {
     const dialog = getDialog(canvasElement);
     const trigger = canvasElement.querySelector<HTMLElement>('[data-story="trigger"]');
@@ -152,9 +151,9 @@ export const FooterActions: Story = {
     await waitFor(() => expect(dialog.hasAttribute("open")).toBe(false));
     await expect(closeReturnValue).toBe("confirm");
   },
-};
+});
 
-export const NoLightDismiss: Story = {
+export const NoLightDismiss = meta.story({
   args: {
     noLightDismiss: true,
   },
@@ -175,9 +174,9 @@ export const NoLightDismiss: Story = {
     await userEvent.click(closeButton as HTMLButtonElement);
     await waitFor(() => expect(dialog.hasAttribute("open")).toBe(false));
   },
-};
+});
 
-export const Description: Story = {
+export const Description = meta.story({
   args: {
     heading: "Delete run?",
     description: "This permanently removes the run folder and cannot be undone.",
@@ -198,4 +197,4 @@ export const Description: Story = {
       "This permanently removes the run folder and cannot be undone.",
     );
   },
-};
+});

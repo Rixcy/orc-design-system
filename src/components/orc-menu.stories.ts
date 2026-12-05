@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/web-components-vite";
 import { expect, userEvent, waitFor } from "storybook/test";
 
+import preview from "../../.storybook/preview";
 import { defineOrcElements } from "../define";
 import type { OrcMenu } from "./orc-menu";
 
@@ -9,7 +9,7 @@ defineOrcElements();
 interface MenuArgs {
   disabled: boolean;
   label: string;
-  trigger: string;
+  triggerLabel: string;
   size: "default" | "compact";
   noChevron: boolean;
 }
@@ -36,7 +36,7 @@ function renderMenu(args: MenuArgs, content?: HTMLElement[]): HTMLElement {
   if (args.noChevron) menu.setAttribute("no-chevron", "");
   const trigger = document.createElement("span");
   trigger.slot = "trigger";
-  trigger.textContent = args.trigger;
+  trigger.textContent = args.triggerLabel;
   menu.append(trigger, ...(content ?? [item("Open run"), item("Copy link"), item("Archive")]));
   surface.append(menu);
   return surface;
@@ -48,48 +48,49 @@ function getMenu(canvasElement: HTMLElement): OrcMenu {
   return menu;
 }
 
-const meta = {
+async function playPointerInteraction({ canvasElement }: { canvasElement: HTMLElement }): Promise<void> {
+  const menu = getMenu(canvasElement);
+  await expect(menu.trigger).toHaveAccessibleName("Actions");
+  await expect(menu.trigger).toHaveAttribute("aria-expanded", "false");
+
+  await userEvent.click(menu.trigger!);
+  await waitFor(() => expect(menu.trigger).toHaveAttribute("aria-expanded", "true"));
+  const copy = [...menu.querySelectorAll<HTMLElement>('[role="menuitem"]')].find(
+    (candidate) => candidate.textContent === "Copy link",
+  );
+  await userEvent.click(copy!);
+  await waitFor(() => expect(menu.trigger).toHaveAttribute("aria-expanded", "false"));
+  await expect(menu.shadowRoot?.activeElement).toBe(menu.trigger);
+}
+
+const meta = preview.meta({
   title: "Components/Menu",
   component: "orc-menu",
   tags: ["autodocs", "test"],
   args: {
     disabled: false,
     label: "Run actions",
-    trigger: "Actions",
+    triggerLabel: "Actions",
     size: "default",
     noChevron: false,
   },
   argTypes: {
     disabled: { control: "boolean" },
     label: { control: "text" },
-    trigger: { control: "text" },
+    triggerLabel: { control: "text" },
     size: { control: "select", options: ["default", "compact"] },
     noChevron: { control: "boolean" },
   },
-  render: (args) => renderMenu(args),
-} satisfies Meta<MenuArgs>;
+  render: (args: MenuArgs) => renderMenu(args),
+});
 
 export default meta;
-type Story = StoryObj<MenuArgs>;
 
-export const PointerInteraction: Story = {
-  play: async ({ canvasElement }) => {
-    const menu = getMenu(canvasElement);
-    await expect(menu.trigger).toHaveAccessibleName("Actions");
-    await expect(menu.trigger).toHaveAttribute("aria-expanded", "false");
+export const PointerInteraction = meta.story({
+  play: playPointerInteraction,
+});
 
-    await userEvent.click(menu.trigger!);
-    await waitFor(() => expect(menu.trigger).toHaveAttribute("aria-expanded", "true"));
-    const copy = [...menu.querySelectorAll<HTMLElement>('[role="menuitem"]')].find(
-      (candidate) => candidate.textContent === "Copy link",
-    );
-    await userEvent.click(copy!);
-    await waitFor(() => expect(menu.trigger).toHaveAttribute("aria-expanded", "false"));
-    await expect(menu.shadowRoot?.activeElement).toBe(menu.trigger);
-  },
-};
-
-export const CompactNoChevron: Story = {
+export const CompactNoChevron = meta.story({
   args: { size: "compact", noChevron: true },
   play: async ({ canvasElement }) => {
     const menu = getMenu(canvasElement);
@@ -100,10 +101,10 @@ export const CompactNoChevron: Story = {
     await userEvent.click(menu.trigger!);
     await waitFor(() => expect(menu.trigger).toHaveAttribute("aria-expanded", "true"));
   },
-};
+});
 
-export const KeyboardNavigation: Story = {
-  render: (args) => {
+export const KeyboardNavigation = meta.story({
+  render: (args: MenuArgs) => {
     const disabled = item("Unavailable");
     disabled.disabled = true;
     return renderMenu(args, [item("First"), disabled, item("Last")]);
@@ -124,10 +125,10 @@ export const KeyboardNavigation: Story = {
     await waitFor(() => expect(menu.trigger).toHaveAttribute("aria-expanded", "false"));
     await expect(menu.shadowRoot?.activeElement).toBe(menu.trigger);
   },
-};
+});
 
-export const GroupedRadioItems: Story = {
-  render: (args) => {
+export const GroupedRadioItems = meta.story({
+  render: (args: MenuArgs) => {
     const group = document.createElement("div");
     group.setAttribute("role", "group");
     group.setAttribute("aria-label", "Status");
@@ -158,10 +159,10 @@ export const GroupedRadioItems: Story = {
     await expect(radios[1]).toHaveAttribute("aria-checked", "true");
     await expect(radios[0]).toHaveAttribute("aria-checked", "false");
   },
-};
+});
 
-export const Empty: Story = {
-  render: (args) => renderMenu(args, []),
+export const Empty = meta.story({
+  render: (args: MenuArgs) => renderMenu(args, []),
   play: async ({ canvasElement }) => {
     const menu = getMenu(canvasElement);
     await userEvent.click(menu.trigger!);
@@ -170,19 +171,19 @@ export const Empty: Story = {
     await waitFor(() => expect(empty).not.toHaveAttribute("hidden"));
     await expect(empty).toHaveTextContent("No actions available");
   },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: { disabled: true },
   play: async ({ canvasElement }) => {
     const menu = getMenu(canvasElement);
     await expect(menu.trigger).toBeDisabled();
     await expect(menu.trigger).toHaveAttribute("aria-expanded", "false");
   },
-};
+});
 
-export const LongContentOnNarrowSurface: Story = {
-  render: (args) => {
+export const LongContentOnNarrowSurface = meta.story({
+  render: (args: MenuArgs) => {
     const content = Array.from({ length: 18 }, (_, index) =>
       item(
         index === 0
@@ -203,19 +204,19 @@ export const LongContentOnNarrowSurface: Story = {
     await expect(rect.right).toBeLessThanOrEqual(window.innerWidth - 8);
     await expect(getComputedStyle(layer).overflowY).toMatch(/auto|scroll/);
   },
-};
+});
 
-export const DarkTheme: Story = {
+export const DarkTheme = meta.story({
   globals: { theme: "dark" },
-  play: PointerInteraction.play,
-};
+  play: playPointerInteraction,
+});
 
-export const LightTheme: Story = {
+export const LightTheme = meta.story({
   globals: { theme: "light" },
-  play: PointerInteraction.play,
-};
+  play: playPointerInteraction,
+});
 
-export const ReducedMotion: Story = {
+export const ReducedMotion = meta.story({
   play: async ({ canvasElement }) => {
     const menu = getMenu(canvasElement);
     const css = menu.shadowRoot?.querySelector("style")?.textContent ?? "";
@@ -224,4 +225,4 @@ export const ReducedMotion: Story = {
     await userEvent.click(menu.trigger!);
     await expect(menu.trigger).toHaveAttribute("aria-expanded", "true");
   },
-};
+});

@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/web-components-vite";
 import { expect, userEvent, waitFor } from "storybook/test";
 
+import preview from "../../.storybook/preview";
 import { OrcSegmented } from "./orc-segmented";
 
 if (!customElements.get("orc-segmented")) {
@@ -44,7 +44,7 @@ function renderSegmented(
   return surface;
 }
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Segmented",
   component: "orc-segmented",
   tags: ["autodocs", "test"],
@@ -54,13 +54,12 @@ const meta = {
   argTypes: {
     value: { control: "text" },
   },
-  render: (args) => renderSegmented(args),
-} satisfies Meta<SegmentedArgs>;
+  render: (args: SegmentedArgs) => renderSegmented(args),
+});
 
 export default meta;
-type Story = StoryObj<SegmentedArgs>;
 
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-segmented");
     const options = [
@@ -71,12 +70,12 @@ export const Default: Story = {
     await expect(options).toHaveLength(2);
     await expect(options[0]).toHaveAttribute("aria-checked", "true");
   },
-};
+});
 
 /** Three segments — the group is not limited to a two-way switch. */
-export const ThreeSegments: Story = {
+export const ThreeSegments = meta.story({
   args: { value: "orc-quick" },
-  render: (args) =>
+  render: (args: SegmentedArgs) =>
     renderSegmented(args, ["orc", "orc-quick", "orc-ultraquick"]),
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-segmented");
@@ -88,9 +87,9 @@ export const ThreeSegments: Story = {
     await expect(options).toHaveLength(3);
     await expect(options[1]).toHaveAttribute("aria-checked", "true");
   },
-};
+});
 
-export const ClickAndKeyboardNavigation: Story = {
+export const ClickAndKeyboardNavigation = meta.story({
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-segmented");
     const shadow = host?.shadowRoot;
@@ -110,4 +109,4 @@ export const ClickAndKeyboardNavigation: Story = {
     );
     await expect(shadow?.activeElement).toBe(options()[0]);
   },
-};
+});
