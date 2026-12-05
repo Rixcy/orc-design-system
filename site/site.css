@@ -288,9 +288,16 @@ pre, code {
 #example, .sample { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .sample { width: min(100%, 640px); justify-content: end; }
 .sample output { order: -1; }
-:is(#example, .sample) > :is(orc-input, orc-textarea, orc-select, orc-navbar, orc-tabs, orc-combobox) {
+:is(#example, .sample) > :is(orc-input, orc-textarea, orc-select, orc-navbar, orc-tabs, orc-combobox, orc-accordion, orc-range) {
   width: 100%;
   min-width: min(320px, 100%);
+}
+orc-accordion::part(summary) { color: var(--orc-heading); font-weight: 600; }
+orc-accordion form {
+  display: grid;
+  gap: var(--orc-space-4);
+  margin-block-start: var(--orc-space-4);
+  margin-inline-start: var(--orc-space-4);
 }
 .palette { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; }
 .palette > div {

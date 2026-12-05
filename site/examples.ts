@@ -52,13 +52,35 @@ export const examples = {
   select: `<orc-select label="Release channel">
   <option>Stable</option>
   <option>Preview</option>
-  <option>Nightly</option>
+  <option disabled>Nightly</option>
 </orc-select>`,
   combobox: '<orc-combobox label="Find a branch" placeholder="Filter branches"></orc-combobox>',
   checkbox: `<orc-checkbox label="Send me updates"></orc-checkbox>
 <orc-checkbox label="Auto-merge on green" checked></orc-checkbox>
 <orc-checkbox label="Select all rows" indeterminate></orc-checkbox>
 <orc-checkbox label="Requires admin" disabled></orc-checkbox>`,
+  range: '<orc-range name="volume" label="Volume" min="0" max="100" step="5" value="65"></orc-range>',
+  accordion: `<orc-accordion label="Notification settings" open>
+  <form>
+    <fieldset class="orc-radio-group">
+      <legend>Play a sound</legend>
+      <label><input type="radio" name="alerts" checked> When a run finishes</label>
+      <label><input type="radio" name="alerts"> Only on errors</label>
+    </fieldset>
+    <orc-range label="Volume" name="volume" value="65"></orc-range>
+  </form>
+</orc-accordion>`,
+  tooltip: `<orc-tooltip text="Keep this run at the top">
+  <orc-icon-button label="Pin run" pressed="false">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path d="M7 3h10l-1 8 3 3v1H5v-1l3-3zM12 15v7"/>
+    </svg>
+  </orc-icon-button>
+</orc-tooltip>
+<span>Focus the pin, then press <kbd class="orc-kbd">Esc</kbd></span>`,
+  "toast-stack": `<orc-button>Archive run</orc-button>
+<orc-toast-stack></orc-toast-stack>`,
   segmented: modePicker,
   "status-dot": '<orc-status-dot tone="green" pulse aria-hidden="true"></orc-status-dot> Build passing',
   chip: `<orc-chip variant="green" dot>done</orc-chip>
@@ -95,9 +117,9 @@ export type Example = keyof typeof examples;
 
 export const groups: Record<string, Example[]> = {
   Actions: ["button", "copy-button", "icon-button", "split-button"],
-  Fields: ["input", "textarea", "select", "combobox", "checkbox", "switch", "segmented"],
-  Status: ["status-dot", "chip", "callout", "stepper"],
-  Structure: ["navbar", "logomark", "theme-toggle", "tabs", "menu", "dialog"],
+  Fields: ["input", "textarea", "select", "combobox", "checkbox", "switch", "segmented", "range"],
+  Status: ["status-dot", "chip", "callout", "stepper", "toast-stack"],
+  Structure: ["navbar", "logomark", "theme-toggle", "tabs", "menu", "accordion", "tooltip", "dialog"],
 };
 
 export function mountRun(stage: HTMLElement, onAnnounce?: (message: string) => void) {
@@ -131,6 +153,26 @@ export function mountRun(stage: HTMLElement, onAnnounce?: (message: string) => v
 
 export function mountExample(container: HTMLElement, name: Example) {
   container.innerHTML = examples[name];
+  if (name === "tooltip") {
+    const pin = container.querySelector("orc-icon-button")!;
+    pin.onclick = () => {
+      pin.pressed = !pin.pressed;
+      container.querySelector("orc-tooltip")!.text = pin.pressed
+        ? "Remove from pinned runs" : "Keep this run at the top";
+    };
+    return;
+  }
+  if (name === "toast-stack") {
+    const stack = container.querySelector("orc-toast-stack")!;
+    container.querySelector("orc-button")!.onclick = () => {
+      stack.show("Run archived", {
+        description: "Release notes moved to the archive.",
+        tone: "success",
+        actions: [{ label: "Undo", onClick: () => stack.show("Run restored") }],
+      });
+    };
+    return;
+  }
   const dialog = container.querySelector("orc-dialog");
   if (dialog) {
     container.querySelector("orc-button")!.onclick = () => dialog.show();

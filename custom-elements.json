@@ -2324,6 +2324,11 @@
           "name": "OrcSplitButton",
           "cssProperties": [
             {
+              "description": "Join adjustment for filled buttons.",
+              "name": "--orc-split-button-overlap",
+              "default": "-1px"
+            },
+            {
               "description": "Outer corner radius shared by both halves. Defaults to `--orc-radius-md`.",
               "name": "--orc-split-button-radius"
             },
