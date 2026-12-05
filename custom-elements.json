@@ -194,6 +194,183 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/form-value.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "FormValue",
+          "members": [
+            {
+              "kind": "method",
+              "name": "sync",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "values",
+                  "type": {
+                    "text": "string[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "disconnect",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "FormValue",
+          "declaration": {
+            "name": "FormValue",
+            "module": "src/components/form-value.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/orc-accordion.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A single disclosure. Put interactive content in the panel.",
+          "name": "OrcAccordion",
+          "cssParts": [
+            {
+              "description": "Native button.",
+              "name": "summary"
+            },
+            {
+              "description": "Summary text.",
+              "name": "label"
+            },
+            {
+              "description": "Disclosure indicator.",
+              "name": "chevron"
+            },
+            {
+              "description": "Expandable content.",
+              "name": "panel"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Non-interactive summary content.",
+              "name": "summary"
+            },
+            {
+              "description": "Panel contents.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "name": "toggle",
+              "type": {
+                "text": "Event"
+              },
+              "description": "The expanded state changed. Does not bubble."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Expand the section."
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Fallback summary."
+            },
+            {
+              "name": "heading-level",
+              "type": {
+                "text": "number"
+              },
+              "description": "Optional heading rank from 1 to 6."
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Settle immediately for synchronous measurement.",
+              "name": "no-motion"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElementBase",
+            "module": "src/components/orc-accordion.ts"
+          },
+          "tagName": "orc-accordion",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "OrcAccordion",
+          "declaration": {
+            "name": "OrcAccordion",
+            "module": "src/components/orc-accordion.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/orc-button.ts",
       "declarations": [
         {
@@ -1009,6 +1186,39 @@
               "type": {
                 "text": "boolean"
               }
+            },
+            {
+              "kind": "field",
+              "name": "pressed",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "control",
+              "type": {
+                "text": "HTMLButtonElement | HTMLAnchorElement | null"
+              },
+              "readonly": true
             }
           ],
           "attributes": [
@@ -1018,6 +1228,13 @@
                 "text": "boolean"
               },
               "description": "Disables the control and forces a `<button>`, overriding `href`."
+            },
+            {
+              "name": "pressed",
+              "type": {
+                "text": "\"true\"|\"false\""
+              },
+              "description": "Controlled toggle state for buttons. Omit for a regular action."
             },
             {
               "name": "label",
@@ -1358,6 +1575,31 @@
             },
             {
               "kind": "method",
+              "name": "showAt",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "invoker",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "point",
+                  "optional": true,
+                  "type": {
+                    "text": "{ x: number; y: number }"
+                  }
+                }
+              ],
+              "description": "Open at viewport coordinates, or below the invoking control for a keyboard request."
+            },
+            {
+              "kind": "method",
               "name": "show",
               "return": {
                 "type": {
@@ -1448,6 +1690,13 @@
                 "text": "string"
               },
               "description": "Accessible name for an icon-only trigger."
+            },
+            {
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hide the trigger when opening with showAt().",
+              "name": "context"
             },
             {
               "type": {
@@ -1550,6 +1799,194 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/orc-range.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A labelled native slider. The value attribute supplies the initial and reset value.",
+          "name": "OrcRange",
+          "cssParts": [
+            {
+              "description": "Native range input.",
+              "name": "input"
+            },
+            {
+              "description": "Visible label.",
+              "name": "label"
+            },
+            {
+              "description": "Current value.",
+              "name": "value"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "readonly": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "control",
+              "type": {
+                "text": "HTMLInputElement"
+              },
+              "readonly": true,
+              "default": "root.querySelector(\"input\")!"
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "description": "Value changed while sliding.",
+              "name": "input"
+            },
+            {
+              "description": "Value committed.",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name."
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible slider name."
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "number"
+              },
+              "description": "Lower bound."
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "description": "Upper bound."
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "string"
+              },
+              "description": "Increment or any."
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              },
+              "description": "Initial value."
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disable interaction and submission."
+            },
+            {
+              "name": "aria-valuetext",
+              "type": {
+                "text": "string"
+              },
+              "description": "Human-readable equivalent of the current number."
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElementBase",
+            "module": "src/components/orc-range.ts"
+          },
+          "tagName": "orc-range",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "OrcRange",
+          "declaration": {
+            "name": "OrcRange",
+            "module": "src/components/orc-range.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/orc-segmented.ts",
       "declarations": [
         {
@@ -1631,6 +2068,49 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "readonly": true,
+              "default": "true"
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
             {
               "kind": "field",
               "name": "select",
@@ -1751,6 +2231,13 @@
             }
           ],
           "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name. Multiple selections submit repeated values."
+            },
             {
               "name": "label",
               "type": {
@@ -2490,6 +2977,154 @@
           "declaration": {
             "name": "OrcThemeToggle",
             "module": "src/components/orc-theme-toggle.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/orc-toast-stack.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Mount once inside the application's theme scope. No global container is created.",
+          "name": "OrcToastStack",
+          "cssParts": [
+            {
+              "description": "One notification.",
+              "name": "toast"
+            },
+            {
+              "description": "Action buttons container.",
+              "name": "actions"
+            },
+            {
+              "description": "Close button.",
+              "name": "dismiss"
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "OrcToastHandle"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "title",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "options",
+                  "default": "{}",
+                  "type": {
+                    "text": "OrcToastOptions"
+                  }
+                }
+              ]
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElementBase",
+            "module": "src/components/orc-toast-stack.ts"
+          },
+          "tagName": "orc-toast-stack",
+          "customElement": true
+        },
+        {
+          "kind": "function",
+          "name": "pause"
+        },
+        {
+          "kind": "function",
+          "name": "resume"
+        },
+        {
+          "kind": "function",
+          "name": "dismiss"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "OrcToastStack",
+          "declaration": {
+            "name": "OrcToastStack",
+            "module": "src/components/orc-toast-stack.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/orc-tooltip.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Wrap one focusable control. The hint supplements its accessible name.",
+          "name": "OrcTooltip",
+          "cssParts": [
+            {
+              "description": "Visible hint.",
+              "name": "bubble"
+            }
+          ],
+          "slots": [
+            {
+              "description": "A focusable element or Orc button.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "text",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "id"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "description": "Plain text description."
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElementBase",
+            "module": "src/components/orc-tooltip.ts"
+          },
+          "tagName": "orc-tooltip",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "OrcTooltip",
+          "declaration": {
+            "name": "OrcTooltip",
+            "module": "src/components/orc-tooltip.ts"
           }
         }
       ]
