@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [6.1.0](https://github.com/Rixcy/orc-design-system/compare/v6.0.0...v6.1.0) (2026-12-14)
+
+### Features
+
+* Add shared form, disclosure and overlay controls and export the foundation tokens.
+
+### Bug Fixes
+
+* **menu:** Tint checked radio and checkbox rows without a leading stripe. Preserve label alignment and keyboard focus, and underline checked labels in forced colors.
+* **range:** Keep the Firefox track visible and draw keyboard focus around the thumb.
+
 ## [6.0.0](https://github.com/Rixcy/orc-design-system/compare/v5.5.1...v6.0.0) (2026-11-14)
 
 
