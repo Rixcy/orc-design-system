@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   configureControlsArgTypes,
   extractCustomElementArgTypes,
+  extractCustomElementDescription,
   parseUnionLiteralOptions,
 } from "../.storybook/controls";
 
@@ -99,8 +100,14 @@ describe("extractCustomElementArgTypes", () => {
     expect(button!.variant?.options).toEqual(["primary", "ghost"]);
   });
 
-  it("returns undefined for unknown tags", () => {
+  it("extracts component descriptions and returns undefined for unknown tags", () => {
+    expect(extractCustomElementDescription("orc-callout")).toContain(
+      "block-level notice",
+    );
     expect(extractCustomElementArgTypes("orc-does-not-exist")).toBeUndefined();
+    expect(
+      extractCustomElementDescription("orc-does-not-exist"),
+    ).toBeUndefined();
   });
 });
 
