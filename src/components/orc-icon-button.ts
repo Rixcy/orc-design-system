@@ -55,6 +55,16 @@ const template = `
       border-color: var(--orc-green, #9dc76b);
     }
 
+    button[aria-pressed="true"] {
+      color: var(--orc-accent-text);
+      background: color-mix(in srgb, var(--orc-accent) 14%, transparent);
+      border-color: var(--orc-accent);
+    }
+
+    @media (forced-colors: active) {
+      button[aria-pressed="true"] { border-color: Highlight; color: Highlight; }
+    }
+
     button:focus-visible,
     a:focus-visible {
       outline: var(--orc-focus-ring, 1px solid #9dc76b);
@@ -85,7 +95,7 @@ const template = `
       }
     }
   </style>
-  <button type="button"><slot></slot></button>
+  <button type="button" part="button"><slot></slot></button>
 `;
 
 /**
@@ -99,6 +109,7 @@ const template = `
  * @attr {"default"|"compact"} size - Control density. Defaults to `default`.
  * @attr {boolean} disabled - Disables the control and forces a `<button>`, overriding `href`.
  * @attr {string} label - Required accessible name; mirrored onto `aria-label` and `title`.
+ * @attr {"true"|"false"} pressed - Controlled toggle state for buttons. Omit for a regular action.
  * @attr {string} href - Renders the control as an `<a href>` instead of a `<button>`.
  * @attr {string} target - Passed through to the internal `<a>` when `href` is set.
  * @attr {string} rel - Passed through to the internal `<a>` when `href` is set.
@@ -106,7 +117,7 @@ const template = `
  */
 export class OrcIconButton extends HTMLElementBase {
   static get observedAttributes(): string[] {
-    return ["disabled", "label", "href", "target", "rel"];
+    return ["disabled", "pressed", "label", "href", "target", "rel"];
   }
 
   constructor() {
@@ -132,7 +143,13 @@ export class OrcIconButton extends HTMLElementBase {
     this.toggleAttribute("disabled", Boolean(next));
   }
 
-  private get control(): HTMLButtonElement | HTMLAnchorElement | null {
+  get pressed(): boolean { return this.getAttribute("pressed") === "true"; }
+
+  set pressed(next: boolean) { this.setAttribute("pressed", String(next)); }
+
+  focus(options?: FocusOptions): void { this.control?.focus(options); }
+
+  get control(): HTMLButtonElement | HTMLAnchorElement | null {
     return this.shadowRoot?.querySelector("button, a") ?? null;
   }
 
@@ -154,6 +171,7 @@ export class OrcIconButton extends HTMLElementBase {
     let refocus = false;
     if (!el || el.tagName.toLowerCase() !== wantsTag) {
       const next = document.createElement(wantsTag);
+      next.setAttribute("part", "button");
       next.append(document.createElement("slot"));
       refocus = el !== null && shadow.activeElement === el && !disabled;
       if (el) el.replaceWith(next);
@@ -172,6 +190,8 @@ export class OrcIconButton extends HTMLElementBase {
       const button = el as HTMLButtonElement;
       button.type = "button";
       button.disabled = disabled;
+      if (this.hasAttribute("pressed") && !href) button.setAttribute("aria-pressed", String(this.pressed));
+      else button.removeAttribute("aria-pressed");
     }
 
     // No label means no name to give: leave the attributes off rather than

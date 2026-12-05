@@ -127,8 +127,8 @@ const template = `
       border-color: color-mix(in srgb, var(--orc-accent, #78a9c2) 40%, transparent);
     }
   </style>
-  <span class="chip">
-    <span class="dot" aria-hidden="true" hidden></span>
+  <span class="chip" part="chip label">
+    <span class="dot" part="dot" aria-hidden="true" hidden></span>
     <slot></slot>
   </span>
 `;
@@ -212,6 +212,7 @@ export class OrcChip extends HTMLElementBase {
     if (wantsLink !== (chip.tagName === "A")) {
       const next = this.ownerDocument.createElement(wantsLink ? "a" : "span");
       next.className = "chip";
+      next.setAttribute("part", "chip label");
       next.append(...chip.childNodes);
       chip.replaceWith(next);
       chip = next;

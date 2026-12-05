@@ -161,9 +161,9 @@ const template = `
       }
     }
   </style>
-  <div class="combobox">
-    <label></label>
-    <input
+  <div class="combobox" part="control">
+    <label part="label"></label>
+    <input part="input"
       type="text"
       role="combobox"
       aria-autocomplete="list"
@@ -171,7 +171,7 @@ const template = `
       autocomplete="off"
       spellcheck="false"
     />
-    <div class="results" role="listbox"></div>
+    <div class="results" part="listbox panel" role="listbox"></div>
     <p class="status" role="status" aria-live="polite" aria-atomic="true"></p>
   </div>
 `;
@@ -453,6 +453,7 @@ export class OrcCombobox extends HTMLElementBase {
           const row = document.createElement("div");
           const label = document.createElement("span");
           row.className = "option";
+          row.setAttribute("part", "option");
           row.id = `${this.elementId}-option-${index}`;
           row.role = "option";
           row.dataset.index = String(index);

@@ -63,8 +63,8 @@ const template = `
       display: none;
     }
   </style>
-  <div role="tablist"></div>
-  <div class="panels"></div>
+  <div role="tablist" part="tablist"></div>
+  <div class="panels" part="panels"></div>
 `;
 
 interface TabEntry {
@@ -196,6 +196,7 @@ export class OrcTabs extends HTMLElementBase {
         const button = document.createElement("button");
         button.type = "button";
         button.role = "tab";
+        button.setAttribute("part", "tab");
         button.id = `orc-tab-${index}`;
         button.setAttribute("aria-controls", `orc-tab-panel-${index}`);
         button.setAttribute(
@@ -215,6 +216,7 @@ export class OrcTabs extends HTMLElementBase {
       ...this.tabs.map((_tab, index) => {
         const panel = document.createElement("div");
         panel.role = "tabpanel";
+        panel.setAttribute("part", "panel");
         panel.id = `orc-tab-panel-${index}`;
         panel.setAttribute("aria-labelledby", `orc-tab-${index}`);
         panel.tabIndex = 0;

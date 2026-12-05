@@ -91,7 +91,7 @@ const template = `
     }
 
     button:disabled {
-      opacity: 0.5;
+      opacity: var(--orc-button-disabled-opacity, 0.5);
       cursor: not-allowed;
     }
 
@@ -101,7 +101,7 @@ const template = `
       }
     }
   </style>
-  <button type="button"><slot></slot></button>
+  <button type="button" part="button"><slot></slot></button>
 `;
 
 /**

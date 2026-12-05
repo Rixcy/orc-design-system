@@ -113,8 +113,8 @@ const template = `
       }
     }
   </style>
-  <input type="checkbox" />
-  <label></label>
+  <input type="checkbox" part="control box" />
+  <label part="label"></label>
   <p class="sr-only description" hidden></p>
 `;
 
