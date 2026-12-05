@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/web-components-vite";
 import { expect, userEvent, waitFor } from "storybook/test";
 
+import preview from "../../.storybook/preview";
 import { defineOrcElements } from "../define";
 import type {
   OrcCombobox,
@@ -85,7 +85,7 @@ function getHost(canvasElement: HTMLElement): OrcCombobox {
   return host;
 }
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Combobox",
   component: "orc-combobox",
   tags: ["autodocs", "test"],
@@ -97,13 +97,12 @@ const meta = {
     label: { control: "text" },
     placeholder: { control: "text" },
   },
-  render: (args) => renderCombobox(args),
-} satisfies Meta<ComboboxArgs>;
+  render: (args: ComboboxArgs) => renderCombobox(args),
+});
 
 export default meta;
-type Story = StoryObj<ComboboxArgs>;
 
-export const GroupedActions: Story = {
+export const GroupedActions = meta.story({
   play: async ({ canvasElement }) => {
     const host = getHost(canvasElement);
     const input = host.input;
@@ -112,9 +111,9 @@ export const GroupedActions: Story = {
     await expect(host.shadowRoot?.querySelectorAll('[role="group"]')).toHaveLength(2);
     await expect(host.shadowRoot?.querySelectorAll('[role="option"]')).toHaveLength(4);
   },
-};
+});
 
-export const FilteredResult: Story = {
+export const FilteredResult = meta.story({
   play: async ({ canvasElement }) => {
     const host = getHost(canvasElement);
     await userEvent.type(host.input!, "inspect");
@@ -128,9 +127,9 @@ export const FilteredResult: Story = {
       "1 action available",
     );
   },
-};
+});
 
-export const KeyboardActivation: Story = {
+export const KeyboardActivation = meta.story({
   play: async ({ canvasElement }) => {
     const host = getHost(canvasElement);
     host.input?.focus();
@@ -152,9 +151,9 @@ export const KeyboardActivation: Story = {
       "Activated: Start a new run",
     );
   },
-};
+});
 
-export const DisabledOption: Story = {
+export const DisabledOption = meta.story({
   play: async ({ canvasElement }) => {
     const host = getHost(canvasElement);
     const disabled = host.shadowRoot?.querySelector<HTMLElement>(
@@ -168,9 +167,9 @@ export const DisabledOption: Story = {
       "No action activated",
     );
   },
-};
+});
 
-export const EscapeIntent: Story = {
+export const EscapeIntent = meta.story({
   play: async ({ canvasElement }) => {
     const host = getHost(canvasElement);
     const events: Event[] = [];
@@ -189,10 +188,10 @@ export const EscapeIntent: Story = {
     await expect(events[0]?.cancelable).toBe(true);
     await expect(events[0]?.composed).toBe(true);
   },
-};
+});
 
-export const Empty: Story = {
-  render: (args) => renderCombobox(args, []),
+export const Empty = meta.story({
+  render: (args: ComboboxArgs) => renderCombobox(args, []),
   play: async ({ canvasElement }) => {
     const host = getHost(canvasElement);
     await expect(host.input).toHaveAttribute("aria-expanded", "false");
@@ -200,10 +199,10 @@ export const Empty: Story = {
       "No actions available",
     );
   },
-};
+});
 
-export const Loading: Story = {
-  render: (args) => renderCombobox(args, [], { loading: true }),
+export const Loading = meta.story({
+  render: (args: ComboboxArgs) => renderCombobox(args, [], { loading: true }),
   play: async ({ canvasElement }) => {
     const host = getHost(canvasElement);
     await expect(host.shadowRoot?.querySelector('[role="listbox"]')).toHaveAttribute(
@@ -214,10 +213,10 @@ export const Loading: Story = {
       "Loading actions",
     );
   },
-};
+});
 
-export const RuntimeUpdate: Story = {
-  render: (args) => renderCombobox(args, [], { loading: true }),
+export const RuntimeUpdate = meta.story({
+  render: (args: ComboboxArgs) => renderCombobox(args, [], { loading: true }),
   play: async ({ canvasElement }) => {
     const host = getHost(canvasElement);
     host.options = GROUPS;
@@ -232,10 +231,10 @@ export const RuntimeUpdate: Story = {
     );
     await expect(host.input).toHaveAttribute("aria-activedescendant");
   },
-};
+});
 
-export const NarrowLongContent: Story = {
-  render: (args) =>
+export const NarrowLongContent = meta.story({
+  render: (args: ComboboxArgs) =>
     renderCombobox(
       args,
       [
@@ -265,4 +264,4 @@ export const NarrowLongContent: Story = {
       "Review every standards, specification, and test result",
     );
   },
-};
+});

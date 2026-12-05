@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/web-components-vite";
 import { expect, userEvent } from "storybook/test";
 
+import preview from "../../.storybook/preview";
 import { defineOrcElements } from "../define";
 
 defineOrcElements();
@@ -34,7 +34,7 @@ function getInput(field: Element | null | undefined): HTMLInputElement {
   return input;
 }
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Input",
   component: "orc-input",
   tags: ["autodocs", "test"],
@@ -55,13 +55,12 @@ const meta = {
     disabled: { control: "boolean" },
     size: { control: "select", options: ["default", "compact"] },
   },
-  render: (args) => renderInput(args),
-} satisfies Meta<InputArgs>;
+  render: (args: InputArgs) => renderInput(args),
+});
 
 export default meta;
-type Story = StoryObj<InputArgs>;
 
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvasElement }) => {
     const field = canvasElement.querySelector("orc-input");
     const input = getInput(field);
@@ -73,11 +72,11 @@ export const Default: Story = {
       "add-token-export",
     );
   },
-};
+});
 
-export const Search: Story = {
+export const Search = meta.story({
   args: { label: "", type: "search", placeholder: "Search runs…" },
-  render: (args) => {
+  render: (args: InputArgs) => {
     const surface = renderInput(args);
     surface.querySelector("orc-input")?.setAttribute("aria-label", "Search runs");
     return surface;
@@ -87,16 +86,16 @@ export const Search: Story = {
     await expect(getInput(field)).toHaveAccessibleName("Search runs");
     await expect(field?.shadowRoot?.querySelector("label")?.hidden).toBe(true);
   },
-};
+});
 
-export const CompactSearch: Story = {
+export const CompactSearch = meta.story({
   args: {
     label: "",
     type: "search",
     placeholder: "Search runs…",
     size: "compact",
   },
-  render: (args) => {
+  render: (args: InputArgs) => {
     const surface = renderInput(args);
     surface.querySelector("orc-input")?.setAttribute("aria-label", "Search runs");
     return surface;
@@ -108,9 +107,9 @@ export const CompactSearch: Story = {
     await expect(field.getBoundingClientRect().height).toBe(36);
     await expect(field.shadowRoot!.querySelector(".field")!.getBoundingClientRect().height).toBe(36);
   },
-};
+});
 
-export const Focused: Story = {
+export const Focused = meta.story({
   play: async ({ canvasElement }) => {
     // Same contract as the textarea: border-only, no outline from either path.
     const field = canvasElement.querySelector("orc-input");
@@ -124,12 +123,12 @@ export const Focused: Story = {
     await expect(getComputedStyle(wrapper).outlineStyle).toBe("none");
     await expect(getComputedStyle(input).outlineStyle).toBe("none");
   },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: { disabled: true },
   play: async ({ canvasElement }) => {
     const field = canvasElement.querySelector("orc-input");
     await expect(getInput(field)).toBeDisabled();
   },
-};
+});

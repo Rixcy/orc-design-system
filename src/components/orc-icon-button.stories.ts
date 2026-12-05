@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/web-components-vite";
 import { expect, userEvent, waitFor } from "storybook/test";
 
+import preview from "../../.storybook/preview";
 import { OrcIconButton } from "./orc-icon-button";
 
 if (!customElements.get("orc-icon-button")) {
@@ -41,8 +41,8 @@ function getControl(
   return control;
 }
 
-const meta = {
-  title: "Components/IconButton",
+const meta = preview.meta({
+  title: "Components/Icon Button",
   component: "orc-icon-button",
   tags: ["autodocs", "test"],
   args: {
@@ -59,13 +59,12 @@ const meta = {
     disabled: { control: "boolean" },
     href: { control: "text" },
   },
-  render: (args) => createIconButton(args),
-} satisfies Meta<IconButtonArgs>;
+  render: (args: IconButtonArgs) => createIconButton(args),
+});
 
 export default meta;
-type Story = StoryObj<IconButtonArgs>;
 
-export const Plain: Story = {
+export const Plain = meta.story({
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-icon-button");
     const control = getControl(host);
@@ -77,22 +76,22 @@ export const Plain: Story = {
     await userEvent.click(control);
     await waitFor(() => expect(clicks).toBe(1));
   },
-};
+});
 
-export const Ghost: Story = {
+export const Ghost = meta.story({
   args: { label: "Filter", variant: "ghost" },
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-icon-button");
     await expect(host).toHaveAttribute("variant", "ghost");
     await expect(getControl(host)).toHaveAccessibleName("Filter");
   },
-};
+});
 
-export const Compact: Story = {
+export const Compact = meta.story({
   args: { label: "Filter", size: "compact" },
-};
+});
 
-export const Link: Story = {
+export const Link = meta.story({
   args: { label: "Tickets", href: "#tickets" },
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-icon-button");
@@ -100,9 +99,9 @@ export const Link: Story = {
     await expect(control.tagName).toBe("A");
     await expect(control).toHaveAttribute("href", "#tickets");
   },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: { label: "Settings", disabled: true },
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-icon-button");
@@ -115,10 +114,10 @@ export const Disabled: Story = {
     await userEvent.click(control, { pointerEventsCheck: 0 });
     await expect(clicks).toBe(0);
   },
-};
+});
 
 /** `disabled` wins over `href`: a disabled link is not a real state. */
-export const DisabledLink: Story = {
+export const DisabledLink = meta.story({
   args: { label: "Tickets", href: "#tickets", disabled: true },
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-icon-button");
@@ -127,4 +126,4 @@ export const DisabledLink: Story = {
     await expect(control).toBeDisabled();
     await expect(control).not.toHaveAttribute("href");
   },
-};
+});

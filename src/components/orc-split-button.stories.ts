@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/web-components-vite";
 import { expect, userEvent, waitFor } from "storybook/test";
 
+import preview from "../../.storybook/preview";
 import { defineOrcElements } from "../define";
 import type { OrcSplitButton } from "./orc-split-button";
 
@@ -58,8 +58,8 @@ function itemNamed(host: OrcSplitButton, label: string): HTMLElement {
   return match;
 }
 
-const meta = {
-  title: "Components/Split button",
+const meta = preview.meta({
+  title: "Components/Split Button",
   component: "orc-split-button",
   tags: ["autodocs", "test"],
   args: {
@@ -78,13 +78,12 @@ const meta = {
     size: { control: "select", options: ["default", "compact"] },
     variant: { control: "select", options: ["primary", "ghost"] },
   },
-  render: (args) => renderSplitButton(args),
-} satisfies Meta<SplitButtonArgs>;
+  render: (args: SplitButtonArgs) => renderSplitButton(args),
+});
 
 export default meta;
-type Story = StoryObj<SplitButtonArgs>;
 
-export const PointerInteraction: Story = {
+export const PointerInteraction = meta.story({
   play: async ({ canvasElement }) => {
     const host = getSplitButton(canvasElement);
     await expect(host.trigger).toHaveAccessibleName("More actions");
@@ -97,9 +96,9 @@ export const PointerInteraction: Story = {
     await waitFor(() => expect(host.trigger).toHaveAttribute("aria-expanded", "false"));
     await expect(host).not.toHaveAttribute("open");
   },
-};
+});
 
-export const NativePrimary: Story = {
+export const NativePrimary = meta.story({
   args: { primaryKind: "native" },
   play: async ({ canvasElement }) => {
     const host = getSplitButton(canvasElement);
@@ -113,10 +112,10 @@ export const NativePrimary: Story = {
       primary.getBoundingClientRect().height,
     );
   },
-};
+});
 
-export const ArmThenConfirm: Story = {
-  render: (args) => {
+export const ArmThenConfirm = meta.story({
+  render: (args: SplitButtonArgs) => {
     const arm = item("Remove worktree");
     arm.addEventListener("click", (event) => {
       if (arm.dataset.armed === "true") return;
@@ -137,9 +136,9 @@ export const ArmThenConfirm: Story = {
     await userEvent.click(arm);
     await waitFor(() => expect(host).not.toHaveAttribute("open"));
   },
-};
+});
 
-export const KeyboardNavigation: Story = {
+export const KeyboardNavigation = meta.story({
   play: async ({ canvasElement }) => {
     const host = getSplitButton(canvasElement);
     host.trigger?.focus();
@@ -151,17 +150,17 @@ export const KeyboardNavigation: Story = {
     await waitFor(() => expect(host).not.toHaveAttribute("open"));
     await expect(host.menu?.shadowRoot?.activeElement).toBe(host.trigger);
   },
-};
+});
 
-export const Ghost: Story = {
+export const Ghost = meta.story({
   args: { variant: "ghost" },
-};
+});
 
-export const Compact: Story = {
+export const Compact = meta.story({
   args: { size: "compact" },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: { disabled: true },
   play: async ({ canvasElement }) => {
     const host = getSplitButton(canvasElement);
@@ -169,4 +168,4 @@ export const Disabled: Story = {
     const primary = host.querySelector("orc-button, button:not([slot])")!;
     await expect(primary).not.toHaveAttribute("disabled");
   },
-};
+});
