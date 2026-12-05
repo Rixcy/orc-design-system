@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, it, vi } from "vitest";
 import { defineOrcElements, type OrcSelect } from "../src/define";
+import { examples } from "../site/examples";
 import { initWorkbench } from "../site/workbench";
 
 const html = readFileSync("site/index.html", "utf8");
@@ -73,9 +74,9 @@ it("exposes grouped listbox semantics and roving tabindex in the left menu", () 
   const groups = [...listbox.querySelectorAll('[role="group"]')];
   expect(groups.length).toBe(4);
   const options = [...listbox.querySelectorAll<HTMLButtonElement>('[role="option"]')];
-  expect(options.length).toBe(21);
+  expect(options.length).toBe(Object.keys(examples).length);
   expect(options.filter(o => o.tabIndex === 0).map(o => o.value)).toEqual(["textarea"]);
-  expect(options.filter(o => o.tabIndex === -1).length).toBe(20);
+  expect(options.filter(o => o.tabIndex === -1).length).toBe(options.length - 1);
   expect(options.every(o => !o.hasAttribute("aria-pressed"))).toBe(true);
   expect(options.find(o => o.value === "textarea")?.getAttribute("aria-selected")).toBe("true");
 });
@@ -210,4 +211,21 @@ it("draws link hover lines with transform only, and only when motion is allowed"
   const transitions = css.match(/transition:[^;]+;/g) ?? [];
   const motionBlock = css.match(/@media \(prefers-reduced-motion: no-preference\) \{[^@]*?\n\}/)?.[0] ?? "";
   for (const transition of transitions) expect(motionBlock).toContain(transition);
+});
+
+it("lets the reader toggle a pin and undo a toast action in the live preview", () => {
+  load(1440);
+  const choose = (name: string) => document.querySelector<HTMLButtonElement>(`aside [value="${name}"]`)!.click();
+  choose("tooltip");
+  const pin = document.querySelector("#example")!.querySelector("orc-icon-button")!;
+  pin.click();
+  expect(pin.pressed).toBe(true);
+  choose("toast-stack");
+  const preview = document.querySelector("#example")!;
+  preview.querySelector("orc-button")!.click();
+  const stack = preview.querySelector("orc-toast-stack")!.shadowRoot!;
+  expect(stack.querySelector("strong")!.textContent).toBe("Run archived");
+  stack.querySelector("button")!.click();
+  expect(stack.querySelector("strong")!.textContent).toBe("Run restored");
+  choose("range");
 });

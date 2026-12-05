@@ -161,9 +161,9 @@ const template = `
       }
     }
   </style>
-  <div class="combobox">
-    <label></label>
-    <input
+  <div class="combobox" part="control">
+    <label part="label"></label>
+    <input part="input"
       type="text"
       role="combobox"
       aria-autocomplete="list"
@@ -171,7 +171,7 @@ const template = `
       autocomplete="off"
       spellcheck="false"
     />
-    <div class="results" role="listbox"></div>
+    <div class="results" part="listbox panel" role="listbox"></div>
     <p class="status" role="status" aria-live="polite" aria-atomic="true"></p>
   </div>
 `;
@@ -196,6 +196,12 @@ function matchesOption(option: OrcComboboxOption, query: string): boolean {
  * current results without emitting user-intent events.
  *
  * @customElement orc-combobox
+ * @csspart control
+ * @csspart label
+ * @csspart input
+ * @csspart listbox
+ * @csspart panel
+ * @csspart option
  * @attr {string} label - Visible label text.
  * @attr {string} aria-label - Accessible input name used when no visible label is set.
  * @attr {string} placeholder - Input placeholder text.
@@ -453,6 +459,7 @@ export class OrcCombobox extends HTMLElementBase {
           const row = document.createElement("div");
           const label = document.createElement("span");
           row.className = "option";
+          row.setAttribute("part", "option");
           row.id = `${this.elementId}-option-${index}`;
           row.role = "option";
           row.dataset.index = String(index);

@@ -56,7 +56,7 @@ const template = `
       }
     }
   </style>
-  <div role="radiogroup"></div>
+  <div role="radiogroup" part="group"></div>
 `;
 
 interface Segment {
@@ -84,6 +84,8 @@ interface Segment {
  * `detail: { value, label }`. `label` sets the group's accessible name.
  *
  * @customElement orc-segmented
+ * @csspart group
+ * @csspart option
  * @attr {string} value - Selected segment value; stays in sync with selection.
  * @attr {string} label - Accessible name for the radiogroup.
  * @slot - Elements carrying a `value` attribute, read as segment data.
@@ -199,6 +201,7 @@ export class OrcSegmented extends HTMLElementBase {
         const button = document.createElement("button");
         button.type = "button";
         button.role = "radio";
+        button.setAttribute("part", "option");
         button.setAttribute("value", segment.value);
         button.setAttribute("aria-checked", String(index === this.activeIndex));
         button.tabIndex = index === this.activeIndex ? 0 : -1;

@@ -91,7 +91,7 @@ const template = `
     }
 
     button:disabled {
-      opacity: var(--orc-opacity-disabled, 0.55);
+      opacity: var(--orc-button-disabled-opacity, var(--orc-opacity-disabled, 0.55));
       cursor: not-allowed;
     }
 
@@ -101,7 +101,7 @@ const template = `
       }
     }
   </style>
-  <button type="button"><slot></slot></button>
+  <button type="button" part="button"><slot></slot></button>
 `;
 
 /**
@@ -109,6 +109,7 @@ const template = `
  * bordered `ghost` button sharing size, focus-ring, and disabled behaviour.
  *
  * @customElement orc-button
+ * @csspart button
  * @attr {"primary"|"ghost"} variant - Visual weight. Defaults to `primary`.
  * @attr {"default"|"compact"} size - Control density. Defaults to `default`.
  * @attr {boolean} disabled - Disables the inner native button.

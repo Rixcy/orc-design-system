@@ -127,8 +127,8 @@ const template = `
       border-color: color-mix(in srgb, var(--orc-accent, #78a9c2) 40%, transparent);
     }
   </style>
-  <span class="chip">
-    <span class="dot" aria-hidden="true" hidden></span>
+  <span class="chip" part="chip label">
+    <span class="dot" part="dot" aria-hidden="true" hidden></span>
     <slot></slot>
   </span>
 `;
@@ -149,6 +149,9 @@ const VARIANTS = new Set([
  * optionally preceded by a status dot. With `href` it renders as a link chip.
  *
  * @customElement orc-chip
+ * @csspart chip
+ * @csspart label
+ * @csspart dot
  * @attr {"neutral"|"green"|"yellow"|"red"|"purple"|"cyan"|"orange"|"accent"} variant - Colour family. Unknown values fall back to `neutral`.
  * @attr {boolean} dot - Shows the leading status dot.
  * @attr {string} href - Renders the chip as an `<a>` with this destination.
@@ -212,6 +215,7 @@ export class OrcChip extends HTMLElementBase {
     if (wantsLink !== (chip.tagName === "A")) {
       const next = this.ownerDocument.createElement(wantsLink ? "a" : "span");
       next.className = "chip";
+      next.setAttribute("part", "chip label");
       next.append(...chip.childNodes);
       chip.replaceWith(next);
       chip = next;

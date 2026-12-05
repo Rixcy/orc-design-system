@@ -1,3 +1,5 @@
+import { FloatingLayerController } from "./floating-layer";
+import { FormValue } from "./form-value";
 import { syncDescription } from "./field-chrome";
 
 const HTMLElementBase = (
@@ -7,7 +9,7 @@ const HTMLElementBase = (
 let instanceCount = 0;
 
 const CHEVRON = `
-  <svg class="chevron" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+  <svg class="chevron" part="chevron" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
     <path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>
 `;
@@ -259,6 +261,11 @@ const template = `
 
     /* Selection is never colour-only: a checkmark (single) or a filled
        checkbox glyph (multi) carries the state too. */
+    .option[aria-disabled="true"] {
+      opacity: var(--orc-opacity-disabled, 0.55);
+      cursor: default;
+    }
+
     .option[aria-selected="true"] {
       color: var(--orc-green-text, var(--orc-green, #9dc76b));
       font-weight: var(--orc-font-weight-semibold, 600);
@@ -318,15 +325,15 @@ const template = `
     }
   </style>
   <div class="wrap">
-    <span class="label"></span>
-    <div class="control">
-      <button type="button" class="trigger" aria-haspopup="listbox" aria-expanded="false">
-        <span class="value"></span>
+    <span class="label" part="label"></span>
+    <div class="control" part="control field">
+      <button type="button" class="trigger" part="trigger" aria-haspopup="listbox" aria-expanded="false">
+        <span class="value" part="value"></span>
         ${CHEVRON}
       </button>
-      <div class="menu">
-        <input class="search" type="search" autocomplete="off" spellcheck="false" placeholder="Search…" hidden />
-        <div class="listbox" role="listbox"></div>
+      <div class="menu" part="menu panel" tabindex="-1">
+        <input class="search" part="search" type="search" autocomplete="off" spellcheck="false" placeholder="Search…" hidden />
+        <div class="listbox" part="listbox list" role="listbox"></div>
         <div class="empty" role="status" aria-live="polite" hidden></div>
       </div>
     </div>
@@ -355,6 +362,19 @@ function matchesQuery(text: string, query: string): boolean {
  * this automatically for simple childList changes.
  *
  * @customElement orc-select
+ * @csspart label
+ * @csspart control
+ * @csspart field
+ * @csspart trigger
+ * @csspart value
+ * @csspart chevron
+ * @csspart menu
+ * @csspart panel
+ * @csspart search
+ * @csspart listbox
+ * @csspart list
+ * @csspart option
+ * @attr {string} name - Form field name. Multiple selections submit repeated values.
  * @attr {string} label - Visible label text.
  * @attr {string} aria-label - Accessible name used when no visible label is set.
  * @attr {boolean} searchable - Shows a search box that filters options case-insensitively.
@@ -369,8 +389,14 @@ function matchesQuery(text: string, query: string): boolean {
  *   open menu keeps reading `--orc-panel` directly and ignores this property.
  */
 export class OrcSelect extends HTMLElementBase {
+  static readonly formAssociated = true;
+  private readonly formValue = new FormValue(this, () => this.formResetCallback());
+  private layer?: FloatingLayerController;
+  private fieldsetDisabled = false;
+
   static get observedAttributes(): string[] {
     return [
+      "name",
       "label",
       "aria-label",
       "description",
@@ -406,6 +432,14 @@ export class OrcSelect extends HTMLElementBase {
     const active = this.shadowRoot?.activeElement ?? null;
     const opts = this.visibleOptions();
 
+    if (event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      this.close();
+      this.triggerEl?.focus();
+      return;
+    }
+
     if (search && active === search) {
       if (event.key === "ArrowDown") {
         event.preventDefault();
@@ -416,12 +450,8 @@ export class OrcSelect extends HTMLElementBase {
       } else if (event.key === "Enter" && !event.isComposing) {
         if (opts.length) {
           event.preventDefault();
-          this.pick(opts[0].dataset.value ?? "");
+          this.pick(opts[0]);
         }
-      } else if (event.key === "Escape") {
-        event.preventDefault();
-        this.close();
-        this.triggerEl?.focus();
       } else if (event.key === "Tab") {
         this.close();
       }
@@ -438,20 +468,11 @@ export class OrcSelect extends HTMLElementBase {
     } else if (event.key === "End") {
       opts[opts.length - 1]?.focus();
     } else if (event.key === "Enter" || event.key === " ") {
-      const value = (active as HTMLElement | null)?.dataset.value;
-      if (value !== undefined) this.pick(value);
-    } else if (event.key === "Escape") {
-      this.close();
-      this.triggerEl?.focus();
-      return;
+      if (opts[index]) this.pick(opts[index]);
     } else if (event.key === "Tab") {
       // single-select Tab commits; multi-select Tab keeps the checked set
-      if (this.multiple) {
-        this.close();
-      } else {
-        const value = (active as HTMLElement | null)?.dataset.value;
-        if (value !== undefined) this.pick(value);
-      }
+      if (this.multiple || !opts[index]) this.close();
+      else this.pick(opts[index]);
       return;
     } else if (
       this.searchEnabled &&
@@ -479,23 +500,6 @@ export class OrcSelect extends HTMLElementBase {
       return;
     }
     event.preventDefault();
-  };
-
-  // Manual open/close — no Popover API in Orc.app's WKWebView (Safari 16.5).
-  // `composedPath()[0]` is used instead of `event.target`: a window-level
-  // listener sees composed events retargeted to this host element, not the
-  // shadow-root descendant that was actually clicked.
-  private readonly onDocumentDismiss = (event: Event): void => {
-    const menu = this.menuEl;
-    const trigger = this.triggerEl;
-    if (!menu || !this.isConnected) {
-      this.close();
-      return;
-    }
-    const origin = event.composedPath()[0] as Node | undefined;
-    const insideMenu = origin ? menu.contains(origin) : false;
-    const insideTrigger = origin && trigger ? trigger.contains(origin) : false;
-    if (!insideMenu && (event.type === "scroll" || !insideTrigger)) this.close();
   };
 
   constructor() {
@@ -527,18 +531,49 @@ export class OrcSelect extends HTMLElementBase {
     this.syncSearchableState();
     this.syncCustomSelect();
 
-    this.mutationObserver = new MutationObserver(() => this.syncCustomSelect());
-    this.mutationObserver.observe(this, { childList: true });
+    this.mutationObserver = new MutationObserver((records) => {
+      const changes = records.filter(record =>
+        record.target instanceof HTMLOptionElement ||
+        [...record.addedNodes, ...record.removedNodes].some(node => node instanceof HTMLOptionElement),
+      );
+      if (!changes.length) return;
+      if (changes.some(record => record.attributeName !== "disabled" && record.attributeName !== "value")) {
+        this.syncCustomSelect();
+        return;
+      }
+      // Refresh metadata in place so an availability change keeps the user's selection.
+      const options = this.options;
+      const rows = this.listboxEl?.children;
+      this.querySelectorAll(":scope > option").forEach((source, index) => {
+        const row = rows?.[index];
+        const option = options[index];
+        if (!(source instanceof HTMLOptionElement) || !option || !row) return;
+        option.disabled = source.disabled;
+        option.value = source.value;
+        row.setAttribute("data-value", option.value);
+        if (option.disabled) row.setAttribute("aria-disabled", "true");
+        else row.removeAttribute("aria-disabled");
+      });
+      this.syncFormValue();
+    });
+    this.mutationObserver.observe(this, {
+      childList: true, subtree: true, attributes: true,
+      attributeFilter: ["disabled", "selected", "value"],
+    });
   }
 
   disconnectedCallback(): void {
     this.mutationObserver?.disconnect();
     this.mutationObserver = undefined;
+    this.formValue.disconnect();
     this.close();
   }
 
   attributeChangedCallback(name: string): void {
     switch (name) {
+      case "name":
+        this.syncFormValue();
+        break;
       case "label":
       case "aria-label":
         this.syncLabelling();
@@ -548,6 +583,7 @@ export class OrcSelect extends HTMLElementBase {
         break;
       case "disabled":
         this.syncDisabledState();
+        this.syncFormValue();
         break;
       case "multiple":
         this.syncCustomSelect();
@@ -559,6 +595,23 @@ export class OrcSelect extends HTMLElementBase {
       default:
         break;
     }
+  }
+
+  formResetCallback(): void {
+    this.close();
+    this.syncCustomSelect();
+  }
+
+  formDisabledCallback(disabled: boolean): void {
+    this.fieldsetDisabled = disabled;
+    this.syncDisabledState();
+  }
+
+  get name(): string { return this.getAttribute("name") ?? ""; }
+  set name(value: string) { this.setAttribute("name", value); }
+
+  private syncFormValue(): void {
+    this.formValue.sync(this.selectedNativeOptions().filter(option => !option.disabled).map(option => option.value));
   }
 
   /** The mirrored native `<select>` in the shadow root — the real value holder. */
@@ -631,11 +684,12 @@ export class OrcSelect extends HTMLElementBase {
    * cases that also need `setCustomSelectStatus()` in the same tick.
    */
   syncCustomSelect(): void {
+    // A synchronous refresh already includes pending option mutations.
+    this.mutationObserver?.takeRecords();
+    this.syncMultiselectState();
     this.mirrorLightOptions();
     this.renderListboxOptions();
-    this.syncMultiselectState();
     this.syncDisabledState();
-    this.updateVisibility();
     this.updateTriggerValue();
   }
 
@@ -729,7 +783,7 @@ export class OrcSelect extends HTMLElementBase {
   private syncDisabledState(): void {
     const trigger = this.triggerEl;
     const select = this.select;
-    const disabled = this.disabled;
+    const disabled = this.disabled || this.fieldsetDisabled;
     if (trigger) trigger.disabled = disabled;
     if (select) select.disabled = disabled;
     if (disabled) this.close();
@@ -737,11 +791,11 @@ export class OrcSelect extends HTMLElementBase {
 
   private syncSearchableState(): void {
     const search = this.searchEl;
-    const wasFocused = this.shadowRoot?.activeElement === search;
+    const wasFocused = this.menuEl?.classList.contains("open") && this.shadowRoot?.activeElement === search;
     if (search && !this.searchEnabled) search.value = "";
     if (search) search.hidden = !this.searchEnabled;
     this.updateVisibility();
-    if (wasFocused && !this.searchEnabled && this.menuEl?.classList.contains("open")) {
+    if (wasFocused && !this.searchEnabled) {
       this.focusSelectedOrFirstOption();
     }
   }
@@ -789,8 +843,10 @@ export class OrcSelect extends HTMLElementBase {
       ...[...select.options].map((option) => {
         const row = document.createElement("div");
         row.className = "option";
+        row.setAttribute("part", "option");
         row.setAttribute("role", "option");
         row.setAttribute("aria-selected", String(option.selected));
+        if (option.disabled) row.setAttribute("aria-disabled", "true");
         row.tabIndex = -1;
         row.dataset.value = option.value;
         const label = document.createElement("span");
@@ -798,7 +854,7 @@ export class OrcSelect extends HTMLElementBase {
         label.textContent = option.textContent ?? "";
         label.title = option.textContent ?? "";
         row.append(label);
-        row.addEventListener("click", () => this.pick(option.value));
+        row.addEventListener("click", () => this.pick(row));
         return row;
       }),
     );
@@ -807,7 +863,7 @@ export class OrcSelect extends HTMLElementBase {
 
   private visibleOptions(): HTMLElement[] {
     return [...(this.listboxEl?.querySelectorAll<HTMLElement>(".option") ?? [])].filter(
-      (option) => !option.hidden,
+      (option) => !option.hidden && !option.hasAttribute("aria-disabled"),
     );
   }
 
@@ -834,6 +890,7 @@ export class OrcSelect extends HTMLElementBase {
   }
 
   private updateTriggerValue(): void {
+    this.syncFormValue();
     const value = this.valueEl;
     if (value) value.textContent = this.selectedLabel();
   }
@@ -856,31 +913,33 @@ export class OrcSelect extends HTMLElementBase {
   private refreshOptionSelectedStates(): void {
     const listbox = this.listboxEl;
     if (!this.select || !listbox) return;
-    const selectedValues = new Set(this.selectedNativeOptions().map((option) => option.value));
-    listbox.querySelectorAll<HTMLElement>(".option").forEach((row) => {
-      row.setAttribute("aria-selected", String(selectedValues.has(row.dataset.value ?? "")));
+    const options = this.select.options;
+    listbox.querySelectorAll<HTMLElement>(".option").forEach((row, index) => {
+      row.setAttribute("aria-selected", String(options[index]?.selected ?? false));
     });
   }
 
   private focusSelectedOrFirstOption(): void {
     const options = this.visibleOptions();
     const selected = options.find((option) => option.getAttribute("aria-selected") === "true");
-    (selected ?? options[0])?.focus();
+    (selected ?? options[0] ?? this.menuEl)?.focus();
   }
 
-  private pick(value: string): void {
+  private pick(row: HTMLElement): void {
     const select = this.select;
-    if (!select) return;
+    if (!select || select.disabled || !this.listboxEl) return;
+    const index = [...this.listboxEl.children].indexOf(row);
+    const option = select.options[index];
+    if (!option || option.disabled) return;
     if (this.multiple) {
-      const option = [...select.options].find((candidate) => candidate.value === value);
-      if (!option || (option.selected && this.selectedNativeOptions().length === 1)) return;
+      if (option.selected && this.selectedNativeOptions().length === 1) return;
       option.selected = !option.selected;
     } else {
-      select.value = value;
+      select.selectedIndex = index;
     }
-    this.dispatchEvent(new Event("change", { bubbles: true, composed: true }));
     this.updateTriggerValue();
     this.refreshOptionSelectedStates();
+    this.dispatchEvent(new Event("change", { bubbles: true, composed: true }));
     if (!this.multiple) {
       this.close();
       this.triggerEl?.focus();
@@ -896,13 +955,14 @@ export class OrcSelect extends HTMLElementBase {
     menu.classList.add("open");
     trigger.setAttribute("aria-expanded", "true");
 
-    const rect = trigger.getBoundingClientRect();
-    menu.style.minWidth = `${rect.width}px`;
-    const menuWidth = menu.offsetWidth;
-    const menuHeight = menu.offsetHeight;
-    const below = rect.bottom + 4 + menuHeight <= window.innerHeight - 8;
-    menu.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - menuWidth - 8))}px`;
-    menu.style.top = below ? `${rect.bottom + 4}px` : `${Math.max(8, rect.top - 4 - menuHeight)}px`;
+    menu.style.minWidth = trigger.getBoundingClientRect().width + "px";
+    this.layer = new FloatingLayerController({
+      anchor: trigger,
+      layer: menu,
+      onDismiss: () => this.close(),
+      returnFocus: reason => { if (reason === "escape") trigger.focus(); },
+    });
+    this.layer.open();
 
     const search = this.searchEl;
     if (this.searchEnabled && search) {
@@ -910,9 +970,6 @@ export class OrcSelect extends HTMLElementBase {
     } else {
       this.focusSelectedOrFirstOption();
     }
-
-    window.addEventListener("pointerdown", this.onDocumentDismiss, true);
-    window.addEventListener("scroll", this.onDocumentDismiss, true);
   }
 
   private close(): void {
@@ -920,6 +977,8 @@ export class OrcSelect extends HTMLElementBase {
     const trigger = this.triggerEl;
     if (!menu || !menu.classList.contains("open")) return;
 
+    this.layer?.destroy();
+    this.layer = undefined;
     menu.classList.remove("open");
     trigger?.setAttribute("aria-expanded", "false");
 
@@ -928,9 +987,6 @@ export class OrcSelect extends HTMLElementBase {
       search.value = "";
       this.updateVisibility();
     }
-
-    window.removeEventListener("pointerdown", this.onDocumentDismiss, true);
-    window.removeEventListener("scroll", this.onDocumentDismiss, true);
   }
 }
 

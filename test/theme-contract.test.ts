@@ -255,12 +255,12 @@ describe("Orc theme contract", () => {
 
     const componentScopedAllowlist = [
       /^--orc-beam-(?:angle|underlay)$/,
-      /^--orc-button-(?:radius|text)$/,
-      /^--orc-dialog-(?:body-padding|close-size|margin|max-height|max-width|min-height)$/,
+      /^--orc-button-(?:disabled-opacity|radius|text)$/,
+      /^--orc-dialog-(?:bg|body-padding|border-color|border-width|close-size|margin|max-height|max-width|min-height|radius|shadow)$/,
       /^--orc-input-font-size$/,
       /^--orc-menu-(?:max-height|max-width|min-width)$/,
       /^--orc-select-compact-bg$/,
-      /^--orc-split-button-(?:fill|fill-hover|ink|radius)$/,
+      /^--orc-split-button-(?:fill|fill-hover|ink|overlap|radius)$/,
       /^--orc-textarea-(?:font-size|min-height)$/,
     ];
 

@@ -136,10 +136,10 @@ const template = `
       }
     }
   </style>
-  <label>
-    <input type="checkbox" role="switch" />
-    <span class="track"><span class="thumb"></span></span>
-    <span class="text"></span>
+  <label part="control">
+    <input type="checkbox" part="input" role="switch" />
+    <span class="track" part="track"><span class="thumb" part="thumb"></span></span>
+    <span class="text" part="label"></span>
   </label>
   <p class="sr-only description" hidden></p>
 `;
@@ -159,6 +159,11 @@ const template = `
  * composed `change` CustomEvent with `detail: { checked }`.
  *
  * @customElement orc-switch
+ * @csspart control
+ * @csspart input
+ * @csspart track
+ * @csspart thumb
+ * @csspart label
  * @attr {string} label - Visible label text, wired to the input via for/id.
  * @attr {string} aria-label - Accessible name used when no visible label is set.
  * @attr {string} description - Extra hint announced with the input (rendered visually hidden).
