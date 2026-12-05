@@ -67,9 +67,10 @@ describe("Storybook chrome theme", () => {
       expect(svg).toContain(`fill="${palette.heading}">orc `);
       expect(svg).toContain(`fill="${mutedStrong(mode)}" font-weight="400">design system`);
       expect(svg).toContain('aria-label="/orc design system"');
-      // Emblem geometry is the vendored mark, copied unchanged.
+      // The icon is the same 3D mark as <orc-logomark>.
       expect(svg).toContain('viewBox="0 0 196 36"');
-      expect(svg).toContain('d="M-52 -14 L-78 -34 L-58 2 Z"');
+      expect(svg).toContain('<image href="data:image/png;base64,');
+      expect(svg).not.toContain("M-52 -14 L-78 -34");
     });
   }
 });
