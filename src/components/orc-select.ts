@@ -762,7 +762,7 @@ export class OrcSelect extends HTMLElementBase {
 
   private syncSearchableState(): void {
     const search = this.searchEl;
-    const wasFocused = this.shadowRoot?.activeElement === search;
+    const wasFocused = this.isConnected && this.shadowRoot?.activeElement === search;
     if (search && !this.searchEnabled) search.value = "";
     if (search) search.hidden = !this.searchEnabled;
     this.updateVisibility();

@@ -12,6 +12,7 @@ function formWithOptions(multiple = false) {
   </orc-select></form>`;
   const form = document.querySelector("form")!;
   const select = form.querySelector("orc-select")!;
+  select.syncCustomSelect();
   const trigger = select.shadowRoot!.querySelector("button")!;
   const rows = [...select.shadowRoot!.querySelectorAll<HTMLElement>('[role="option"]')];
   return { form, select, trigger, rows, values: () => new FormData(form).getAll("team") };

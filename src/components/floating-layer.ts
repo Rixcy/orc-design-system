@@ -50,7 +50,7 @@ export function computeFloatingLayerPosition(
 // and shadow hosts as well as ordinary ancestors.
 function scrollsAnchor(anchor: HTMLElement, event: Event): boolean {
   const origin = event.composedPath()[0];
-  if (origin === anchor.ownerDocument.defaultView || origin === anchor.ownerDocument) return true;
+  if (!(origin instanceof Node) || origin === anchor.ownerDocument) return true;
   let node: Node | null = anchor;
   while (node) {
     if (node === origin) return true;

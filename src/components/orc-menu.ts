@@ -467,11 +467,12 @@ export class OrcMenu extends HTMLElementBase {
           if (reason === "escape") anchor.focus();
         },
       });
+      const reconnecting = menu.classList.contains("open");
       menu.classList.add("open");
       trigger.setAttribute("aria-expanded", "true");
       menu.setAttribute("aria-hidden", "false");
       this.floatingLayer?.open();
-      this.dispatchEvent(new Event("open", { composed: true }));
+      if (!reconnecting) this.dispatchEvent(new Event("open", { composed: true }));
       return;
     }
 
