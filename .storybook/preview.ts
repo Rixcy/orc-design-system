@@ -1,17 +1,15 @@
-import type { Preview } from "@storybook/web-components-vite";
-import { setCustomElementsManifest } from "@storybook/web-components-vite";
+import addonA11y from "@storybook/addon-a11y";
+import addonDocs from "@storybook/addon-docs";
+import addonVitest from "@storybook/addon-vitest";
+import { definePreview } from "@storybook/web-components-vite";
 import { GLOBALS_UPDATED } from "storybook/internal/core-events";
 import { addons } from "storybook/preview-api";
-
-import customElements from "../custom-elements.json";
 
 import "../src/styles/tokens.css";
 import "../src/styles/components.css";
 import "../src/styles/typography.css";
 import "./preview.css";
 import { orcTheme } from "./orc-theme";
-
-setCustomElementsManifest(customElements);
 
 function applyTheme(mode: unknown): void {
   if (mode === "light" || mode === "dark") {
@@ -27,7 +25,8 @@ addons.getChannel().on(GLOBALS_UPDATED, ({ globals }) => {
   applyTheme(globals?.theme);
 });
 
-const preview: Preview = {
+export default definePreview({
+  addons: [addonDocs(), addonA11y(), addonVitest()],
   decorators: [
     (Story, context) => {
       applyTheme(context.globals.theme);
@@ -70,7 +69,34 @@ const preview: Preview = {
         order: ["Introduction", "Foundations", "Components"],
       },
     },
+    viewport: {
+      options: {
+        narrow: {
+          name: "Narrow (320px)",
+          styles: { width: "320px", height: "640px" },
+          type: "mobile",
+        },
+        mobile: {
+          name: "Mobile (390px)",
+          styles: { width: "390px", height: "844px" },
+          type: "mobile",
+        },
+        composer: {
+          name: "Composer (640px)",
+          styles: { width: "640px", height: "800px" },
+          type: "tablet",
+        },
+        tablet: {
+          name: "Tablet (768px)",
+          styles: { width: "768px", height: "1024px" },
+          type: "tablet",
+        },
+        desktop: {
+          name: "Desktop (1280px)",
+          styles: { width: "1280px", height: "800px" },
+          type: "desktop",
+        },
+      },
+    },
   },
-};
-
-export default preview;
+});

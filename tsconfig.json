@@ -25,7 +25,6 @@
     "vite.config.ts",
     "vite.site.config.ts",
     "vitest.config.ts",
-    "vitest.storybook.config.ts",
     "vitest.reduced-motion.config.ts"
   ],
   "exclude": ["dist", "storybook-static", "fixtures", "node_modules"]
