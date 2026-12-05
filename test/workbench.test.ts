@@ -63,3 +63,23 @@ it("updates the mobile source while keeping the active tab", () => {
   document.getElementById("preview-tab")!.click();
   expect(document.getElementById("source")!.hidden).toBe(true);
 });
+
+it("places catalogue button status text on the left on desktop and resets below 760px", () => {
+  load(1440);
+  const rows = [...document.querySelectorAll<HTMLElement>("#catalogue .row")];
+  const buttonRow = rows.find(row => row.querySelector("a")?.textContent === "<orc-button>")!;
+  const splitRow = rows.find(row => row.querySelector("a")?.textContent === "<orc-split-button>")!;
+
+  buttonRow.querySelector<HTMLElement>("orc-button:not([variant])")!.click();
+  expect(buttonRow.querySelector(".sample output")?.textContent).toBe("Checks passed");
+
+  buttonRow.querySelector<HTMLElement>('orc-button[variant="ghost"]')!.click();
+  expect(buttonRow.querySelector(".sample output")?.textContent).toBe("Cancelled");
+
+  splitRow.querySelector<HTMLElement>("orc-button")!.click();
+  expect(splitRow.querySelector(".sample output")?.textContent).toBe("Checks passed");
+
+  const css = readFileSync("site/site.css", "utf8");
+  expect(css).toMatch(/\.sample output\s*\{\s*order:\s*-1;\s*\}/);
+  expect(css).toMatch(/@media\s*\(max-width:\s*760px\)\s*\{[\s\S]*\.sample output\s*\{\s*order:\s*0;\s*\}/);
+});
