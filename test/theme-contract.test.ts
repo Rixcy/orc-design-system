@@ -52,13 +52,11 @@ describe("Orc theme contract", () => {
           sourcePath: "theme/orc-tokens.json",
           sha256: "f2f5c91dabc1189abb409a72cb73efe908bbb9ab10da422aff2e0651888e4a49",
         },
-        "src/assets/orc-logo.svg": {
-          sourcePath: "assets/orc-logo.svg",
-          sha256: "c37fcee66cfef7a827005213c56f330927f218f447a9f45196a0bf86b1ec0796",
-        },
-        "src/assets/orc-icon.svg": {
-          sourcePath: "assets/orc-icon.svg",
-          sha256: "1c8baf6bace1e6ec2b615caa9568ead402327b3728423aa1e19075580a27a920",
+        "src/assets/orc-icon.png": {
+          sourcePath: "assets/orc-desktop-icon-1024.png",
+          sourceCommit: "0c00aa8ac1d326eb85a5188f8ea6d8539703fc20",
+          derivation: "centre crop to 830px, resized to 512px",
+          sha256: "b09d6b048e04a79cf9286db2a22b7d2b3b78c56a0fb9692c25037b2515dc8e32",
         },
       },
     });

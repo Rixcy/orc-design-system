@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [6.0.0](https://github.com/Rixcy/orc-design-system/compare/v5.5.1...v6.0.0) (2026-11-14)
+
+
+### ⚠ BREAKING CHANGES
+
+* assets/orc-icon.svg and assets/orc-logo.svg are removed;
+import assets/orc-icon.png. migrations/6.0.0-3d-orc-icon.mjs rewrites the
+icon import and reports logo imports and inline copies of the old emblem.
+
+### Features
+
+* replace the flat Orc marks with the 3D Orc icon ([084fa55](https://github.com/Rixcy/orc-design-system/commit/084fa55aefcbc4b74d655de88893aa8c5fe652c7))
+
+
+### Bug Fixes
+
+* use green for design system links ([9b242e9](https://github.com/Rixcy/orc-design-system/commit/9b242e9880d9b4ffa2c902ab1621ada688627323))
+
 ## [5.5.1](https://github.com/Rixcy/orc-design-system/compare/v5.5.0...v5.5.1) (2026-09-20)
 
 

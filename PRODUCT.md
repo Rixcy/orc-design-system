@@ -63,7 +63,7 @@ Current facts (not pinned as binding):
 
 - Name: Orc. Identity: "restrained swamp" — restrained neutral ramp with
   semantic accents.
-- Marks: `orc-logo.svg`, `orc-icon.svg`, `orc-design-system-logo.svg`
+- Marks: the 3D Orc icon (`orc-icon.png`, `orc-mark.png`) and `orc-design-system-logo.svg`
   (`src/assets/`). Logo/icon artwork keeps its own first-party colors and
   never defines interface token meaning.
 - Fonts on hand: Inter and JetBrains Mono woff2 with provenance recorded in
