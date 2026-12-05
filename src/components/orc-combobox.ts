@@ -29,14 +29,14 @@ const template = `
 
     .combobox {
       display: grid;
-      gap: var(--orc-space-2, 0.5rem);
+      gap: var(--orc-space-2, 8px);
       min-inline-size: 0;
     }
 
     label {
-      color: var(--orc-heading, #eef1ee);
-      font-size: 13px;
-      font-weight: 600;
+      color: var(--orc-heading, #e0e5e2);
+      font-size: var(--orc-font-size-sm, 13px);
+      font-weight: var(--orc-font-weight-semibold, 600);
     }
 
     label[hidden] {
@@ -49,12 +49,12 @@ const template = `
       min-inline-size: 0;
       min-block-size: 38px;
       padding: 8px 10px;
-      border: 1px solid var(--orc-control-border, #757d79);
+      border: var(--orc-border-width, 1px) solid var(--orc-control-border, #757d79);
       border-radius: var(--orc-radius-md, 8px);
-      background: var(--orc-bg, #0a0b0c);
+      background: var(--orc-bg, #1a1c20);
       color: var(--orc-text, #c7cfca);
       font: inherit;
-      font-size: 14px;
+      font-size: var(--orc-font-size-body, 14px);
     }
 
     input::placeholder {
@@ -90,10 +90,10 @@ const template = `
       margin: 0;
       padding: 8px 10px 4px;
       color: var(--orc-muted-strong, #aeb5b0);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      line-height: 1.4;
+      font-size: var(--orc-font-size-label, 11px);
+      font-weight: var(--orc-font-weight-bold, 700);
+      letter-spacing: var(--orc-letter-spacing-label, 0.33px);
+      line-height: var(--orc-line-height-label, 1.4);
       text-transform: uppercase;
       overflow-wrap: anywhere;
     }
@@ -110,36 +110,36 @@ const template = `
 
     .option[aria-selected="true"] {
       background: var(--orc-chip, #29312c);
-      color: var(--orc-heading, #eef1ee);
+      color: var(--orc-heading, #e0e5e2);
       box-shadow: inset 2px 0 0 var(--orc-green, #9dc76b);
     }
 
     .option[aria-disabled="true"] {
       color: var(--orc-muted-strong, #aeb5b0);
       cursor: not-allowed;
-      opacity: 0.65;
+      opacity: var(--orc-opacity-disabled, 0.55);
     }
 
     .option-label {
       min-inline-size: 0;
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.4;
+      font-size: var(--orc-font-size-sm, 13px);
+      font-weight: var(--orc-font-weight-semibold, 600);
+      line-height: var(--orc-line-height-label, 1.4);
     }
 
     .option-description {
       min-inline-size: 0;
       color: var(--orc-muted-strong, #aeb5b0);
-      font-size: 12px;
-      line-height: 1.4;
+      font-size: var(--orc-font-size-xs, 12px);
+      line-height: var(--orc-line-height-label, 1.4);
     }
 
     .status {
       min-block-size: 1.4em;
       margin: 0;
       color: var(--orc-muted-strong, #aeb5b0);
-      font-size: 12px;
-      line-height: 1.4;
+      font-size: var(--orc-font-size-xs, 12px);
+      line-height: var(--orc-line-height-label, 1.4);
       overflow-wrap: anywhere;
     }
 

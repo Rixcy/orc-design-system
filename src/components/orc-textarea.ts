@@ -15,7 +15,7 @@ const template = `
     textarea {
       resize: vertical;
       min-height: var(--orc-textarea-min-height, 82px);
-      font-size: var(--orc-textarea-font-size, 13px);
+      font-size: var(--orc-textarea-font-size, var(--orc-font-size-sm, 13px));
       padding: 13px 14px 8px;
     }
 
@@ -24,11 +24,11 @@ const template = `
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: var(--orc-space-3, 12px);
       padding: 5px 8px 6px 13px;
-      border-top: 1px solid var(--orc-border, #3b4540);
+      border-top: var(--orc-border-width, 1px) solid var(--orc-border, #3b4540);
       color: var(--orc-muted-strong, #aeb5b0);
-      font-size: 11px;
+      font-size: var(--orc-font-size-label, 11px);
     }
 
     footer[hidden] { display: none; }

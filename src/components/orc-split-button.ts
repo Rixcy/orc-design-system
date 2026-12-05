@@ -49,7 +49,7 @@ const template = `
        their common surface when both are disabled. */
     :host([disabled][data-primary-disabled]) {
       --orc-button-disabled-opacity: 1;
-      opacity: 0.5;
+      opacity: var(--orc-opacity-disabled, 0.55);
     }
 
     :host([disabled][data-primary-disabled]) orc-menu::part(trigger) {
@@ -115,7 +115,7 @@ const template = `
     }
 
     orc-menu::part(trigger):disabled {
-      opacity: 0.5;
+      opacity: var(--orc-opacity-disabled, 0.55);
     }
 
     :host([size="compact"]) orc-menu::part(trigger) {

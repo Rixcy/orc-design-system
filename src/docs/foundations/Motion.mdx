@@ -1,0 +1,60 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Motion" />
+
+export const read = (name) =>
+  getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+export const MOTION_TOKENS = [
+  ["duration-instant", "No delay or reduced-motion fallback"],
+  ["duration-fast", "Interactive color, border, and toggle state transitions"],
+  ["duration-normal", "Floating layer entrance and field border transitions"],
+  ["ease-standard", "Standard symmetrical state transition curve"],
+  ["ease-out", "Decelerating curve for entrances and exits"],
+];
+
+export const MotionTokens = () => (
+  <div className="token-panel" style={{ display: "grid", gap: "10px" }}>
+    {MOTION_TOKENS.map(([name, note]) => (
+      <div key={name} style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
+        <code style={{ fontSize: "12px", width: "20ch" }}>--orc-{name}</code>
+        <code style={{ fontSize: "12px", width: "28ch", opacity: 0.7 }}>{read(`--orc-${name}`)}</code>
+        <span style={{ fontSize: "12px", color: "var(--orc-muted-strong)" }}>{note}</span>
+      </div>
+    ))}
+  </div>
+);
+
+<div style={{ padding: "clamp(20px, 5vw, 56px)", maxWidth: "90ch" }}>
+
+# Motion
+
+Motion in Orc is strictly state-only — communicating focus, selection, or layer
+opening without decorative animation. Values are generated from
+`src/theme/foundations.tokens.json` and read live from `src/styles/tokens.css`.
+
+## Duration & easing tokens
+
+<MotionTokens />
+
+## Reduced motion
+
+Every component wraps transitions and animations in `prefers-reduced-motion`
+media queries (`no-preference` to enable, or `reduce` to set `transition: none`
+/ `animation: none`), verified automatically by `bun run test:reduced-motion`.
+
+```css
+.control {
+  transition:
+    background-color var(--orc-duration-fast) var(--orc-ease-standard),
+    border-color var(--orc-duration-fast) var(--orc-ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control {
+    transition: none;
+  }
+}
+```
+
+</div>

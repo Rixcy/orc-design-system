@@ -13,10 +13,10 @@ const template = `
     :host {
       display: inline-flex;
       align-items: center;
-      gap: var(--orc-space-2, 0.5rem);
+      gap: var(--orc-space-2, 8px);
       font-family: var(--orc-font-sans, Inter, ui-sans-serif, system-ui, sans-serif);
-      font-weight: 600;
-      font-size: 15px;
+      font-weight: var(--orc-font-weight-semibold, 600);
+      font-size: var(--orc-font-size-title, 15px);
       line-height: 1;
       letter-spacing: -0.01em;
       color: var(--orc-heading, #e0e5e2);
@@ -24,7 +24,7 @@ const template = `
 
     :host([size="sm"]) {
       gap: 0.375rem;
-      font-size: 13px;
+      font-size: var(--orc-font-size-sm, 13px);
     }
 
     :host([size="lg"]) {
@@ -46,7 +46,7 @@ const template = `
        clear 4.5:1 on the day panel, which plain --orc-muted does not. */
     .product {
       color: var(--orc-muted-strong, #aeb5b0);
-      font-weight: 400;
+      font-weight: var(--orc-font-weight-regular, 400);
     }
 
     .product:empty {

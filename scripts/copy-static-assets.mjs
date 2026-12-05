@@ -1,7 +1,7 @@
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 
-import { buildTokens, readPalettes } from './sync-theme.mjs';
+import { buildDtcgTokens, buildTokens, readFoundations, readPalettes } from './sync-theme.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const copies = [
@@ -33,11 +33,26 @@ for (const [sourcePath, outputPath] of copies) {
   await copyFile(source, output);
 }
 
-// tokens.json is generated, not copied: consumers get the raw palettes plus the
-// derived roles that only existed as color-mix() recipes in tokens.css.
+// tokens.json and tokens.dtcg.json are generated, not copied: consumers get the
+// legacy palette payload, the W3C DTCG 2025.10 payload, and their type declarations.
+const palettes = await readPalettes();
+const foundations = await readFoundations();
+
 const tokensOutput = resolve(root, 'dist/tokens.json');
 await mkdir(dirname(tokensOutput), { recursive: true });
-await writeFile(tokensOutput, `${JSON.stringify(buildTokens(await readPalettes()), null, 2)}\n`);
+await writeFile(tokensOutput, `${JSON.stringify(buildTokens(palettes), null, 2)}\n`);
+
+const dtcgTokensOutput = resolve(root, 'dist/tokens.dtcg.json');
+await writeFile(dtcgTokensOutput, `${JSON.stringify(buildDtcgTokens(palettes, foundations), null, 2)}\n`);
+
+await writeFile(
+  resolve(root, 'dist/tokens.json.d.ts'),
+  'import type { OrcTokens } from "./theme/tokens.js";\ndeclare const tokens: OrcTokens;\nexport default tokens;\n',
+);
+await writeFile(
+  resolve(root, 'dist/tokens.dtcg.json.d.ts'),
+  'import type { OrcDtcgTokens } from "./theme/tokens.js";\ndeclare const tokens: OrcDtcgTokens;\nexport default tokens;\n',
+);
 
 // vite-plugin-dts preserves source structure. Add the public controller alias
 // while retaining dist/theme/controller.d.ts for root declaration re-exports.

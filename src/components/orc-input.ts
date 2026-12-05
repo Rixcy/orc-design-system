@@ -13,7 +13,7 @@ const template = `
     ${fieldChromeStyles("input")}
 
     input {
-      font-size: var(--orc-input-font-size, 13px);
+      font-size: var(--orc-input-font-size, var(--orc-font-size-sm, 13px));
       padding: 10px 14px;
     }
 

@@ -18,7 +18,7 @@ const template = `
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 4px;
+      gap: var(--orc-space-1, 4px);
       margin: 0;
       padding: 0;
       list-style: none;
@@ -27,7 +27,7 @@ const template = `
     li {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: var(--orc-space-1, 4px);
       margin: 0;
     }
 
@@ -40,16 +40,16 @@ const template = `
     }
 
     .step {
-      font-size: 11px;
+      font-size: var(--orc-font-size-label, 11px);
       padding: 2px 8px;
-      border-radius: 10px;
-      border: 1px solid var(--orc-border, #3b4540);
+      border-radius: var(--orc-radius-lg, 12px);
+      border: var(--orc-border-width, 1px) solid var(--orc-border, #3b4540);
       color: var(--orc-heading, #e0e5e2);
-      background: var(--orc-chip, #1d201f);
+      background: var(--orc-chip, #29312c);
     }
 
     .step.pending {
-      color: var(--orc-muted-strong, #7d8a85);
+      color: var(--orc-muted-strong, #aeb5b0);
     }
 
     .step.done {
@@ -62,7 +62,7 @@ const template = `
       border-color: var(--orc-accent, #78a9c2);
       background: color-mix(in srgb, var(--orc-accent, #78a9c2) 12%, transparent);
       color: var(--orc-accent-text, #78a9c2);
-      font-weight: 600;
+      font-weight: var(--orc-font-weight-semibold, 600);
     }
 
     .visually-hidden {

@@ -27,7 +27,7 @@ const template = `
       position: fixed;
       inset-inline-end: var(--orc-space-4, 16px);
       bottom: var(--orc-space-4, 16px);
-      z-index: 900;
+      z-index: var(--orc-z-modal, 100);
       display: grid;
       gap: var(--orc-space-2, 8px);
       width: min(350px, 100vw - 32px);
@@ -35,7 +35,7 @@ const template = `
       overflow: auto;
       overscroll-behavior: contain;
       color: var(--orc-text, #c7cfca);
-      font: 400 13px/1.5 var(--orc-font-sans, system-ui, sans-serif);
+      font: var(--orc-font-weight-regular, 400) var(--orc-font-size-sm, 13px)/1.5 var(--orc-font-sans, system-ui, sans-serif);
       text-align: start;
     }
     :host([hidden]), [hidden] { display: none; }
@@ -46,7 +46,7 @@ const template = `
       gap: var(--orc-space-2, 8px);
       padding: 12px;
       background: var(--orc-panel, #16181b);
-      border: 1px solid var(--orc-border, #3b4540);
+      border: var(--orc-border-width, 1px) solid var(--orc-border, #3b4540);
       border-radius: var(--orc-radius-md, 8px);
       overflow-wrap: anywhere;
     }
@@ -69,17 +69,17 @@ const template = `
       [data-tone="loading"] .mark { animation: spin .8s linear infinite; }
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-    strong { display: block; color: var(--orc-heading, #e0e5e2); font-weight: 600; }
+    strong { display: block; color: var(--orc-heading, #e0e5e2); font-weight: var(--orc-font-weight-semibold, 600); }
     [part="actions"] { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     [part="actions"]:empty { display: none; }
     button {
       border-radius: var(--orc-radius-sm, 4px);
       background: transparent;
-      border: 1px solid var(--orc-border, #3b4540);
+      border: var(--orc-border-width, 1px) solid var(--orc-border, #3b4540);
       color: inherit;
       font: inherit;
       font-weight: 500;
-      cursor: var(--orc-cursor-pointer, pointer);
+      cursor: pointer;
       padding: 2px 8px;
     }
     button[part="dismiss"] { border: 0; margin: -2px; padding: 0; width: 24px; font: 18px/24px system-ui; }

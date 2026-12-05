@@ -12,9 +12,14 @@ values around.
 
 ## What it ships
 
-- **Semantic tokens** — the `--orc-*` CSS custom properties and a stable
-  `{ day, night }` JSON schema. Green, yellow, red, orange, purple, and cyan
-  keep the fixed meanings documented in `.impeccable/design.json`.
+- **Design tokens** — `--orc-*` CSS custom properties covering the 16-color
+  day/night swamp palette, 14 derived roles, spacing (`0`–`8`), corner radii,
+  granular typography primitives, motion timings/easings, border widths, z-index
+  layers, focus geometry, and disabled opacity. Ships both as a standards-compliant
+  **W3C DTCG 2025.10** JSON export (`tokens.dtcg.json`) and as the
+  backwards-compatible `{ day, night, derived }` hex map (`tokens.json`).
+  Green, yellow, red, orange, purple, and cyan keep the fixed meanings
+  documented in `.impeccable/design.json`.
 - **Automatic theming** — the stylesheet follows system preference by default;
   an explicit `data-theme="light"` / `data-theme="dark"` on the root wins either
   way. A parser-time `preflight.js` avoids the first-paint flash for persisted
@@ -66,15 +71,18 @@ defineOrcElements();
 // <orc-navbar> and <orc-theme-toggle> are now usable in your markup.
 ```
 
-Non-CSS consumers can read the palette directly, including the derived roles
-resolved to hex per theme:
+Non-CSS and standards-based consumers can import either the full W3C DTCG
+2025.10 token set or the flat `{ day, night, derived }` hex palette (both with
+TypeScript types):
 
 ```ts
+import dtcgTokens from "@orc-tools/orc-design-system/tokens.dtcg.json";
 import tokens from "@orc-tools/orc-design-system/tokens.json";
 
 const lightThemeColor = tokens.day.bg;
 const darkThemeColor = tokens.night.bg;
 const lightGate = tokens.derived.day.gate;
+const space4 = dtcgTokens.space["4"].$value;
 ```
 
 See [`docs/theme-consumption.md`](docs/theme-consumption.md) for the full theming

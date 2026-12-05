@@ -34,18 +34,18 @@ export class OrcTooltip extends HTMLElementBase {
         [part="bubble"] {
           position: fixed;
           inset: auto;
-          z-index: 1000;
+          z-index: calc(var(--orc-z-modal, 100) + 1);
           box-sizing: border-box;
           margin: 0;
           max-width: min(30ch, 100vw - 16px);
           max-height: calc(100vh - 16px);
           overflow-wrap: anywhere;
           padding: 5px 9px;
-          border: 1px solid transparent;
+          border: var(--orc-border-width, 1px) solid transparent;
           border-radius: var(--orc-radius-sm, 4px);
           background: var(--orc-heading, #e0e5e2);
-          color: var(--orc-bg, #141616);
-          font: 500 12px/1.45 var(--orc-font-sans, system-ui, sans-serif);
+          color: var(--orc-bg, #1a1c20);
+          font: 500 var(--orc-font-size-xs, 12px)/1.45 var(--orc-font-sans, system-ui, sans-serif);
           text-align: start;
         }
       </style>

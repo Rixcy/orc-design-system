@@ -30,10 +30,10 @@ const template = `
          capsule. */
       padding: 3px 10px;
       border-radius: var(--orc-radius-chip, 12px);
-      border: 1px solid transparent;
-      font-size: 12px;
-      font-weight: 600;
-      line-height: 1.4;
+      border: var(--orc-border-width, 1px) solid transparent;
+      font-size: var(--orc-font-size-xs, 12px);
+      font-weight: var(--orc-font-weight-semibold, 600);
+      line-height: var(--orc-line-height-label, 1.4);
       overflow-wrap: anywhere;
       color: var(--orc-muted-strong, #aeb5b0);
       /* §5's Soft Fill, which the neutral chip was missing: every coloured
@@ -52,7 +52,7 @@ const template = `
     a.chip {
       cursor: pointer;
       text-decoration: none;
-      transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+      transition: background-color var(--orc-duration-fast, 120ms) var(--orc-ease-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), border-color var(--orc-duration-fast, 120ms) var(--orc-ease-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), color var(--orc-duration-fast, 120ms) var(--orc-ease-standard, cubic-bezier(0.25, 0.1, 0.25, 1));
     }
 
     a.chip:hover {
