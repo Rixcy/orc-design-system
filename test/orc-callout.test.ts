@@ -58,9 +58,8 @@ describe("orc-callout", () => {
     expect(calloutBlock).toContain(
       "padding: var(--orc-space-4, 16px) var(--orc-space-5, 24px)",
     );
-    // A component-scoped custom property, deliberately not defined in
-    // tokens.css, exactly like the chip's --orc-radius-chip: the fallback is
-    // the real rendered value, and it exceeds the chip's 12px, per In-2.
+    // Alias tokens in tokens.css resolving to --orc-radius-xl (16px) and
+    // --orc-radius-lg (12px), with matching fallback values.
     expect(calloutBlock).toContain("border-radius: var(--orc-radius-callout, 16px)");
 
     const chipCss = chip.shadowRoot?.querySelector("style")?.textContent ?? "";

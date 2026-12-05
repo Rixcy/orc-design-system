@@ -5,8 +5,29 @@ import { Meta } from "@storybook/addon-docs/blocks";
 export const read = (name) =>
   getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
-export const SPACE = ["1", "2", "3", "4", "5"];
-export const RADII = ["sm", "md", "pill"];
+export const SPACE = ["0", "1", "2", "3", "4", "5", "6", "7", "8"];
+export const RADII = [
+  ["none", "Square corners"],
+  ["sm", "Small inline controls, checkboxes, menu items"],
+  ["md", "Buttons, inputs, menus, panels, dialogs"],
+  ["lg", "Chips and compact badge triggers"],
+  ["xl", "Callout containers"],
+  ["pill", "Switches and capsule pills"],
+  ["chip", "Alias for --orc-radius-lg"],
+  ["callout", "Alias for --orc-radius-xl"],
+];
+export const BORDERS = [
+  ["border-width", "Default 1px structural border"],
+  ["border-width-accent", "Active tab indicator and inset highlight"],
+  ["border-width-quote", "Blockquote accent bar"],
+];
+export const LAYERS = [
+  ["z-base", "Document flow"],
+  ["z-raised", "Field chrome edge overlay"],
+  ["z-dropdown", "Floating menus, listboxes, popovers"],
+  ["z-sticky", "Sticky headers and toolbars"],
+  ["z-modal", "Modal dialogs and skip links"],
+];
 
 export const Space = () => (
   <div className="token-panel" style={{ display: "grid", gap: "10px" }}>
@@ -18,9 +39,9 @@ export const Space = () => (
           <code style={{ fontSize: "12px", width: "6ch", opacity: 0.7 }}>{value}</code>
           <div
             style={{
-              width: value,
+              width: value === "0px" ? "2px" : value,
               height: "16px",
-              background: "var(--orc-accent)",
+              background: value === "0px" ? "var(--orc-border)" : "var(--orc-accent)",
               borderRadius: "2px",
             }}
           />
@@ -32,51 +53,88 @@ export const Space = () => (
 
 export const Radii = () => (
   <div className="token-panel" style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
-    {RADII.map((name) => {
+    {RADII.map(([name, note]) => {
       const value = read(`--orc-radius-${name}`);
       return (
-        <div key={name} style={{ textAlign: "center" }}>
+        <div key={name} style={{ textAlign: "center", width: "120px" }}>
           <div
             style={{
               width: "96px",
               height: "56px",
+              margin: "0 auto",
               background: "var(--orc-panel)",
               border: "1px solid var(--orc-border)",
-              borderRadius: value,
+              borderRadius: `var(--orc-radius-${name})`,
             }}
           />
           <code style={{ display: "block", fontSize: "12px", marginTop: "6px" }}>
             --orc-radius-{name}
           </code>
-          <code style={{ fontSize: "12px", opacity: 0.7 }}>{value}</code>
+          <code style={{ display: "block", fontSize: "11px", opacity: 0.7 }}>{value}</code>
+          <span style={{ fontSize: "11px", color: "var(--orc-muted-strong)" }}>{note}</span>
         </div>
       );
     })}
   </div>
 );
 
+export const BordersAndLayers = () => (
+  <div className="token-panel" style={{ display: "grid", gap: "12px" }}>
+    {BORDERS.map(([name, note]) => (
+      <div key={name} style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+        <code style={{ fontSize: "12px", width: "22ch" }}>--orc-{name}</code>
+        <code style={{ fontSize: "12px", width: "6ch", opacity: 0.7 }}>{read(`--orc-${name}`)}</code>
+        <span style={{ fontSize: "12px", color: "var(--orc-muted-strong)" }}>{note}</span>
+      </div>
+    ))}
+    <hr style={{ border: 0, borderTop: "1px solid var(--orc-border)", margin: "4px 0" }} />
+    {LAYERS.map(([name, note]) => (
+      <div key={name} style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+        <code style={{ fontSize: "12px", width: "22ch" }}>--orc-{name}</code>
+        <code style={{ fontSize: "12px", width: "6ch", opacity: 0.7 }}>{read(`--orc-${name}`)}</code>
+        <span style={{ fontSize: "12px", color: "var(--orc-muted-strong)" }}>{note}</span>
+      </div>
+    ))}
+    <hr style={{ border: 0, borderTop: "1px solid var(--orc-border)", margin: "4px 0" }} />
+    <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+      <code style={{ fontSize: "12px", width: "22ch" }}>--orc-opacity-disabled</code>
+      <code style={{ fontSize: "12px", width: "6ch", opacity: 0.7 }}>
+        {read("--orc-opacity-disabled")}
+      </code>
+      <span style={{ fontSize: "12px", color: "var(--orc-muted-strong)" }}>
+        Opacity applied to disabled interactive controls
+      </span>
+    </div>
+  </div>
+);
+
 <div style={{ padding: "clamp(20px, 5vw, 56px)", maxWidth: "90ch" }}>
 
-# Space & radius
+# Space, radius, borders & layers
 
-A five-step 4px space scale and three radii. Values are read live from
-`src/styles/tokens.css`.
+Foundation layout, elevation, and border tokens generated from
+`src/theme/foundations.tokens.json` and read live from `src/styles/tokens.css`.
 
 ## Space
 
 <Space />
 
-Steps are multiples of 4px: use `--orc-space-2` for control padding,
-`--orc-space-3` for gaps between controls, `--orc-space-4`/`5` for section
-rhythm. Anything that needs a value between two steps usually wants the
-smaller step.
+Steps follow a 4px grid (`0px`–`64px`): use `--orc-space-2` for control padding,
+`--orc-space-3` for gaps between controls, `--orc-space-4`/`5` for panel and
+section rhythm, and `--orc-space-6`–`8` for page-level separation.
 
 ## Radius
 
 <Radii />
 
-`--orc-radius-sm` for small inline controls, `--orc-radius-md` for buttons,
-panels and dialogs, `--orc-radius-pill` for chips and anything capsule-shaped.
+`--orc-radius-sm` for checkboxes and menu items, `--orc-radius-md` for buttons,
+inputs, panels, and dialogs, `--orc-radius-lg` (`--orc-radius-chip`) for chips,
+`--orc-radius-xl` (`--orc-radius-callout`) for callouts, and `--orc-radius-pill`
+for switches and capsule elements.
+
+## Borders, layers & opacity
+
+<BordersAndLayers />
 
 ## Focus
 

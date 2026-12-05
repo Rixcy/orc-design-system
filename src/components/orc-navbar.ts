@@ -8,8 +8,8 @@ const template = `
       display: block;
       container-type: inline-size;
       color: var(--orc-text, #c7cfca);
-      background: var(--orc-panel, #16161e);
-      border-block-end: 1px solid var(--orc-border, #3b4540);
+      background: var(--orc-panel, #16181b);
+      border-block-end: var(--orc-border-width, 1px) solid var(--orc-border, #3b4540);
       font-family: var(--orc-font-sans, Inter, ui-sans-serif, system-ui, sans-serif);
     }
 
@@ -57,11 +57,11 @@ const template = `
       display: inline-flex;
       min-inline-size: 0;
       align-items: center;
-      padding: var(--orc-space-2, 0.5rem);
-      border-radius: var(--orc-radius-sm, 0.25rem);
+      padding: var(--orc-space-2, 8px);
+      border-radius: var(--orc-radius-sm, 4px);
       color: var(--orc-heading, #e0e5e2);
-      font-weight: 700;
-      line-height: 1.25;
+      font-weight: var(--orc-font-weight-bold, 700);
+      line-height: var(--orc-line-height-tight, 1.25);
       text-decoration: none;
       overflow-wrap: anywhere;
       touch-action: manipulation;
