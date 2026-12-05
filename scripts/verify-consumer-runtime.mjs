@@ -102,7 +102,8 @@ try {
     if (opacity() !== "0.5,1,1") throw new Error("Uneven split opacity: " + opacity());
     if (getComputedStyle(menu).marginInlineStart !== "-1px") throw new Error("Split seam did not overlap.");
     split.querySelector("orc-button").disabled = false;
-    if (opacity() !== "1,1,0.6") throw new Error("Chevron disabled the primary: " + opacity());
+    await Promise.resolve();
+    if (opacity() !== "1,1,0.5") throw new Error("Chevron disabled the primary: " + opacity());
     const icon = form.querySelector("orc-icon-button");
     icon.focus();
     const popup = form.querySelector("orc-tooltip").shadowRoot.querySelector("[popover]");

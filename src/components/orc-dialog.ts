@@ -35,10 +35,10 @@ const template = `
          keeps it horizontally centred, inside the top layer. */
       margin: var(--orc-dialog-margin, auto);
       padding: 0;
-      border: var(--orc-dialog-border-width, 1px) solid var(--orc-dialog-border-color, var(--orc-border, #3b4540));
-      border-radius: var(--orc-dialog-radius, var(--orc-radius-md, 10px));
-      background: var(--orc-dialog-bg, var(--orc-panel, #16181b));
-      box-shadow: var(--orc-dialog-shadow, none);
+      border: var(--orc-dialog-border-width, var(--dialog-border-width, 1px)) solid var(--orc-dialog-border-color, var(--dialog-border-color, var(--orc-border, #3b4540)));
+      border-radius: var(--orc-dialog-radius, var(--dialog-radius, var(--orc-radius-md, 10px)));
+      background: var(--orc-dialog-bg, var(--dialog-bg, var(--orc-panel, #16181b)));
+      box-shadow: var(--orc-dialog-shadow, var(--dialog-shadow, none));
       color: var(--orc-text, #c7cfca);
       overflow: hidden;
     }
