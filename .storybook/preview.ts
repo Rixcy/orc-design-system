@@ -9,6 +9,7 @@ import "../src/styles/tokens.css";
 import "../src/styles/components.css";
 import "../src/styles/typography.css";
 import "./preview.css";
+import { configureControlsArgTypes } from "./controls";
 import { orcTheme } from "./orc-theme";
 
 function applyTheme(mode: unknown): void {
@@ -27,6 +28,7 @@ addons.getChannel().on(GLOBALS_UPDATED, ({ globals }) => {
 
 export default definePreview({
   addons: [addonDocs(), addonA11y(), addonVitest()],
+  argTypesEnhancers: [configureControlsArgTypes],
   decorators: [
     (Story, context) => {
       applyTheme(context.globals.theme);
@@ -56,6 +58,10 @@ export default definePreview({
     },
     controls: {
       expanded: true,
+      matchers: {
+        color: /(background|color)$/i,
+        date: /Date$/i,
+      },
     },
     // Docs pages render inside the preview but wear the manager's chrome, so
     // they take the same token-derived theme.

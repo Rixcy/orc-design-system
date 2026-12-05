@@ -18,22 +18,76 @@ const VARIANTS = [
   "accent",
 ] as const;
 
+interface ChipArgs {
+  label: string;
+  variant: (typeof VARIANTS)[number];
+  dot: boolean;
+  href: string;
+  target: "" | "_blank";
+}
+
 function createChip(
   variant: (typeof VARIANTS)[number],
   label: string,
   withDot = false,
+  href = "",
+  target: "" | "_blank" = "",
 ): HTMLElement {
   const chip = document.createElement("orc-chip");
   chip.setAttribute("variant", variant);
   if (withDot) chip.setAttribute("dot", "");
+  if (href) {
+    chip.setAttribute("href", href);
+    if (target) chip.setAttribute("target", target);
+  }
   chip.textContent = label;
   return chip;
 }
 
-const meta = preview.meta({
+const meta = preview.type<{ args: ChipArgs }>().meta({
   title: "Components/Chip",
   component: "orc-chip",
   tags: ["autodocs", "test"],
+  args: {
+    label: "Done",
+    variant: "green",
+    dot: true,
+    href: "",
+    target: "",
+  },
+  argTypes: {
+    label: { control: "text" },
+    variant: { control: "select", options: [...VARIANTS] },
+    dot: { control: "boolean" },
+    href: { control: "text" },
+    target: { control: "select", options: ["", "_blank"] },
+  },
+  render: (args) => {
+    const wrap = document.createElement("div");
+    wrap.className = "story-surface story-stack";
+    wrap.append(
+      createChip(args.variant, args.label, args.dot, args.href, args.target),
+    );
+    return wrap;
+  },
+});
+
+export default meta;
+
+export const Default = meta.story({
+  play: async ({ canvasElement }) => {
+    const chip = canvasElement.querySelector("orc-chip");
+    await expect(chip?.getAttribute("variant")).toBe("green");
+    await expect(chip?.textContent).toBe("Done");
+    const dot = chip?.shadowRoot?.querySelector<HTMLElement>(".dot");
+    await expect(dot?.hidden).toBe(false);
+  },
+});
+
+export const AllVariants = meta.story({
+  parameters: {
+    controls: { disable: true },
+  },
   render: () => {
     const wrap = document.createElement("div");
     wrap.className = "story-surface story-stack";
@@ -55,11 +109,6 @@ const meta = preview.meta({
 
     return wrap;
   },
-});
-
-export default meta;
-
-export const AllVariants = meta.story({
   play: async ({ canvasElement }) => {
     const chips = [...canvasElement.querySelectorAll("orc-chip")];
     await expect(chips).toHaveLength(8);
@@ -68,11 +117,10 @@ export const AllVariants = meta.story({
 });
 
 export const WithLeadingDot = meta.story({
-  render: () => {
-    const wrap = document.createElement("div");
-    wrap.className = "story-surface story-stack";
-    wrap.append(createChip("green", "Done", true));
-    return wrap;
+  args: {
+    variant: "green",
+    label: "Done",
+    dot: true,
   },
   play: async ({ canvasElement }) => {
     const chip = canvasElement.querySelector("orc-chip");
@@ -82,6 +130,9 @@ export const WithLeadingDot = meta.story({
 });
 
 export const NeutralFallback = meta.story({
+  parameters: {
+    controls: { disable: true },
+  },
   render: () => {
     const wrap = document.createElement("div");
     wrap.className = "story-surface story-stack";
@@ -97,6 +148,9 @@ export const NeutralFallback = meta.story({
 });
 
 export const LinkChips = meta.story({
+  parameters: {
+    controls: { disable: true },
+  },
   render: () => {
     const wrap = document.createElement("div");
     wrap.className = "story-surface story-stack";
