@@ -9,6 +9,7 @@ const expectedExports = [
   './define',
   './controller',
   './tokens.json',
+  './tokens.dtcg.json',
   './tokens.css',
   './components.css',
   './fonts.css',
@@ -35,6 +36,9 @@ const expectedFiles = [
   'dist/controller.js',
   'dist/controller.d.ts',
   'dist/tokens.json',
+  'dist/tokens.json.d.ts',
+  'dist/tokens.dtcg.json',
+  'dist/tokens.dtcg.json.d.ts',
   'dist/tokens.css',
   'dist/components.css',
   'dist/fonts.css',
@@ -82,8 +86,15 @@ const tokens = await readFile(resolve(root, 'dist/tokens.css'), 'utf8');
 const tokenNames = [
   'bg', 'panel', 'border', 'text', 'heading', 'muted', 'accent', 'accent-soft', 'chip', 'code',
   'green', 'yellow', 'red', 'purple', 'cyan', 'orange', 'gate', 'muted-strong',
-  'accent-text', 'red-text', 'yellow-text', 'green-text', 'purple-text', 'accent-strong',
-  'control-border', 'button-hover', 'button-hover-chip', 'button-hover-strong',
+  'accent-text', 'red-text', 'yellow-text', 'green-text', 'purple-text', 'cyan-text', 'orange-text',
+  'accent-strong', 'control-border', 'button-hover', 'button-hover-chip', 'button-hover-strong',
+  'space-0', 'space-1', 'space-5', 'space-6', 'space-8',
+  'radius-none', 'radius-sm', 'radius-md', 'radius-lg', 'radius-xl', 'radius-pill', 'radius-chip', 'radius-callout',
+  'font-size-body', 'font-weight-semibold', 'line-height-body', 'letter-spacing-label',
+  'duration-instant', 'duration-fast', 'duration-normal', 'ease-standard', 'ease-out',
+  'border-width', 'border-width-accent', 'border-width-quote',
+  'z-base', 'z-raised', 'z-dropdown', 'z-sticky', 'z-modal',
+  'opacity-disabled', 'focus-ring', 'focus-offset',
 ];
 const missingTokens = tokenNames.filter((name) => !tokens.includes(`--orc-${name}:`));
 if (missingTokens.length > 0) {
@@ -125,6 +136,26 @@ for (const [theme, palette] of Object.entries(packagedTokens.derived)) {
   if (missing.length > 0 || Object.keys(palette).length !== derivedRoles.length) {
     throw new Error(`tokens.json derived.${theme} must resolve exactly the derived roles to hex colors (bad: ${missing.join(', ') || 'role count'}).`);
   }
+}
+
+const dtcgTokens = JSON.parse(await readFile(resolve(root, 'dist/tokens.dtcg.json'), 'utf8'));
+if (dtcgTokens.$schema !== 'https://www.designtokens.org/schemas/2025.10/format.json') {
+  throw new Error(`tokens.dtcg.json must declare the W3C DTCG 2025.10 $schema.`);
+}
+const expectedDtcgGroups = ['color', 'space', 'radius', 'font', 'typography', 'motion', 'border', 'focus', 'layer', 'opacity'];
+for (const group of expectedDtcgGroups) {
+  if (!dtcgTokens[group] || typeof dtcgTokens[group] !== 'object') {
+    throw new Error(`tokens.dtcg.json is missing group "${group}".`);
+  }
+}
+const sampleColor = dtcgTokens.color?.day?.bg?.$value;
+if (
+  sampleColor?.colorSpace !== 'srgb'
+  || !Array.isArray(sampleColor?.components)
+  || sampleColor.components.length !== 3
+  || typeof sampleColor?.hex !== 'string'
+) {
+  throw new Error('tokens.dtcg.json colors must use structured DTCG 2025.10 sRGB objects.');
 }
 
 // 4.0.0 reached npm with a breaking token change and no migration beside it.

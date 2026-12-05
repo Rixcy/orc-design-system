@@ -71,7 +71,7 @@ describe("orc-menu", () => {
     expect(css).toContain(':host([size="compact"]) .trigger');
     expect(css).toContain("block-size: 36px");
     expect(css).toContain("gap: 5px");
-    expect(css).toContain("font-size: 12px");
+    expect(css).toContain("font-size: var(--orc-font-size-xs, 12px)");
     expect(chevron).toBeTruthy();
 
     host.setAttribute("size", "compact");

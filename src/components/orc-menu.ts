@@ -48,12 +48,12 @@ const template = `
       min-block-size: 32px;
       max-inline-size: 100%;
       padding: 6px 10px;
-      border: 1px solid var(--orc-control-border, #757d79);
+      border: var(--orc-border-width, 1px) solid var(--orc-control-border, #757d79);
       border-radius: var(--orc-radius-md, 8px);
       background: var(--orc-panel, #16181b);
       color: var(--orc-text, #c7cfca);
       font: inherit;
-      font-size: 13px;
+      font-size: var(--orc-font-size-sm, 13px);
       line-height: 1.35;
       text-align: start;
       cursor: pointer;
@@ -64,14 +64,14 @@ const template = `
       block-size: 36px;
       min-block-size: 36px;
       gap: 5px;
-      padding: 0 12px;
-      font-size: 12px;
+      padding: 0 var(--orc-space-3, 12px);
+      font-size: var(--orc-font-size-xs, 12px);
     }
 
     .trigger:hover:not(:disabled),
     .trigger[aria-expanded="true"] {
       border-color: var(--orc-green, #9dc76b);
-      color: var(--orc-heading, #eef1ee);
+      color: var(--orc-heading, #e0e5e2);
     }
 
     .trigger:focus-visible {
@@ -80,7 +80,7 @@ const template = `
     }
 
     .trigger:disabled {
-      opacity: 0.6;
+      opacity: var(--orc-opacity-disabled, 0.55);
       cursor: not-allowed;
     }
 
@@ -101,7 +101,7 @@ const template = `
     .menu {
       display: none;
       position: fixed;
-      z-index: 30;
+      z-index: var(--orc-z-dropdown, 30);
       box-sizing: border-box;
       inline-size: max-content;
       min-inline-size: var(--orc-menu-min-width, 10rem);
@@ -129,11 +129,11 @@ const template = `
 
     @media (prefers-reduced-motion: no-preference) {
       .chevron {
-        transition: transform 0.15s ease-out;
+        transition: transform var(--orc-duration-normal, 160ms) var(--orc-ease-out, cubic-bezier(0, 0, 0.2, 1));
       }
 
       .menu.open {
-        animation: orc-menu-in 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+        animation: orc-menu-in var(--orc-duration-fast, 120ms) var(--orc-ease-out, cubic-bezier(0, 0, 0.2, 1));
       }
     }
 
@@ -158,8 +158,8 @@ const template = `
       background: transparent;
       color: var(--orc-text, #c7cfca);
       font: inherit;
-      font-size: 13px;
-      line-height: 1.4;
+      font-size: var(--orc-font-size-sm, 13px);
+      line-height: var(--orc-line-height-label, 1.4);
       text-align: start;
       white-space: normal;
       overflow-wrap: anywhere;
@@ -171,7 +171,7 @@ const template = `
     ::slotted([role="menuitem"]:focus-visible),
     ::slotted(:is([role="menuitemradio"], [role="menuitemcheckbox"]):focus-visible) {
       background: var(--orc-button-hover, #272d28);
-      color: var(--orc-heading, #eef1ee);
+      color: var(--orc-heading, #e0e5e2);
     }
 
     ::slotted([role="menuitem"]:focus-visible),
@@ -183,14 +183,14 @@ const template = `
     ::slotted(:is([role="menuitemradio"], [role="menuitemcheckbox"])[aria-checked="true"]) {
       border-inline-start-color: var(--orc-green, #9dc76b);
       color: var(--orc-green-text, var(--orc-green, #9dc76b));
-      font-weight: 600;
+      font-weight: var(--orc-font-weight-semibold, 600);
     }
 
     ::slotted([role="menuitem"][aria-disabled="true"]),
     ::slotted(:is([role="menuitemradio"], [role="menuitemcheckbox"])[aria-disabled="true"]),
     ::slotted([role="menuitem"]:disabled),
     ::slotted(:is([role="menuitemradio"], [role="menuitemcheckbox"]):disabled) {
-      opacity: 0.55;
+      opacity: var(--orc-opacity-disabled, 0.55);
       cursor: not-allowed;
     }
 
@@ -204,7 +204,7 @@ const template = `
       min-inline-size: 10rem;
       padding: 7px 9px;
       color: var(--orc-muted-strong, #aeb5b0);
-      font-size: 12px;
+      font-size: var(--orc-font-size-xs, 12px);
       line-height: 1.45;
     }
 

@@ -35,8 +35,8 @@ const template = `
          keeps it horizontally centred, inside the top layer. */
       margin: var(--orc-dialog-margin, auto);
       padding: 0;
-      border: var(--orc-dialog-border-width, var(--dialog-border-width, 1px)) solid var(--orc-dialog-border-color, var(--dialog-border-color, var(--orc-border, #3b4540)));
-      border-radius: var(--orc-dialog-radius, var(--dialog-radius, var(--orc-radius-md, 10px)));
+      border: var(--orc-dialog-border-width, var(--dialog-border-width, var(--orc-border-width, 1px))) solid var(--orc-dialog-border-color, var(--dialog-border-color, var(--orc-border, #3b4540)));
+      border-radius: var(--orc-dialog-radius, var(--dialog-radius, var(--orc-radius-md, 8px)));
       background: var(--orc-dialog-bg, var(--dialog-bg, var(--orc-panel, #16181b)));
       box-shadow: var(--orc-dialog-shadow, var(--dialog-shadow, none));
       color: var(--orc-text, #c7cfca);
@@ -51,16 +51,16 @@ const template = `
     /* CSS custom properties don't reliably inherit into ::backdrop in older
        engines, so a literal rgba fallback comes first. */
     dialog::backdrop {
-      background: rgba(10, 11, 12, 0.6);
-      background: color-mix(in srgb, var(--orc-bg, #0a0b0c) 60%, transparent);
+      background: rgba(26, 28, 32, 0.6);
+      background: color-mix(in srgb, var(--orc-bg, #1a1c20) 60%, transparent);
     }
 
     header {
       display: flex;
       align-items: center;
-      gap: var(--orc-space-3, 0.75rem);
-      padding: var(--orc-space-4, 1rem) var(--orc-space-4, 1rem);
-      border-bottom: 1px solid var(--orc-border, #3b4540);
+      gap: var(--orc-space-3, 12px);
+      padding: var(--orc-space-4, 16px) var(--orc-space-4, 16px);
+      border-bottom: var(--orc-border-width, 1px) solid var(--orc-border, #3b4540);
     }
 
     /* :empty is not enough — the <h2> is always in the template, so the row
@@ -72,9 +72,9 @@ const template = `
     h2 {
       flex: 1;
       margin: 0;
-      color: var(--orc-heading, #eef1ee);
-      font-size: 15px;
-      font-weight: 600;
+      color: var(--orc-heading, #e0e5e2);
+      font-size: var(--orc-font-size-title, 15px);
+      font-weight: var(--orc-font-weight-semibold, 600);
       text-wrap: balance;
     }
 
@@ -91,17 +91,17 @@ const template = `
       height: 2rem;
       padding: 0;
       border: 0;
-      border-radius: var(--orc-radius-sm, 8px);
+      border-radius: var(--orc-radius-sm, 4px);
       background: transparent;
       color: var(--orc-muted-strong, #aeb5b0);
       font: inherit;
       cursor: pointer;
-      transition: background-color 0.12s ease-out, color 0.12s ease-out;
+      transition: background-color var(--orc-duration-fast, 120ms) var(--orc-ease-out, cubic-bezier(0, 0, 0.2, 1)), color var(--orc-duration-fast, 120ms) var(--orc-ease-out, cubic-bezier(0, 0, 0.2, 1));
     }
 
     button.close:hover {
       background: var(--orc-button-hover, #272d28);
-      color: var(--orc-heading, #eef1ee);
+      color: var(--orc-heading, #e0e5e2);
     }
 
     button.close:focus-visible {
@@ -158,8 +158,8 @@ const template = `
        association intact. */
     .description {
       color: var(--orc-muted-strong, #aeb5b0);
-      font-size: 13px;
-      line-height: 1.55;
+      font-size: var(--orc-font-size-sm, 13px);
+      line-height: var(--orc-line-height-body, 1.55);
     }
 
     .description[hidden] {

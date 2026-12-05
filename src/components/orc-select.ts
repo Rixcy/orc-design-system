@@ -17,9 +17,9 @@ const CHEVRON = `
 const COMPACT_TRIGGER = `
   :host([size="compact"]) .trigger {
     padding: 3px 10px;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.4;
+    font-size: var(--orc-font-size-xs, 12px);
+    font-weight: var(--orc-font-weight-semibold, 600);
+    line-height: var(--orc-line-height-label, 1.4);
     border-radius: var(--orc-radius-chip, 12px);
     min-height: 0;
     block-size: auto;
@@ -57,8 +57,8 @@ const template = `
 
     .label {
       color: var(--orc-text, #c7cfca);
-      font-size: 13px;
-      font-weight: 600;
+      font-size: var(--orc-font-size-sm, 13px);
+      font-weight: var(--orc-font-weight-semibold, 600);
     }
 
     /* Same screen-reader-only treatment as the other Orc fields' .sr-only. */
@@ -83,20 +83,20 @@ const template = `
 
     .trigger {
       font: inherit;
-      font-size: 13px;
+      font-size: var(--orc-font-size-sm, 13px);
       padding: 6px 10px;
       width: 100%;
       min-width: 0;
       min-height: 30px;
       background: var(--orc-panel, #16181b);
       color: var(--orc-text, #c7cfca);
-      border: 1px solid var(--orc-control-border, #757d79);
+      border: var(--orc-border-width, 1px) solid var(--orc-control-border, #757d79);
       border-radius: var(--orc-radius-md, 8px);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: var(--orc-space-2, 8px);
       text-align: left;
     }
 
@@ -120,7 +120,7 @@ const template = `
     }
 
     .trigger:disabled {
-      opacity: 0.6;
+      opacity: var(--orc-opacity-disabled, 0.55);
       cursor: not-allowed;
     }
 
@@ -140,7 +140,7 @@ const template = `
 
     @media (prefers-reduced-motion: no-preference) {
       .chevron {
-        transition: transform 0.15s ease-out;
+        transition: transform var(--orc-duration-normal, 160ms) var(--orc-ease-out, cubic-bezier(0, 0, 0.2, 1));
       }
     }
 
@@ -149,20 +149,20 @@ const template = `
     .menu {
       display: none;
       position: fixed;
-      z-index: 30;
+      z-index: var(--orc-z-dropdown, 30);
       margin: 0;
-      padding: 4px;
+      padding: var(--orc-space-1, 4px);
       box-sizing: border-box;
       max-width: calc(100vw - 16px);
       background: var(--orc-panel, #16181b);
       color: var(--orc-text, #c7cfca);
-      border: 1px solid var(--orc-border, #3b4540);
+      border: var(--orc-border-width, 1px) solid var(--orc-border, #3b4540);
       border-radius: var(--orc-radius-md, 8px);
     }
 
     .menu.open {
       display: block;
-      animation: orc-select-in 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: orc-select-in var(--orc-duration-fast, 120ms) var(--orc-ease-out, cubic-bezier(0, 0, 0.2, 1));
     }
 
     /* Slide only, no opacity ramp: an opacity keyframe starting at 0 makes
@@ -189,12 +189,12 @@ const template = `
       box-sizing: border-box;
       margin: 0 0 4px;
       padding: 6px 9px;
-      border: 1px solid var(--orc-control-border, #757d79);
-      border-radius: var(--orc-radius-sm, 6px);
-      background: var(--orc-bg, #0a0b0c);
+      border: var(--orc-border-width, 1px) solid var(--orc-control-border, #757d79);
+      border-radius: var(--orc-radius-sm, 4px);
+      background: var(--orc-bg, #1a1c20);
       color: var(--orc-text, #c7cfca);
       font: inherit;
-      font-size: 13px;
+      font-size: var(--orc-font-size-sm, 13px);
     }
 
     .search[hidden] {
@@ -215,7 +215,7 @@ const template = `
     .empty {
       padding: 8px 9px;
       color: var(--orc-muted-strong, #aeb5b0);
-      font-size: 12px;
+      font-size: var(--orc-font-size-xs, 12px);
     }
 
     .empty[hidden] {
@@ -228,9 +228,9 @@ const template = `
       justify-content: space-between;
       gap: 10px;
       padding: 5px 9px;
-      border-radius: var(--orc-radius-sm, 5px);
+      border-radius: var(--orc-radius-sm, 4px);
       cursor: pointer;
-      font-size: 13px;
+      font-size: var(--orc-font-size-sm, 13px);
       color: var(--orc-text, #c7cfca);
       white-space: nowrap;
     }
@@ -247,14 +247,14 @@ const template = `
 
     .option:hover {
       background: var(--orc-chip, #29312c);
-      color: var(--orc-heading, #eef1ee);
+      color: var(--orc-heading, #e0e5e2);
     }
 
     /* Roving-tabindex listbox: focus itself is the "currently highlighted
        option" cue, so this fires on any focus, not just :focus-visible. */
     .option:focus {
       background: var(--orc-chip, #29312c);
-      color: var(--orc-heading, #eef1ee);
+      color: var(--orc-heading, #e0e5e2);
       outline: var(--orc-focus-ring, 1px solid #9dc76b);
       outline-offset: -2px;
     }
@@ -262,18 +262,18 @@ const template = `
     /* Selection is never colour-only: a checkmark (single) or a filled
        checkbox glyph (multi) carries the state too. */
     .option[aria-disabled="true"] {
-      opacity: 0.55;
+      opacity: var(--orc-opacity-disabled, 0.55);
       cursor: default;
     }
 
     .option[aria-selected="true"] {
       color: var(--orc-green-text, var(--orc-green, #9dc76b));
-      font-weight: 600;
+      font-weight: var(--orc-font-weight-semibold, 600);
     }
 
     .option[aria-selected="true"]::after {
       content: "\\2713";
-      font-size: 11px;
+      font-size: var(--orc-font-size-label, 11px);
     }
 
     .listbox[aria-multiselectable="true"] .option {
@@ -285,9 +285,9 @@ const template = `
       width: 13px;
       height: 13px;
       flex-shrink: 0;
-      border: 1px solid var(--orc-muted-strong, #aeb5b0);
-      border-radius: 4px;
-      background: var(--orc-bg, #0a0b0c);
+      border: var(--orc-border-width, 1px) solid var(--orc-muted-strong, #aeb5b0);
+      border-radius: var(--orc-radius-sm, 4px);
+      background: var(--orc-bg, #1a1c20);
     }
 
     .listbox[aria-multiselectable="true"] .option[aria-selected="true"]::before {
@@ -295,10 +295,10 @@ const template = `
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--orc-accent-strong, #9dc76b);
-      border-color: var(--orc-accent-strong, #9dc76b);
-      color: var(--orc-bg, #0a0b0c);
-      font-size: 11px;
+      background: var(--orc-accent-strong, #78a9c2);
+      border-color: var(--orc-accent-strong, #78a9c2);
+      color: var(--orc-bg, #1a1c20);
+      font-size: var(--orc-font-size-label, 11px);
       line-height: 1;
     }
 

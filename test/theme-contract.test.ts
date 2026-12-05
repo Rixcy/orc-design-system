@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 import { resolve } from "node:path";
 
@@ -90,6 +90,11 @@ describe("Orc theme contract", () => {
     expect(css).toContain("--orc-font-sans:");
     expect(css).toContain("--orc-focus-ring: 1px solid var(--orc-green);");
     expect(css).toContain("--orc-focus-offset: 3px;");
+
+    const typography = await readFile(resolve(root, "src/styles/typography.css"), "utf8");
+    for (const role of ["display", "headline", "title", "body", "label", "mono"]) {
+      expect(typography).toContain(`--orc-type-${role}:`);
+    }
   });
 
   it("keeps every shadow-DOM focus fallback in sync with the token", async () => {
@@ -217,6 +222,82 @@ describe("Orc theme contract", () => {
       }
     }
   });
+
+  it("validates foundations.tokens.json and generated DTCG output against W3C DTCG 2025.10", async () => {
+    const foundations = JSON.parse(
+      await readFile(resolve(root, "src/theme/foundations.tokens.json"), "utf8"),
+    ) as Record<string, unknown>;
+    validateDtcgDocument(foundations, "foundations.tokens.json");
+
+    const dtcgResult = spawnSync(
+      process.execPath,
+      [
+        "-e",
+        "const m = await import('./scripts/sync-theme.mjs');"
+          + " console.log(JSON.stringify(m.buildDtcgTokens(await m.readPalettes(), await m.readFoundations())));",
+      ],
+      { cwd: root, encoding: "utf8" },
+    );
+    expect(dtcgResult.stderr).toBe("");
+    const dtcg = JSON.parse(dtcgResult.stdout) as Record<string, unknown>;
+    validateDtcgDocument(dtcg, "tokens.dtcg.json");
+  });
+
+  it("wires every component and utility stylesheet to defined tokens or documented component hooks", async () => {
+    const tokensCss = await readFile(resolve(root, "src/styles/tokens.css"), "utf8");
+    const typographyCss = await readFile(resolve(root, "src/styles/typography.css"), "utf8");
+    const definedTokens = new Set<string>();
+    for (const css of [tokensCss, typographyCss]) {
+      for (const match of css.matchAll(/(--orc-[a-z0-9-]+)\s*:/g)) {
+        definedTokens.add(match[1]!);
+      }
+    }
+
+    const componentScopedAllowlist = [
+      /^--orc-beam-(?:angle|underlay)$/,
+      /^--orc-button-(?:disabled-opacity|radius|text)$/,
+      /^--orc-dialog-(?:bg|body-padding|border-color|border-width|close-size|margin|max-height|max-width|min-height|radius|shadow)$/,
+      /^--orc-input-font-size$/,
+      /^--orc-menu-(?:max-height|max-width|min-width)$/,
+      /^--orc-select-compact-bg$/,
+      /^--orc-split-button-(?:fill|fill-hover|ink|overlap|radius)$/,
+      /^--orc-textarea-(?:font-size|min-height)$/,
+    ];
+
+    const componentFiles = (await readdir(resolve(root, "src/components")))
+      .filter((name) => name.endsWith(".ts") && !name.endsWith(".stories.ts"))
+      .map((name) => `src/components/${name}`);
+    const styleFiles = (await readdir(resolve(root, "src/styles")))
+      .filter((name) => name.endsWith(".css"))
+      .map((name) => `src/styles/${name}`);
+
+    for (const relPath of [...componentFiles, ...styleFiles]) {
+      const source = await readFile(resolve(root, relPath), "utf8");
+      for (const match of source.matchAll(/var\(\s*(--orc-[a-z0-9-]+)/g)) {
+        const token = match[1]!;
+        const isDefined = definedTokens.has(token);
+        const isAllowedScoped = componentScopedAllowlist.some((pattern) => pattern.test(token));
+        expect(isDefined || isAllowedScoped, `${relPath} references undefined token ${token}`).toBe(true);
+      }
+    }
+  });
+
+  it("contains no stale dark-theme hex fallbacks or nonexistent radius tokens", async () => {
+    const staleFallbacks = ["#0a0b0c", "#16161e", "#1d201f", "#7d8a85", "#eef1ee"];
+    const brokenTokens = ["--orc-radius-1", "--orc-radius-2"];
+    const componentFiles = (await readdir(resolve(root, "src/components")))
+      .filter((name) => name.endsWith(".ts") && !name.endsWith(".stories.ts"));
+
+    for (const name of componentFiles) {
+      const source = await readFile(resolve(root, "src/components", name), "utf8");
+      for (const hex of staleFallbacks) {
+        expect(source, `${name} still contains stale fallback ${hex}`).not.toContain(hex);
+      }
+      for (const broken of brokenTokens) {
+        expect(source, `${name} still references broken token ${broken}`).not.toContain(broken);
+      }
+    }
+  });
 });
 
 function themeValues(css: string, selector: string): Record<string, string> {
@@ -260,4 +341,170 @@ function luminance(color: string): number {
 
 function rgb(color: string): [number, number, number] {
   return [1, 3, 5].map((offset) => Number.parseInt(color.slice(offset, offset + 2), 16)) as [number, number, number];
+}
+
+const DTCG_ALLOWED_DOLLAR_KEYS = new Set([
+  "$schema", "$type", "$value", "$description", "$deprecated", "$extensions",
+]);
+
+const DTCG_VALID_TYPES = new Set([
+  "color", "dimension", "fontFamily", "fontWeight", "duration", "cubicBezier",
+  "number", "strokeStyle", "border", "transition", "shadow", "gradient", "typography",
+]);
+
+const DTCG_STROKE_STYLES = new Set([
+  "solid", "dashed", "dotted", "double", "groove", "ridge", "outset", "inset",
+]);
+
+function validateDtcgDocument(doc: Record<string, unknown>, label: string): void {
+  expect(doc.$schema, `${label} $schema`).toBe("https://www.designtokens.org/schemas/2025.10/format.json");
+
+  const tokensByPath = new Map<string, { type: string; value: unknown }>();
+
+  function walk(node: Record<string, unknown>, path: string[], inheritedType?: string): void {
+    for (const key of Object.keys(node)) {
+      if (key.startsWith("$")) {
+        expect(DTCG_ALLOWED_DOLLAR_KEYS.has(key), `${label} ${path.join(".")}: invalid key ${key}`).toBe(true);
+      } else {
+        expect(key, `${label} invalid token/group name "${key}"`).not.toMatch(/[.{}\s]/);
+      }
+    }
+
+    const explicitType = node.$type;
+    if (explicitType !== undefined) {
+      expect(typeof explicitType, `${label} ${path.join(".")}.$type`).toBe("string");
+      expect(DTCG_VALID_TYPES.has(explicitType as string), `${label} ${path.join(".")}.$type=${explicitType}`).toBe(true);
+    }
+    const activeType = (explicitType as string | undefined) ?? inheritedType;
+
+    if ("$value" in node) {
+      expect(activeType, `${label} ${path.join(".")} missing $type`).toBeTruthy();
+      tokensByPath.set(path.join("."), { type: activeType!, value: node.$value });
+      return;
+    }
+
+    for (const [key, child] of Object.entries(node)) {
+      if (key.startsWith("$")) continue;
+      expect(typeof child === "object" && child !== null && !Array.isArray(child), `${label} ${[...path, key].join(".")} must be a group or token`).toBe(true);
+      walk(child as Record<string, unknown>, [...path, key], activeType);
+    }
+  }
+
+  walk(doc, []);
+  expect(tokensByPath.size, `${label} token count`).toBeGreaterThan(0);
+
+  function resolveAlias(ref: string, trail: Set<string>): { type: string; value: unknown } {
+    const match = /^\{([^{}]+)\}$/.exec(ref);
+    expect(match, `${label} invalid alias syntax ${ref}`).toBeTruthy();
+    const targetPath = match![1]!;
+    expect(trail.has(targetPath), `${label} alias cycle at ${targetPath}`).toBe(false);
+    const target = tokensByPath.get(targetPath);
+    expect(target, `${label} missing alias target ${targetPath}`).toBeDefined();
+    if (typeof target!.value === "string" && target!.value.startsWith("{")) {
+      const nextTrail = new Set(trail);
+      nextTrail.add(targetPath);
+      return resolveAlias(target!.value, nextTrail);
+    }
+    return target!;
+  }
+
+  function expectValueOrAlias(
+    raw: unknown,
+    expectedType: string,
+    context: string,
+  ): unknown {
+    if (typeof raw === "string" && raw.startsWith("{")) {
+      const target = resolveAlias(raw, new Set([context]));
+      expect(target.type, `${label} ${context} alias type mismatch`).toBe(expectedType);
+      return target.value;
+    }
+    return raw;
+  }
+
+  for (const [tokenPath, entry] of tokensByPath) {
+    const resolvedValue = typeof entry.value === "string" && entry.value.startsWith("{")
+      ? expectValueOrAlias(entry.value, entry.type, tokenPath)
+      : entry.value;
+
+    switch (entry.type) {
+      case "color": {
+        const val = resolvedValue as { colorSpace?: unknown; components?: unknown; alpha?: unknown; hex?: unknown };
+        expect(val?.colorSpace, `${label} ${tokenPath}.colorSpace`).toBe("srgb");
+        expect(Array.isArray(val?.components) && val.components.length === 3, `${label} ${tokenPath}.components`).toBe(true);
+        const comps = val.components as number[];
+        for (const c of comps) {
+          expect(typeof c === "number" && c >= 0 && c <= 1, `${label} ${tokenPath} component range`).toBe(true);
+        }
+        expect(typeof val.alpha === "number" && val.alpha >= 0 && val.alpha <= 1, `${label} ${tokenPath}.alpha`).toBe(true);
+        expect(typeof val.hex === "string" && /^#[0-9a-f]{6}$/.test(val.hex), `${label} ${tokenPath}.hex`).toBe(true);
+        const expectedRgb = rgb(val.hex as string).map((ch) => ch / 255);
+        comps.forEach((c, idx) => {
+          expect(Math.abs(c - expectedRgb[idx]!), `${label} ${tokenPath} sRGB mismatch`).toBeLessThan(0.002);
+        });
+        break;
+      }
+      case "dimension": {
+        const val = resolvedValue as { value?: unknown; unit?: unknown };
+        expect(typeof val?.value === "number" && Number.isFinite(val.value), `${label} ${tokenPath}.value`).toBe(true);
+        expect(val?.unit === "px" || val?.unit === "rem", `${label} ${tokenPath}.unit`).toBe(true);
+        break;
+      }
+      case "duration": {
+        const val = resolvedValue as { value?: unknown; unit?: unknown };
+        expect(typeof val?.value === "number" && val.value >= 0, `${label} ${tokenPath}.value`).toBe(true);
+        expect(val?.unit === "ms" || val?.unit === "s", `${label} ${tokenPath}.unit`).toBe(true);
+        break;
+      }
+      case "cubicBezier": {
+        const val = resolvedValue as unknown[];
+        expect(Array.isArray(val) && val.length === 4, `${label} ${tokenPath} tuple`).toBe(true);
+        for (const num of val) {
+          expect(typeof num === "number" && Number.isFinite(num), `${label} ${tokenPath} coord`).toBe(true);
+        }
+        expect((val[0] as number) >= 0 && (val[0] as number) <= 1, `${label} ${tokenPath} x1`).toBe(true);
+        expect((val[2] as number) >= 0 && (val[2] as number) <= 1, `${label} ${tokenPath} x2`).toBe(true);
+        break;
+      }
+      case "fontFamily": {
+        const val = resolvedValue as unknown[];
+        expect(Array.isArray(val) && val.length > 0 && val.every((f) => typeof f === "string" && f.length > 0), `${label} ${tokenPath}`).toBe(true);
+        break;
+      }
+      case "fontWeight": {
+        expect(typeof resolvedValue === "number" && resolvedValue >= 1 && resolvedValue <= 1000, `${label} ${tokenPath}`).toBe(true);
+        break;
+      }
+      case "number": {
+        expect(typeof resolvedValue === "number" && Number.isFinite(resolvedValue), `${label} ${tokenPath}`).toBe(true);
+        break;
+      }
+      case "strokeStyle": {
+        expect(typeof resolvedValue === "string" && DTCG_STROKE_STYLES.has(resolvedValue), `${label} ${tokenPath}`).toBe(true);
+        break;
+      }
+      case "typography": {
+        const val = resolvedValue as Record<string, unknown>;
+        expectValueOrAlias(val.fontFamily, "fontFamily", `${tokenPath}.fontFamily`);
+        expectValueOrAlias(val.fontSize, "dimension", `${tokenPath}.fontSize`);
+        expectValueOrAlias(val.fontWeight, "fontWeight", `${tokenPath}.fontWeight`);
+        expectValueOrAlias(val.lineHeight, "number", `${tokenPath}.lineHeight`);
+        expectValueOrAlias(val.letterSpacing, "dimension", `${tokenPath}.letterSpacing`);
+        break;
+      }
+      case "border": {
+        const val = resolvedValue as Record<string, unknown>;
+        expectValueOrAlias(val.color, "color", `${tokenPath}.color`);
+        expectValueOrAlias(val.width, "dimension", `${tokenPath}.width`);
+        expectValueOrAlias(val.style, "strokeStyle", `${tokenPath}.style`);
+        break;
+      }
+      case "transition": {
+        const val = resolvedValue as Record<string, unknown>;
+        expectValueOrAlias(val.duration, "duration", `${tokenPath}.duration`);
+        expectValueOrAlias(val.delay, "duration", `${tokenPath}.delay`);
+        expectValueOrAlias(val.timingFunction, "cubicBezier", `${tokenPath}.timingFunction`);
+        break;
+      }
+    }
+  }
 }

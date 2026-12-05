@@ -53,7 +53,7 @@ export class OrcAccordion extends HTMLElementBase {
           font: inherit;
           letter-spacing: inherit;
           text-align: start;
-          cursor: var(--orc-cursor-pointer, pointer);
+          cursor: pointer;
           -webkit-tap-highlight-color: transparent;
         }
         button:focus-visible { outline: var(--orc-focus-ring, 2px solid currentColor); outline-offset: var(--orc-focus-offset, 3px); }

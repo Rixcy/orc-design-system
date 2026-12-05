@@ -30,8 +30,8 @@ const template = `
       padding-inline-start: 44px;
       min-block-size: 20px;
       color: var(--orc-text, #c7cfca);
-      font-size: 13px;
-      font-weight: 600;
+      font-size: var(--orc-font-size-sm, 13px);
+      font-weight: var(--orc-font-weight-semibold, 600);
       cursor: pointer;
       -webkit-user-select: none;
       user-select: none;
@@ -54,7 +54,7 @@ const template = `
       inset-block-start: 0;
       inline-size: 36px;
       block-size: 20px;
-      border-radius: 999px;
+      border-radius: var(--orc-radius-pill, 999px);
       background: var(--orc-control-border, #757d79);
       pointer-events: none;
     }
@@ -90,7 +90,7 @@ const template = `
        "off" rather than "disabled" next to a real off switch. */
     label:has(input:disabled) {
       cursor: not-allowed;
-      opacity: 0.55;
+      opacity: var(--orc-opacity-disabled, 0.55);
     }
 
     .text[hidden] {
@@ -113,7 +113,7 @@ const template = `
     @media (prefers-reduced-motion: no-preference) {
       .track,
       .thumb {
-        transition: background-color 120ms ease, transform 120ms ease;
+        transition: background-color var(--orc-duration-fast, 120ms) var(--orc-ease-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), transform var(--orc-duration-fast, 120ms) var(--orc-ease-standard, cubic-bezier(0.25, 0.1, 0.25, 1));
       }
     }
 

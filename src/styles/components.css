@@ -15,7 +15,7 @@ orc-theme-toggle:not(:defined) {
   display: inline-block;
   min-inline-size: 1em;
   padding: 1px 5px;
-  border: 1px solid var(--orc-border);
+  border: var(--orc-border-width, 1px) solid var(--orc-border);
   border-bottom-width: 2px;
   border-radius: var(--orc-radius-sm);
   background: var(--orc-panel);
@@ -51,19 +51,19 @@ orc-theme-toggle:not(:defined) {
   padding: 0;
   border: 0;
   color: var(--orc-text);
-  font: 400 13px/1.5 var(--orc-font-sans);
+  font: var(--orc-font-weight-regular, 400) var(--orc-font-size-sm, 13px)/1.5 var(--orc-font-sans);
 }
 
 .orc-radio-group legend {
   padding: 0 0 var(--orc-space-2);
-  font-weight: 600;
+  font-weight: var(--orc-font-weight-semibold, 600);
 }
 
 .orc-radio-group label {
   display: flex;
   align-items: center;
   gap: var(--orc-space-2);
-  cursor: var(--orc-cursor-pointer, pointer);
+  cursor: pointer;
 }
 
 .orc-radio-group input[type="radio"] {
@@ -78,6 +78,6 @@ orc-theme-toggle:not(:defined) {
 }
 
 .orc-radio-group label:has(:disabled) {
-  opacity: 0.55;
+  opacity: var(--orc-opacity-disabled, 0.55);
   cursor: default;
 }

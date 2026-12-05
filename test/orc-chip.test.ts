@@ -67,7 +67,7 @@ describe("orc-chip", () => {
     const css = chip.shadowRoot?.querySelector("style")?.textContent ?? "";
     const base = css.slice(css.indexOf(".chip {"));
     const block = base.slice(0, base.indexOf("}"));
-    expect(block).toContain("font-size: 12px");
+    expect(block).toContain("font-size: var(--orc-font-size-xs, 12px)");
     expect(block).toContain("padding: 3px 10px");
     // The neutral chip used to be transparent, which left it reading as an
     // outline beside the filled pills a consumer puts next to it.

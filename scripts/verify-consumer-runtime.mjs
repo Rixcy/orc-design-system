@@ -99,11 +99,11 @@ try {
     const menu = split.shadowRoot.querySelector("orc-menu");
     const primary = split.querySelector("orc-button").shadowRoot.querySelector("button");
     const opacity = () => [split, primary, menu.trigger].map(el => getComputedStyle(el).opacity).join();
-    if (opacity() !== "0.5,1,1") throw new Error("Uneven split opacity: " + opacity());
+    if (opacity() !== "0.55,1,1") throw new Error("Uneven split opacity: " + opacity());
     if (getComputedStyle(menu).marginInlineStart !== "-1px") throw new Error("Split seam did not overlap.");
     split.querySelector("orc-button").disabled = false;
     await Promise.resolve();
-    if (opacity() !== "1,1,0.5") throw new Error("Chevron disabled the primary: " + opacity());
+    if (opacity() !== "1,1,0.55") throw new Error("Chevron disabled the primary: " + opacity());
     const icon = form.querySelector("orc-icon-button");
     icon.focus();
     const popup = form.querySelector("orc-tooltip").shadowRoot.querySelector("[popover]");
@@ -184,13 +184,22 @@ try {
           expected: colorOf(expression),
         }]),
       );
+      const foundationVars = {
+        "space-6": styles.getPropertyValue("--orc-space-6").trim(),
+        "radius-lg": styles.getPropertyValue("--orc-radius-lg").trim(),
+        "duration-fast": styles.getPropertyValue("--orc-duration-fast").trim(),
+        "z-dropdown": styles.getPropertyValue("--orc-z-dropdown").trim(),
+        "opacity-disabled": styles.getPropertyValue("--orc-opacity-disabled").trim(),
+      };
       return {
         theme: root.dataset.theme,
+        dtcgSchema: root.dataset.dtcgSchema,
         colorScheme: root.style.colorScheme,
         themeColor: document.querySelector('meta[name="theme-color"]')?.getAttribute("content"),
         favicon: document.querySelector('link[rel="icon"]')?.getAttribute("href"),
         base,
         derived,
+        foundationVars,
       };
     }, { palette: proof.palette, resolved: proof.resolved });
 
@@ -208,6 +217,21 @@ try {
     for (const [role, colors] of Object.entries(observed.derived)) {
       if (colors.actual !== colors.expected) {
         throw new Error(`${proof.name} --orc-${role} ${colors.actual}; expected ${colors.expected}.`);
+      }
+    }
+    if (observed.dtcgSchema !== "https://www.designtokens.org/schemas/2025.10/format.json") {
+      throw new Error(`${proof.name} dtcgSchema ${observed.dtcgSchema}; expected DTCG 2025.10.`);
+    }
+    const expectedFoundations = {
+      "space-6": ["32px"],
+      "radius-lg": ["12px"],
+      "duration-fast": ["120ms", ".12s", "0.12s"],
+      "z-dropdown": ["30"],
+      "opacity-disabled": ["0.55", ".55"],
+    };
+    for (const [token, expected] of Object.entries(expectedFoundations)) {
+      if (!expected.includes(observed.foundationVars[token])) {
+        throw new Error(`${proof.name} --orc-${token} ${observed.foundationVars[token]}; expected ${expected.join(" or ")}.`);
       }
     }
     if (!observed.favicon) throw new Error(`${proof.name} did not resolve the packaged Orc icon.`);

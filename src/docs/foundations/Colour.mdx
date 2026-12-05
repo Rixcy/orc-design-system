@@ -4,6 +4,26 @@ import tokens from "../../theme/orc-tokens.json";
 
 <Meta title="Foundations/Colour" />
 
+export const DERIVED_ROLES = [
+  ["gate", "Gate orange text"],
+  ["muted-strong", "AA-compliant muted text"],
+  ["accent-text", "AA-compliant accent text"],
+  ["red-text", "AA-compliant fail text"],
+  ["yellow-text", "AA-compliant warn text"],
+  ["green-text", "AA-compliant pass text"],
+  ["purple-text", "AA-compliant lineage text"],
+  ["cyan-text", "AA-compliant cyan text"],
+  ["orange-text", "AA-compliant orange text"],
+  ["accent-strong", "Strong accent fill and text"],
+  ["control-border", "Resting interactive control border"],
+  ["button-hover", "Button hover surface over canvas"],
+  ["button-hover-chip", "Button hover surface over chip"],
+  ["button-hover-strong", "Strong accent hover fill"],
+];
+
+export const read = (name) =>
+  getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
 export const Swatches = ({ theme }) => (
   <div
     style={{
@@ -36,13 +56,48 @@ export const Swatches = ({ theme }) => (
   </div>
 );
 
+export const DerivedSwatches = () => (
+  <div
+    className="token-panel"
+    style={{
+      display: "grid",
+      gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))",
+      gap: "12px",
+    }}
+  >
+    {DERIVED_ROLES.map(([name, label]) => {
+      const value = read(`--orc-${name}`);
+      return (
+        <div key={name}>
+          <div
+            style={{
+              height: "40px",
+              borderRadius: "var(--orc-radius-md)",
+              background: `var(--orc-${name})`,
+              border: "var(--orc-border-width) solid var(--orc-border)",
+            }}
+          />
+          <code style={{ display: "block", fontSize: "12px", marginTop: "6px" }}>
+            --orc-{name}
+          </code>
+          <span style={{ display: "block", fontSize: "12px", color: "var(--orc-muted-strong)" }}>
+            {label}
+          </span>
+          <code style={{ fontSize: "11px", opacity: 0.7 }}>{value}</code>
+        </div>
+      );
+    })}
+  </div>
+);
+
 <div style={{ padding: "clamp(20px, 5vw, 56px)", maxWidth: "90ch" }}>
 
 # Colour
 
 Every colour ships as a CSS custom property on `:root`. `src/theme/orc-tokens.json`
 is the single source: `scripts/sync-theme.mjs` generates `src/styles/tokens.css`
-from it, and this page renders the same JSON — so nothing here can drift.
+and the W3C DTCG 2025.10 export from it, and this page renders from the same
+source so nothing can drift.
 
 Use the semantic name, never the hex. `--orc-accent` follows the theme;
 `#2d6983` does not.
@@ -57,14 +112,12 @@ Use the semantic name, never the hex. `--orc-accent` follows the theme;
 
 ## Derived colours
 
-`tokens.css` also derives surface-aware values with `color-mix()`. These are
-the ones to reach for when text sits on a coloured surface:
+`tokens.css` derives all 14 surface-aware roles with `color-mix()` (and `tokens.json`
+plus `tokens.dtcg.json` resolve them to hex and sRGB per theme). Reach for
+`--orc-*-text` and `--orc-muted-strong` whenever small text sits on a surface,
+and `--orc-control-border` for resting interactive edges:
 
-- `--orc-muted-strong` — `--orc-muted` mixed toward `--orc-heading`
-- `--orc-accent-text` — `--orc-accent` mixed toward `--orc-heading`
-- `--orc-green-text`, `--orc-red-text`, `--orc-yellow-text`, `--orc-purple-text` —
-  the matching hue mixed toward `--orc-heading`
-- `--orc-gate` — `--orc-orange` mixed toward `--orc-heading`
+<DerivedSwatches />
 
 ## Theming
 

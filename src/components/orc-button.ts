@@ -18,25 +18,25 @@ const template = `
       justify-content: center;
       gap: 5px;
       max-inline-size: 100%;
-      padding: var(--orc-space-2, 0.5rem) var(--orc-space-3, 0.75rem);
-      border: 1px solid transparent;
+      padding: var(--orc-space-2, 8px) var(--orc-space-3, 12px);
+      border: var(--orc-border-width, 1px) solid transparent;
       border-radius: var(--orc-button-radius, var(--orc-radius-md, 8px));
       background: transparent;
       color: inherit;
       font: inherit;
-      font-weight: 600;
-      font-size: 0.8125rem;
-      line-height: 1.25;
+      font-weight: var(--orc-font-weight-semibold, 600);
+      font-size: var(--orc-font-size-sm, 13px);
+      line-height: var(--orc-line-height-tight, 1.25);
       overflow-wrap: anywhere;
       cursor: pointer;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
-      transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+      transition: background-color var(--orc-duration-fast, 120ms) var(--orc-ease-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), border-color var(--orc-duration-fast, 120ms) var(--orc-ease-standard, cubic-bezier(0.25, 0.1, 0.25, 1)), color var(--orc-duration-fast, 120ms) var(--orc-ease-standard, cubic-bezier(0.25, 0.1, 0.25, 1));
     }
 
     :host([size="compact"]) button {
-      padding: calc(var(--orc-space-2, 0.5rem) * 0.75) var(--orc-space-2, 0.5rem);
-      font-size: 0.75rem;
+      padding: calc(var(--orc-space-2, 8px) * 0.75) var(--orc-space-2, 8px);
+      font-size: var(--orc-font-size-xs, 12px);
     }
 
     /* --orc-button-text is the label colour, and it exists so a consumer can
@@ -91,7 +91,7 @@ const template = `
     }
 
     button:disabled {
-      opacity: var(--orc-button-disabled-opacity, 0.5);
+      opacity: var(--orc-button-disabled-opacity, var(--orc-opacity-disabled, 0.55));
       cursor: not-allowed;
     }
 

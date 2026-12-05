@@ -36,7 +36,7 @@ export class OrcRange extends HTMLElementBase {
       <style>
         :host {
           display: block;
-          font: 500 13px/1.5 var(--orc-font-sans, system-ui, sans-serif);
+          font: 500 var(--orc-font-size-sm, 13px)/1.5 var(--orc-font-sans, system-ui, sans-serif);
           color: var(--orc-text, #c7cfca);
         }
         :host([hidden]) { display: none; }
@@ -51,14 +51,14 @@ export class OrcRange extends HTMLElementBase {
           width: 100%;
           height: 24px;
           accent-color: var(--orc-green, #9dc76b);
-          cursor: var(--orc-cursor-pointer, pointer);
+          cursor: pointer;
         }
         input:focus-visible {
           outline: var(--orc-focus-ring, 2px solid currentColor);
           outline-offset: var(--orc-focus-offset, 3px);
         }
         input:disabled { cursor: default; }
-        :host([disabled]), :host(:disabled) { opacity: .55; }
+        :host([disabled]), :host(:disabled) { opacity: var(--orc-opacity-disabled, 0.55); }
       </style>
       <label for="slider"><span part="label"></span><span part="value" aria-hidden="true"></span></label>
       <input part="input" id="slider" type="range">`;
