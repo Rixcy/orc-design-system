@@ -376,6 +376,7 @@ function matchesQuery(text: string, query: string): boolean {
  * @csspart option
  * @attr {string} name - Form field name. Multiple selections submit repeated values.
  * @attr {string} label - Visible label text.
+ * @attr {boolean} label-hidden - Visually hides the label while keeping it as the accessible name.
  * @attr {string} aria-label - Accessible name used when no visible label is set.
  * @attr {boolean} searchable - Shows a search box that filters options case-insensitively.
  * @attr {boolean} disable-search - Reflected. Hides search and overrides `searchable`.
@@ -398,6 +399,7 @@ export class OrcSelect extends HTMLElementBase {
     return [
       "name",
       "label",
+      "label-hidden",
       "aria-label",
       "description",
       "disabled",
@@ -575,6 +577,7 @@ export class OrcSelect extends HTMLElementBase {
         this.syncFormValue();
         break;
       case "label":
+      case "label-hidden":
       case "aria-label":
         this.syncLabelling();
         break;
@@ -754,7 +757,7 @@ export class OrcSelect extends HTMLElementBase {
     // Visible label wins; an aria-label-only host still needs a name, kept
     // in the accessible-name computation via aria-labelledby but rendered
     // visually hidden — same sr-only technique the text fields use.
-    label.classList.toggle("sr-only", labelText === "");
+    label.classList.toggle("sr-only", labelText === "" || this.hasAttribute("label-hidden"));
 
     // name = "<label> <current value>", the same "Label, currently: value"
     // shape a native select announces — a plain <button> has no accessible

@@ -95,4 +95,19 @@ describe("orc-textarea", () => {
       (field as unknown as { label: string }).label = "Feedback";
     }).not.toThrow();
   });
+
+  it("visually hides the label with label-hidden while keeping it wired via for/id", () => {
+    const field = document.createElement("orc-textarea");
+    field.setAttribute("label", "Task");
+    field.setAttribute("label-hidden", "");
+    document.body.append(field);
+
+    const label = field.shadowRoot!.querySelector("label")!;
+    const textarea = field.shadowRoot!.querySelector("textarea")!;
+    expect(label.textContent).toBe("Task");
+    expect(label.hidden).toBe(false);
+    expect(label.classList.contains("sr-only")).toBe(true);
+    expect(label.getAttribute("for")).toBe(textarea.id);
+    expect(textarea.hasAttribute("aria-label")).toBe(false);
+  });
 });

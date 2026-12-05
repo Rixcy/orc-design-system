@@ -98,6 +98,13 @@ describe("orc-select", () => {
     expect(host.shadowRoot!.querySelector(".label")!.classList.contains("sr-only")).toBe(true);
   });
 
+  it("visually hides a labelled select with label-hidden while preserving its accessible name", () => {
+    const host = createSelect(undefined, { label: "Element", "label-hidden": "" });
+    expect(accessibleName(host, trigger(host))).toBe("Element Banana");
+    expect(host.shadowRoot!.querySelector(".label")!.classList.contains("sr-only")).toBe(true);
+    expect(host.hasAttribute("aria-label")).toBe(false);
+  });
+
   it("opens on click and closes on Escape, returning focus to the trigger", () => {
     const host = createSelect();
     trigger(host).click();

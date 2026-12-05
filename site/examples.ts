@@ -15,7 +15,7 @@ export const runMarkup = `<orc-stepper current="Plan"
   <option>Preview</option>
 </orc-select>
 ${modePicker}
-<orc-textarea aria-label="Task"
+<orc-textarea label="Task" label-hidden
   placeholder="Describe the change…">
   <span slot="footer">
     <orc-status-dot tone="green"

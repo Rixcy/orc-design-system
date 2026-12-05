@@ -54,6 +54,7 @@ const TYPES = new Set([
  * @csspart field
  * @csspart input
  * @attr {string} label - Visible label text, wired to the input via for/id.
+ * @attr {boolean} label-hidden - Visually hides the label while keeping it as the accessible name.
  * @attr {string} aria-label - Accessible name used when no visible label is set.
  * @attr {string} type - Native text-entry input type; anything else falls back to `text`.
  * @attr {string} placeholder - Native placeholder text.
@@ -67,7 +68,7 @@ const TYPES = new Set([
  */
 export class OrcInput extends HTMLElementBase {
   static get observedAttributes(): string[] {
-    return ["label", "aria-label", "type", "placeholder", "disabled", "description"];
+    return ["label", "label-hidden", "aria-label", "type", "placeholder", "disabled", "description"];
   }
 
   private readonly elementId = `orc-input-${++instanceCount}`;
@@ -119,6 +120,7 @@ export class OrcInput extends HTMLElementBase {
     const labelText = this.getAttribute("label")?.trim() ?? "";
     label.textContent = labelText;
     label.hidden = labelText === "";
+    label.classList.toggle("sr-only", labelText !== "" && this.hasAttribute("label-hidden"));
 
     // No visible label still needs a name; forward the host's aria-label rather
     // than inventing a second labelling attribute.
