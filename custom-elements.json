@@ -405,6 +405,24 @@
               "type": {
                 "text": "boolean"
               }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
             }
           ],
           "attributes": [
@@ -974,6 +992,28 @@
                 "name": "OrcButton",
                 "module": "src/components/orc-button.ts"
               }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "OrcButton",
+                "module": "src/components/orc-button.ts"
+              }
             }
           ],
           "events": [
@@ -1471,6 +1511,13 @@
                 "text": "string"
               },
               "description": "Visible label text, wired to the input via for/id."
+            },
+            {
+              "name": "label-hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Visually hides the label while keeping it as the accessible name."
             },
             {
               "name": "aria-label",
@@ -2395,6 +2442,13 @@
               "description": "Visible label text."
             },
             {
+              "name": "label-hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Visually hides the label while keeping it as the accessible name."
+            },
+            {
               "name": "aria-label",
               "type": {
                 "text": "string"
@@ -3082,6 +3136,13 @@
                 "text": "string"
               },
               "description": "Visible label text, wired to the textarea via for/id."
+            },
+            {
+              "name": "label-hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Visually hides the label while keeping it as the accessible name."
             },
             {
               "name": "aria-label",

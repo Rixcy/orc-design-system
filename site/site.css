@@ -272,6 +272,7 @@ pre, code {
   padding: 32px 0;
   border-bottom: 1px solid var(--orc-border);
 }
+.reference:last-of-type { border-bottom: 0; }
 .reference h2 { font-size: 36px; letter-spacing: -.035em; }
 .reference a {
   display: inline-flex;
@@ -322,6 +323,42 @@ orc-accordion form {
 .type-row { padding: 10px 0; }
 .type-spec { font: var(--orc-type-mono); color: var(--orc-muted-strong); }
 .reference pre { padding: 18px; border-radius: var(--orc-radius-md); }
+
+.site-footer {
+  background: var(--orc-panel);
+  border-top: 1px solid var(--orc-border);
+  padding: 20px 0;
+}
+.footer-inner {
+  width: min(1300px, 92vw);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.a11y-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.a11y-status strong { font-weight: 600; }
+.a11y-status .sep, .a11y-status .scope { color: var(--orc-muted-strong); }
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 26px;
+  padding-block: 2px;
+  color: var(--orc-accent-text);
+  --link-line: currentColor;
+  font-size: 13px;
+  line-height: 1.5;
+}
 
 @media (max-width: 1200px) {
   .workbench { grid-template-columns: 190px 1fr 37%; }
