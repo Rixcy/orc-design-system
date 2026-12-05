@@ -684,6 +684,8 @@ export class OrcSelect extends HTMLElementBase {
    * cases that also need `setCustomSelectStatus()` in the same tick.
    */
   syncCustomSelect(): void {
+    // A synchronous refresh already includes pending option mutations.
+    this.mutationObserver?.takeRecords();
     this.syncMultiselectState();
     this.mirrorLightOptions();
     this.renderListboxOptions();
