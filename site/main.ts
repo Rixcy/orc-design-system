@@ -4,28 +4,33 @@ import "../src/styles/typography.css";
 import "../src/styles/scrollbar.css";
 import "./site.css";
 
-import { burstConfetti } from "./confetti";
+import { initWorkbench } from "./workbench";
 import { defineOrcElements } from "../src/define";
 import { createThemeController } from "../src/theme/controller";
-import type { OrcDialog, OrcTextarea } from "../src/define";
 import tokens from "../src/theme/orc-tokens.json";
 
 defineOrcElements();
-createThemeController({ document });
+const theme = createThemeController({ document });
+const toggle = document.querySelector<HTMLButtonElement>("#theme")!;
+toggle.onclick = () => theme.cycle();
+theme.subscribe((mode, resolved) => {
+  const label = resolved === "dark" ? "Night" : "Day";
+  toggle.dataset.theme = resolved;
+  toggle.querySelector("span")!.textContent = label;
+  const next = { system: "day", light: "night", dark: "system" }[mode];
+  toggle.title = `Theme: ${mode}. Switch to ${next}`;
+  toggle.setAttribute("aria-label", `${label} theme. Switch to ${next}`);
+});
 
-// Palette bands render straight from the token source — a new or changed
-// color shows up here on the next build with zero page edits.
-type TokenSet = Record<string, string>;
-const themes = tokens as { day: TokenSet; night: TokenSet };
+initWorkbench();
+document.querySelector("#copy-install")!.setAttribute("value", document.querySelector("#install")!.textContent!);
 
-for (const [theme, set] of Object.entries(themes)) {
-  const band = document.querySelector<HTMLElement>(`[data-palette="${theme}"]`);
-  if (!band) continue;
-  for (const [name, value] of Object.entries(set)) {
+for (const theme of ["day", "night"] as const) {
+  const band = document.querySelector(`[data-palette="${theme}"]`)!;
+  for (const [name, value] of Object.entries(tokens[theme])) {
     const stripe = document.createElement("div");
-    stripe.className = "swatch";
     stripe.style.setProperty("--swatch", value);
-    stripe.innerHTML = `<span class="swatch-name">${name}</span><code class="swatch-hex">${value}</code>`;
+    stripe.innerHTML = `<span>${name}</span><code>${value}</code>`;
     band.append(stripe);
   }
 }
@@ -48,27 +53,3 @@ for (const row of document.querySelectorAll<HTMLElement>(
   const family = /mono/i.test(familyStack) ? "JetBrains Mono" : "Inter";
   spec.textContent = `${weight} · ${size}/${lineHeight} · ${family}`;
 }
-
-// Dialog demo
-const dialog = document.querySelector<OrcDialog>("#demo-dialog");
-document
-  .querySelector("#open-dialog")
-  ?.addEventListener("click", () => dialog?.show());
-document
-  .querySelector("#close-dialog")
-  ?.addEventListener("click", () => dialog?.close());
-
-// Hero composer: pressing send clears the field and throws orc confetti —
-// the demo is the beam, not a backend.
-const field = document.querySelector<OrcTextarea>("#hero-field");
-const send = document.querySelector("#hero-send");
-send?.addEventListener("click", () => {
-  burstConfetti(send);
-  if (!field) return;
-  field.value = "";
-  field.focus();
-});
-
-// Keep the year honest.
-const year = document.querySelector("#year");
-if (year) year.textContent = String(new Date().getFullYear());
