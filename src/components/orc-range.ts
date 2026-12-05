@@ -4,6 +4,14 @@ const HTMLElementBase = (
   typeof HTMLElement === "undefined" ? class {} : HTMLElement
 ) as typeof HTMLElement;
 
+// Keep vendor pseudo-elements in separate rules so an unknown selector
+// doesn't invalidate the focus style for the other engine.
+const thumbFocus = `
+  border-radius: 50%;
+  outline: var(--orc-focus-ring, 1px solid #9dc76b);
+  outline-offset: var(--orc-focus-offset, 3px);
+`;
+
 /**
  * A labelled native slider. The value attribute supplies the initial and reset value.
  * @customElement orc-range
@@ -53,9 +61,13 @@ export class OrcRange extends HTMLElementBase {
           accent-color: var(--orc-green, #9dc76b);
           cursor: pointer;
         }
-        input:focus-visible {
-          outline: var(--orc-focus-ring, 2px solid currentColor);
-          outline-offset: var(--orc-focus-offset, 3px);
+        @supports selector(input::-webkit-slider-thumb) or selector(input::-moz-range-thumb) {
+          input:focus-visible { outline: none; }
+          input:focus-visible::-webkit-slider-thumb { ${thumbFocus} }
+          input:focus-visible::-moz-range-thumb { ${thumbFocus} }
+        }
+        @media (forced-colors: active) {
+          input:focus-visible { --orc-focus-ring: 2px solid Highlight; }
         }
         input:disabled { cursor: default; }
         :host([disabled]), :host(:disabled) { opacity: var(--orc-opacity-disabled, 0.55); }
