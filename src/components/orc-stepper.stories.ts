@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/web-components-vite";
 import { expect } from "storybook/test";
 
+import preview from "../../.storybook/preview";
 import { OrcStepper } from "./orc-stepper";
 
 if (!customElements.get("orc-stepper")) {
@@ -28,7 +28,7 @@ function getStepper(host: Element | null | undefined): Element {
   return stepper;
 }
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Stepper",
   component: "orc-stepper",
   tags: ["autodocs", "test"],
@@ -40,13 +40,12 @@ const meta = {
     steps: { control: "text" },
     current: { control: "text" },
   },
-  render: (args) => createStepper(args),
-} satisfies Meta<StepperArgs>;
+  render: (args: StepperArgs) => createStepper(args),
+});
 
 export default meta;
-type Story = StoryObj<StepperArgs>;
 
-export const InProgress: Story = {
+export const InProgress = meta.story({
   args: {
     steps: "plan,build,review,qa",
     current: "1",
@@ -66,9 +65,9 @@ export const InProgress: Story = {
       await expect(item.querySelector(".step")).toHaveClass("pending");
     }
   },
-};
+});
 
-export const Complete: Story = {
+export const Complete = meta.story({
   args: {
     steps: "plan,build,review,qa",
     current: "4",
@@ -85,9 +84,9 @@ export const Complete: Story = {
       await expect(item.querySelector(".step")).toHaveClass("done");
     }
   },
-};
+});
 
-export const NotStarted: Story = {
+export const NotStarted = meta.story({
   args: {
     steps: "plan,build,review,qa",
     current: "",
@@ -103,4 +102,4 @@ export const NotStarted: Story = {
       await expect(item.querySelector(".step")).toHaveClass("pending");
     }
   },
-};
+});

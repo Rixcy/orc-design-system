@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/web-components-vite";
 import { expect, userEvent, waitFor } from "storybook/test";
 
+import preview from "../../.storybook/preview";
 import { OrcSelect } from "./orc-select";
 
 if (!customElements.get("orc-select")) {
@@ -64,7 +64,7 @@ function getTrigger(host: Element | null | undefined): HTMLButtonElement {
   return trigger;
 }
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Select",
   component: "orc-select",
   tags: ["autodocs", "test"],
@@ -84,22 +84,21 @@ const meta = {
     disabled: { control: "boolean" },
     size: { control: "select", options: ["default", "compact"] },
   },
-  render: (args) => renderSelect(args, FRUIT, ["Banana"]),
-} satisfies Meta<SelectArgs>;
+  render: (args: SelectArgs) => renderSelect(args, FRUIT, ["Banana"]),
+});
 
 export default meta;
-type Story = StoryObj<SelectArgs>;
 
-export const Closed: Story = {
+export const Closed = meta.story({
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-select");
     const trigger = getTrigger(host);
     await expect(trigger).toHaveAccessibleName("Fruit Banana");
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
   },
-};
+});
 
-export const Open: Story = {
+export const Open = meta.story({
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-select");
     const trigger = getTrigger(host);
@@ -109,9 +108,9 @@ export const Open: Story = {
     await expect(listbox).not.toBeNull();
     await expect(listbox as HTMLElement).toHaveAccessibleName("Fruit");
   },
-};
+});
 
-export const Searchable: Story = {
+export const Searchable = meta.story({
   args: { searchable: true },
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-select");
@@ -128,9 +127,9 @@ export const Searchable: Story = {
       expect(visible.map((option) => option.textContent)).toEqual(["Elderberry"]);
     });
   },
-};
+});
 
-export const SearchDisabled: Story = {
+export const SearchDisabled = meta.story({
   args: { searchable: true, disableSearch: true },
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-select");
@@ -146,9 +145,9 @@ export const SearchDisabled: Story = {
     await waitFor(() => expect(host?.shadowRoot?.activeElement).toBe(selected));
     await userEvent.keyboard("{Escape}");
   },
-};
+});
 
-export const NoMatches: Story = {
+export const NoMatches = meta.story({
   args: { searchable: true },
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-select");
@@ -161,10 +160,10 @@ export const NoMatches: Story = {
     await waitFor(() => expect(empty).toHaveTextContent("No matches"));
     await expect(empty).toBeVisible();
   },
-};
+});
 
-export const NoOptions: Story = {
-  render: (args) => renderSelect(args, []),
+export const NoOptions = meta.story({
+  render: (args: SelectArgs) => renderSelect(args, []),
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-select");
     const trigger = getTrigger(host);
@@ -174,10 +173,10 @@ export const NoOptions: Story = {
     await waitFor(() => expect(empty).toHaveTextContent("No options available"));
     await expect(empty).toBeVisible();
   },
-};
+});
 
-export const Loading: Story = {
-  render: (args) => renderSelect(args, []),
+export const Loading = meta.story({
+  render: (args: SelectArgs) => renderSelect(args, []),
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-select") as OrcSelect;
     host.setCustomSelectStatus("Loading…", true);
@@ -190,10 +189,10 @@ export const Loading: Story = {
     await expect(listbox).toHaveAttribute("aria-busy", "true");
     await expect(empty).toHaveTextContent("Loading…");
   },
-};
+});
 
-export const StableHeightAcrossAsyncContent: Story = {
-  render: (args) => renderSelect(args, []),
+export const StableHeightAcrossAsyncContent = meta.story({
+  render: (args: SelectArgs) => renderSelect(args, []),
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-select") as OrcSelect;
     const trigger = getTrigger(host);
@@ -218,9 +217,9 @@ export const StableHeightAcrossAsyncContent: Story = {
     expect(loadingHeight).toBe(emptyHeight);
     expect(contentHeight).toBe(emptyHeight);
   },
-};
+});
 
-export const Compact: Story = {
+export const Compact = meta.story({
   args: { size: "compact" },
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-select");
@@ -229,19 +228,19 @@ export const Compact: Story = {
     await userEvent.click(trigger);
     await waitFor(() => expect(trigger).toHaveAttribute("aria-expanded", "true"));
   },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: { disabled: true },
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-select");
     await expect(getTrigger(host)).toBeDisabled();
   },
-};
+});
 
-export const MultiSelect: Story = {
+export const MultiSelect = meta.story({
   args: { multiple: true },
-  render: (args) => renderSelect(args, FRUIT, ["Banana", "Cherry"]),
+  render: (args: SelectArgs) => renderSelect(args, FRUIT, ["Banana", "Cherry"]),
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-select");
     const trigger = getTrigger(host);
@@ -259,4 +258,4 @@ export const MultiSelect: Story = {
     // multi-select stays open after a pick
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
   },
-};
+});

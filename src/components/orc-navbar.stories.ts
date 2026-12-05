@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/web-components-vite";
 import { expect } from "storybook/test";
 
+import preview from "../../.storybook/preview";
 import { defineOrcElements } from "../define";
 
 defineOrcElements();
@@ -71,7 +71,7 @@ function renderNavbar(
   return surface;
 }
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Navbar",
   component: "orc-navbar",
   tags: ["autodocs", "test"],
@@ -85,13 +85,12 @@ const meta = {
     homeHref: { control: "text", name: "home-href" },
     homeLabel: { control: "text", name: "home-label" },
   },
-  render: (args) => renderNavbar(args),
-} satisfies Meta<NavbarArgs>;
+  render: (args: NavbarArgs) => renderNavbar(args),
+});
 
 export default meta;
-type Story = StoryObj<NavbarArgs>;
 
-export const FallbackBrand: Story = {
+export const FallbackBrand = meta.story({
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-navbar");
     const nav = host?.shadowRoot?.querySelector("nav");
@@ -101,10 +100,10 @@ export const FallbackBrand: Story = {
     await expect(link).toHaveAttribute("aria-label", "Orc home");
     await expect(link?.getAttribute("href")).toBe("/");
   },
-};
+});
 
-export const SlottedContent: Story = {
-  render: (args) => renderNavbar(args, { slots: true }),
+export const SlottedContent = meta.story({
+  render: (args: NavbarArgs) => renderNavbar(args, { slots: true }),
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-navbar");
     await expect(host?.querySelectorAll('[slot="nav"]')).toHaveLength(2);
@@ -114,10 +113,10 @@ export const SlottedContent: Story = {
       "Orc Platform home",
     );
   },
-};
+});
 
-export const BrandLockup: Story = {
-  render: (args) => renderNavbar(args, { lockup: true }),
+export const BrandLockup = meta.story({
+  render: (args: NavbarArgs) => renderNavbar(args, { lockup: true }),
   parameters: {
     docs: {
       description: {
@@ -140,25 +139,25 @@ export const BrandLockup: Story = {
     );
     await expect(offset).toBeLessThanOrEqual(1);
   },
-};
+});
 
-export const ExplicitLight: Story = {
+export const ExplicitLight = meta.story({
   globals: { theme: "light" },
-  render: (args) => renderNavbar(args, { slots: true }),
-};
+  render: (args: NavbarArgs) => renderNavbar(args, { slots: true }),
+});
 
-export const ExplicitDark: Story = {
+export const ExplicitDark = meta.story({
   globals: { theme: "dark" },
-  render: (args) => renderNavbar(args, { slots: true }),
-};
+  render: (args: NavbarArgs) => renderNavbar(args, { slots: true }),
+});
 
-export const NarrowWithLongLabels: Story = {
+export const NarrowWithLongLabels = meta.story({
   args: {
     brandLabel: "/orc design system foundations with an intentionally long product name",
     homeHref: "/foundations",
     homeLabel: "Orc Design System Foundations home",
   },
-  render: (args) => renderNavbar(args, { longContent: true, narrow: true }),
+  render: (args: NavbarArgs) => renderNavbar(args, { longContent: true, narrow: true }),
   parameters: {
     docs: {
       description: {
@@ -193,10 +192,10 @@ export const NarrowWithLongLabels: Story = {
       await expect(bounds?.width).toBeGreaterThan(nav.clientWidth * 0.75);
     }
   },
-};
+});
 
-export const KeyboardFocus: Story = {
-  render: (args) => renderNavbar(args, { slots: true }),
+export const KeyboardFocus = meta.story({
+  render: (args: NavbarArgs) => renderNavbar(args, { slots: true }),
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-navbar");
     const slottedBrand = host?.querySelector<HTMLAnchorElement>('[slot="brand"]');
@@ -210,4 +209,4 @@ export const KeyboardFocus: Story = {
     action?.focus();
     await expect(document.activeElement).toBe(action);
   },
-};
+});

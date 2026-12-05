@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/web-components-vite";
 import { expect, userEvent, waitFor } from "storybook/test";
 
+import preview from "../../.storybook/preview";
 import { OrcCopyButton } from "./orc-copy-button";
 
 if (!customElements.get("orc-copy-button")) {
@@ -42,8 +42,8 @@ function stubClipboard(ok: boolean): void {
   });
 }
 
-const meta = {
-  title: "Components/Copy button",
+const meta = preview.meta({
+  title: "Components/Copy Button",
   component: "orc-copy-button",
   tags: ["autodocs", "test"],
   args: {
@@ -60,33 +60,32 @@ const meta = {
     size: { control: "radio", options: ["default", "compact"] },
     disabled: { control: "boolean" },
   },
-  render: (args) => createCopyButton(args),
-} satisfies Meta<CopyButtonArgs>;
+  render: (args: CopyButtonArgs) => createCopyButton(args),
+});
 
 export default meta;
-type Story = StoryObj<CopyButtonArgs>;
 
-export const Ghost: Story = {
+export const Ghost = meta.story({
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector("orc-copy-button");
     await expect(getButton(host)).toHaveAccessibleName("Copy");
     await expect(host).not.toHaveAttribute("state");
   },
-};
+});
 
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     variant: "primary",
   },
-};
+});
 
-export const Compact: Story = {
+export const Compact = meta.story({
   args: {
     size: "compact",
   },
-};
+});
 
-export const Copied: Story = {
+export const Copied = meta.story({
   play: async ({ canvasElement }) => {
     stubClipboard(true);
     const host = canvasElement.querySelector("orc-copy-button");
@@ -95,9 +94,9 @@ export const Copied: Story = {
     await waitFor(() => expect(host).toHaveAttribute("state", "copied"));
     await expect(getButton(host)).toHaveAccessibleName("Copied");
   },
-};
+});
 
-export const CopyFailed: Story = {
+export const CopyFailed = meta.story({
   play: async ({ canvasElement }) => {
     stubClipboard(false);
     const host = canvasElement.querySelector("orc-copy-button");
@@ -106,9 +105,9 @@ export const CopyFailed: Story = {
     await waitFor(() => expect(host).toHaveAttribute("state", "failed"));
     await expect(getButton(host)).toHaveAccessibleName("Copy failed");
   },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
     disabled: true,
   },
@@ -121,4 +120,4 @@ export const Disabled: Story = {
     await userEvent.click(button, { pointerEventsCheck: 0 });
     await expect(host).not.toHaveAttribute("state");
   },
-};
+});

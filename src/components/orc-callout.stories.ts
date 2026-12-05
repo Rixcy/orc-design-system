@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/web-components-vite";
 import { expect } from "storybook/test";
 
+import preview from "../../.storybook/preview";
 import { OrcCallout } from "./orc-callout";
 
 if (!customElements.get("orc-callout")) {
@@ -30,7 +30,7 @@ function createCallout(
   return callout;
 }
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Callout",
   component: "orc-callout",
   tags: ["autodocs", "test"],
@@ -54,20 +54,19 @@ const meta = {
 
     return wrap;
   },
-} satisfies Meta;
+});
 
 export default meta;
-type Story = StoryObj;
 
-export const AllVariants: Story = {
+export const AllVariants = meta.story({
   play: async ({ canvasElement }) => {
     const callouts = [...canvasElement.querySelectorAll("orc-callout")];
     await expect(callouts).toHaveLength(8);
     await expect(callouts[0]?.getAttribute("variant")).toBe("neutral");
   },
-};
+});
 
-export const WithHeading: Story = {
+export const WithHeading = meta.story({
   render: () => {
     const wrap = document.createElement("div");
     wrap.className = "story-surface story-stack";
@@ -82,9 +81,9 @@ export const WithHeading: Story = {
     await expect(heading?.hidden).toBe(false);
     await expect(heading?.textContent).toBe("Done");
   },
-};
+});
 
-export const WithoutHeading: Story = {
+export const WithoutHeading = meta.story({
   render: () => {
     const wrap = document.createElement("div");
     wrap.className = "story-surface story-stack";
@@ -96,9 +95,9 @@ export const WithoutHeading: Story = {
     const heading = callout?.shadowRoot?.querySelector<HTMLElement>(".heading");
     await expect(heading?.hidden).toBe(true);
   },
-};
+});
 
-export const NeutralFallback: Story = {
+export const NeutralFallback = meta.story({
   render: () => {
     const wrap = document.createElement("div");
     wrap.className = "story-surface story-stack";
@@ -111,9 +110,9 @@ export const NeutralFallback: Story = {
     const callout = canvasElement.querySelector("orc-callout");
     await expect(callout?.getAttribute("variant")).toBe("neutral");
   },
-};
+});
 
-export const Live: Story = {
+export const Live = meta.story({
   render: () => {
     const wrap = document.createElement("div");
     wrap.className = "story-surface story-stack";
@@ -132,4 +131,4 @@ export const Live: Story = {
     await expect(wrapper?.getAttribute("role")).toBe("status");
     await expect(wrapper?.getAttribute("aria-live")).toBe("polite");
   },
-};
+});
