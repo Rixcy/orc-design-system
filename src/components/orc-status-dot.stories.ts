@@ -67,6 +67,9 @@ export const Default = meta.story({
 });
 
 export const AllTones = meta.story({
+  parameters: {
+    controls: { disable: true },
+  },
   render: () => {
     const wrap = document.createElement("div");
     wrap.className = "story-surface story-stack";
