@@ -53,6 +53,28 @@ export default definePreview({
   parameters: {
     a11y: {
       test: "error",
+      options: {
+        runOnly: {
+          type: "tag",
+          values: [
+            "wcag2a",
+            "wcag2aa",
+            "wcag21a",
+            "wcag21aa",
+            "wcag22aa",
+            "best-practice",
+          ],
+        },
+      },
+      config: {
+        rules: [
+          // Page-level document rules do not apply to isolated component stories
+          // rendered inside #storybook-root; full-page site tests keep them on.
+          { id: "landmark-one-main", enabled: false },
+          { id: "page-has-heading-one", enabled: false },
+          { id: "region", enabled: false },
+        ],
+      },
     },
     controls: {
       expanded: true,
