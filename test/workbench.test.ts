@@ -198,3 +198,16 @@ it("places catalogue button status text on the left on desktop and resets below 
   expect(css).toMatch(/\.sample output\s*\{\s*order:\s*-1;\s*\}/);
   expect(css).toMatch(/@media\s*\(max-width:\s*760px\)\s*\{[\s\S]*\.sample output\s*\{\s*order:\s*0;\s*\}/);
 });
+
+it("draws link hover lines with transform only, and only when motion is allowed", () => {
+  const css = readFileSync("site/site.css", "utf8");
+  expect(css).not.toMatch(/text-decoration:\s*underline/);
+  expect(css).toMatch(/::after\s*\{[^}]*height:\s*2px;[^}]*transform:\s*scaleX\(0\);/);
+  expect(css).toMatch(/:hover::after\s*\{\s*transform:\s*scaleX\(1\);/);
+  expect(css).toMatch(/\.reference a\s*\{[^}]*--link-line:\s*currentColor;/);
+  // The brand lockup keeps no hover line.
+  expect(css).toMatch(/a:not\(\.brand, \.skip, \[role\^=menuitem\]\)::after/);
+  const transitions = css.match(/transition:[^;]+;/g) ?? [];
+  const motionBlock = css.match(/@media \(prefers-reduced-motion: no-preference\) \{[^@]*?\n\}/)?.[0] ?? "";
+  for (const transition of transitions) expect(motionBlock).toContain(transition);
+});
