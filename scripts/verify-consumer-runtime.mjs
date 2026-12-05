@@ -116,6 +116,10 @@ try {
   });
   await controls.keyboard.press("Escape");
   if (await controls.locator("orc-tooltip [popover]").isVisible()) throw new Error("Tooltip stayed open.");
+  const slider = controls.getByRole("slider", { name: "Volume" });
+  await slider.press("ArrowRight");
+  const submitted = await controls.locator("form").evaluate(form => new FormData(form).get("volume"));
+  if (submitted !== "26") throw new Error("Keyboard adjustment was not submitted: " + submitted);
   await controls.getByRole("button", { name: "Settings" }).focus();
   await controls.keyboard.press("Space");
   if (await controls.getByRole("slider").isVisible()) throw new Error("Collapsed slider stayed visible.");

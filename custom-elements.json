@@ -387,6 +387,11 @@
               "name": "--orc-button-radius"
             }
           ],
+          "cssParts": [
+            {
+              "name": "button"
+            }
+          ],
           "slots": [
             {
               "description": "Button label content.",
@@ -470,6 +475,14 @@
               "default": "16px"
             }
           ],
+          "cssParts": [
+            {
+              "name": "callout"
+            },
+            {
+              "name": "heading"
+            }
+          ],
           "slots": [
             {
               "description": "Callout body content.",
@@ -535,6 +548,17 @@
             {
               "description": "Border colour of the resting checkbox.",
               "name": "--orc-control-border"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "control"
+            },
+            {
+              "name": "box"
+            },
+            {
+              "name": "label"
             }
           ],
           "members": [
@@ -668,6 +692,17 @@
               "name": "--orc-chip"
             }
           ],
+          "cssParts": [
+            {
+              "name": "chip"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "dot"
+            }
+          ],
           "slots": [
             {
               "description": "Chip label content.",
@@ -739,6 +774,26 @@
           "kind": "class",
           "description": "`<orc-combobox>` is an inline action picker that keeps DOM focus on its text\ninput while `aria-activedescendant` identifies the active listbox option.\nConsumers provide grouped action data and retain ownership of execution,\nrouting, dialog state, and destructive confirmation.\n\nOption IDs are consumer-owned identity and should be unique within the\ncurrent option set. Setting `options`, `value`, or `loading` rerenders the\ncurrent results without emitting user-intent events.",
           "name": "OrcCombobox",
+          "cssParts": [
+            {
+              "name": "control"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "input"
+            },
+            {
+              "name": "listbox"
+            },
+            {
+              "name": "panel"
+            },
+            {
+              "name": "option"
+            }
+          ],
           "members": [
             {
               "kind": "field",
@@ -873,6 +928,18 @@
           "kind": "class",
           "description": "`<orc-copy-button>` writes its `value` to the clipboard and reports the\nresult in place: the slotted label is replaced by \"Copied\" or \"Copy failed\"\nfor 1.2s, and the same text is announced through a live region. Every other\nbehaviour — variants, sizes, `disabled`, focus ring — comes from\n`<orc-button>`, which it extends.",
           "name": "OrcCopyButton",
+          "cssParts": [
+            {
+              "name": "label"
+            },
+            {
+              "name": "button",
+              "inheritedFrom": {
+                "name": "OrcButton",
+                "module": "src/components/orc-button.ts"
+              }
+            }
+          ],
           "slots": [
             {
               "description": "Button label content, hidden while the outcome shows.",
@@ -1049,6 +1116,26 @@
               "default": "32rem"
             }
           ],
+          "cssParts": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "close"
+            },
+            {
+              "name": "header"
+            },
+            {
+              "name": "heading"
+            },
+            {
+              "name": "body"
+            },
+            {
+              "name": "footer"
+            }
+          ],
           "slots": [
             {
               "description": "Dialog body content.",
@@ -1173,6 +1260,11 @@
           "kind": "class",
           "description": "`<orc-icon-button>` is a square, icon-only control: a borderless `plain`\nweight (the default) and a bordered `ghost` weight, rendering as an\n`<a href>` when `href` is set and a `<button type=\"button\">` otherwise.\n`disabled` always wins, forcing a disabled native `<button>` with no href.",
           "name": "OrcIconButton",
+          "cssParts": [
+            {
+              "name": "button"
+            }
+          ],
           "slots": [
             {
               "description": "Icon content. Mark it `aria-hidden=\"true\"`; `label` supplies the accessible name.",
@@ -1323,6 +1415,17 @@
             {
               "description": "Border colour of the resting field.",
               "name": "--orc-control-border"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "label"
+            },
+            {
+              "name": "field"
+            },
+            {
+              "name": "input"
             }
           ],
           "members": [
@@ -1993,6 +2096,14 @@
           "kind": "class",
           "description": "`<orc-segmented>` is a single-select segmented control (WAI-ARIA radiogroup\npattern). Unlike `<orc-tabs>` it owns no panels — it just picks one value.\n\nContent API: provide direct child elements carrying a `value` attribute; each\nchild's text becomes the segment label. Children are read from light DOM as\ndata and re-rendered as accessible radios in the shadow root.\n\n```html\n<orc-segmented value=\"orc\" label=\"Orc mode\">\n  <button value=\"orc\">/orc</button>\n  <button value=\"orc-quick\">/orc-quick</button>\n</orc-segmented>\n```\n\n`value` selects the active segment and stays in sync with the selection. A\n`change` CustomEvent (composed, bubbles) fires on selection with\n`detail: { value, label }`. `label` sets the group's accessible name.",
           "name": "OrcSegmented",
+          "cssParts": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "option"
+            }
+          ],
           "slots": [
             {
               "description": "Elements carrying a `value` attribute, read as segment data.",
@@ -2065,6 +2176,44 @@
             {
               "description": "Compact-trigger background. Defaults to `--orc-panel`; set it to `transparent` for a borderless badge trigger. The open menu keeps reading `--orc-panel` directly and ignores this property.",
               "name": "--orc-select-compact-bg"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "label"
+            },
+            {
+              "name": "control"
+            },
+            {
+              "name": "field"
+            },
+            {
+              "name": "trigger"
+            },
+            {
+              "name": "value"
+            },
+            {
+              "name": "chevron"
+            },
+            {
+              "name": "menu"
+            },
+            {
+              "name": "panel"
+            },
+            {
+              "name": "search"
+            },
+            {
+              "name": "listbox"
+            },
+            {
+              "name": "list"
+            },
+            {
+              "name": "option"
             }
           ],
           "members": [
@@ -2528,6 +2677,11 @@
           "kind": "class",
           "description": "`<orc-status-dot>` is a small coloured status indicator with a\nscreen-reader-only label, optionally pulsing or announced live.",
           "name": "OrcStatusDot",
+          "cssParts": [
+            {
+              "name": "dot"
+            }
+          ],
           "members": [],
           "attributes": [
             {
@@ -2654,6 +2808,23 @@
               "name": "--orc-focus-ring"
             }
           ],
+          "cssParts": [
+            {
+              "name": "control"
+            },
+            {
+              "name": "input"
+            },
+            {
+              "name": "track"
+            },
+            {
+              "name": "thumb"
+            },
+            {
+              "name": "label"
+            }
+          ],
           "members": [
             {
               "kind": "field",
@@ -2761,6 +2932,20 @@
           "kind": "class",
           "description": "`<orc-tabs>` implements the WAI-ARIA APG Tabs pattern.\n\nContent API: provide direct child elements marked with `data-tab=\"Label\"`.\nEach marked child becomes a tab panel; its `data-tab` value becomes the\ntab's accessible label. Children are read from light DOM and re-slotted\ninto shadow-rendered tabpanel wrappers so the tab/tabpanel ARIA\nrelationship (aria-controls/aria-labelledby) stays within a single root.\n\n```html\n<orc-tabs selected=\"0\">\n  <div data-tab=\"Overview\">Overview content</div>\n  <div data-tab=\"Details\">Details content</div>\n  <div data-tab=\"Settings\">Settings content</div>\n</orc-tabs>\n```\n\n`selected` accepts either a zero-based index or the tab's label text, and\nis kept in sync with the current selection. A `change` CustomEvent\n(composed, bubbles) fires on selection with `detail: { index, label }`.",
           "name": "OrcTabs",
+          "cssParts": [
+            {
+              "name": "tablist"
+            },
+            {
+              "name": "panels"
+            },
+            {
+              "name": "tab"
+            },
+            {
+              "name": "panel"
+            }
+          ],
           "slots": [
             {
               "description": "Elements marked with `data-tab=\"Label\"`, each becoming a tab panel.",
@@ -2835,6 +3020,17 @@
             {
               "description": "Border colour of the resting field.",
               "name": "--orc-control-border"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "label"
+            },
+            {
+              "name": "field"
+            },
+            {
+              "name": "input"
             }
           ],
           "slots": [
@@ -2950,6 +3146,14 @@
           "kind": "class",
           "description": "`<orc-theme-toggle>` cycles the theme controller through\nsystem -> light -> dark and mirrors the resolved mode in its icon.",
           "name": "OrcThemeToggle",
+          "cssParts": [
+            {
+              "name": "button"
+            },
+            {
+              "name": "icon"
+            }
+          ],
           "members": [],
           "attributes": [
             {

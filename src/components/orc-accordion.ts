@@ -5,7 +5,6 @@ const HTMLElementBase = (
 const CHEVRON = '<svg class="chevron" part="chevron" viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M3.25 1.5 6.75 5l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const MOVE_MS = 180;
 
-
 /**
  * A single disclosure. Put interactive content in the panel.
  * @customElement orc-accordion
@@ -39,9 +38,26 @@ export class OrcAccordion extends HTMLElementBase {
         :host([hidden]) { display: none; }
         * { box-sizing: border-box; }
         .header { display: block; margin: 0; font: inherit; }
-        button { display: flex; align-items: center; gap: 6px; width: fit-content; max-width: 100%; margin: 0; padding: 0; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: start; cursor: var(--orc-cursor-pointer, pointer); -webkit-tap-highlight-color: transparent; }
-        button:focus-visible { outline: var(--orc-focus-ring, 2px solid currentColor); outline-offset: 2px; }
-        .label { min-width: 0; }
+        button {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          width: fit-content;
+          max-width: 100%;
+          margin: 0;
+          padding: 0;
+          border: 0;
+          border-radius: var(--orc-radius-sm, 4px);
+          background: none;
+          color: inherit;
+          font: inherit;
+          letter-spacing: inherit;
+          text-align: start;
+          cursor: var(--orc-cursor-pointer, pointer);
+          -webkit-tap-highlight-color: transparent;
+        }
+        button:focus-visible { outline: var(--orc-focus-ring, 2px solid currentColor); outline-offset: var(--orc-focus-offset, 3px); }
+        .label { min-width: 0; overflow-wrap: anywhere; }
         .chevron { flex: none; opacity: .75; transition: transform ${MOVE_MS}ms ease-out; }
         button:hover .chevron, :host([open]) .chevron { opacity: 1; }
         :host([open]) .chevron { transform: rotate(90deg); }

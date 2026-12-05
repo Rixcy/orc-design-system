@@ -362,6 +362,18 @@ function matchesQuery(text: string, query: string): boolean {
  * this automatically for simple childList changes.
  *
  * @customElement orc-select
+ * @csspart label
+ * @csspart control
+ * @csspart field
+ * @csspart trigger
+ * @csspart value
+ * @csspart chevron
+ * @csspart menu
+ * @csspart panel
+ * @csspart search
+ * @csspart listbox
+ * @csspart list
+ * @csspart option
  * @attr {string} name - Form field name. Multiple selections submit repeated values.
  * @attr {string} label - Visible label text.
  * @attr {string} aria-label - Accessible name used when no visible label is set.
@@ -459,11 +471,8 @@ export class OrcSelect extends HTMLElementBase {
       if (opts[index]) this.pick(opts[index]);
     } else if (event.key === "Tab") {
       // single-select Tab commits; multi-select Tab keeps the checked set
-      if (this.multiple) {
-        this.close();
-      } else {
-        if (opts[index]) this.pick(opts[index]);
-      }
+      if (this.multiple || !opts[index]) this.close();
+      else this.pick(opts[index]);
       return;
     } else if (
       this.searchEnabled &&
@@ -523,11 +532,29 @@ export class OrcSelect extends HTMLElementBase {
     this.syncCustomSelect();
 
     this.mutationObserver = new MutationObserver((records) => {
-      const optionsChanged = records.some((record) =>
+      const changes = records.filter(record =>
         record.target instanceof HTMLOptionElement ||
-        [...record.addedNodes, ...record.removedNodes].some((node) => node instanceof HTMLOptionElement),
+        [...record.addedNodes, ...record.removedNodes].some(node => node instanceof HTMLOptionElement),
       );
-      if (optionsChanged) this.syncCustomSelect();
+      if (!changes.length) return;
+      if (changes.some(record => record.attributeName !== "disabled" && record.attributeName !== "value")) {
+        this.syncCustomSelect();
+        return;
+      }
+      // Refresh metadata in place so an availability change keeps the user's selection.
+      const options = this.options;
+      const rows = this.listboxEl?.children;
+      this.querySelectorAll(":scope > option").forEach((source, index) => {
+        const row = rows?.[index];
+        const option = options[index];
+        if (!(source instanceof HTMLOptionElement) || !option || !row) return;
+        option.disabled = source.disabled;
+        option.value = source.value;
+        row.setAttribute("data-value", option.value);
+        if (option.disabled) row.setAttribute("aria-disabled", "true");
+        else row.removeAttribute("aria-disabled");
+      });
+      this.syncFormValue();
     });
     this.mutationObserver.observe(this, {
       childList: true, subtree: true, attributes: true,

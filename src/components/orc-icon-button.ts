@@ -105,6 +105,7 @@ const template = `
  * `disabled` always wins, forcing a disabled native `<button>` with no href.
  *
  * @customElement orc-icon-button
+ * @csspart button
  * @attr {"plain"|"ghost"} variant - Visual weight. Defaults to `plain`.
  * @attr {"default"|"compact"} size - Control density. Defaults to `default`.
  * @attr {boolean} disabled - Disables the control and forces a `<button>`, overriding `href`.

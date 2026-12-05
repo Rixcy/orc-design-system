@@ -67,6 +67,7 @@ const stateStyles = `
  * `<orc-button>`, which it extends.
  *
  * @customElement orc-copy-button
+ * @csspart label
  * @attr {string} value - The text written to the clipboard.
  * @attr {"primary"|"ghost"} variant - Visual weight. Defaults to `primary`.
  * @attr {"default"|"compact"} size - Control density. Defaults to `default`.

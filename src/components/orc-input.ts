@@ -50,6 +50,9 @@ const TYPES = new Set([
  * label, or `aria-label` alone for a bare surface.
  *
  * @customElement orc-input
+ * @csspart label
+ * @csspart field
+ * @csspart input
  * @attr {string} label - Visible label text, wired to the input via for/id.
  * @attr {string} aria-label - Accessible name used when no visible label is set.
  * @attr {string} type - Native text-entry input type; anything else falls back to `text`.

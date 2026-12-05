@@ -196,6 +196,12 @@ const template = `
  * heading row, a close button, light-dismiss, and focus handling.
  *
  * @customElement orc-dialog
+ * @csspart dialog
+ * @csspart close
+ * @csspart header
+ * @csspart heading
+ * @csspart body
+ * @csspart footer
  * @attr {boolean} open - Reflects and controls visibility; setting it shows the modal.
  * @attr {string} heading - Heading text, also used as the dialog's accessible name.
  * @attr {string} label - Accessible name for a dialog with no visible heading.
