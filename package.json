@@ -42,7 +42,14 @@
       "import": "./dist/controller.js",
       "default": "./dist/controller.js"
     },
-    "./tokens.json": "./dist/tokens.json",
+    "./tokens.json": {
+      "types": "./dist/tokens.json.d.ts",
+      "default": "./dist/tokens.json"
+    },
+    "./tokens.dtcg.json": {
+      "types": "./dist/tokens.dtcg.json.d.ts",
+      "default": "./dist/tokens.dtcg.json"
+    },
     "./tokens.css": "./dist/tokens.css",
     "./components.css": "./dist/components.css",
     "./fonts.css": "./dist/fonts.css",
