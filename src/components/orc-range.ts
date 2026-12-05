@@ -10,6 +10,7 @@ const thumbFocus = `
   border-radius: 50%;
   outline: var(--orc-focus-ring, 1px solid #9dc76b);
   outline-offset: var(--orc-focus-offset, 3px);
+  box-shadow: 0 0 0 var(--orc-focus-offset, 3px) var(--orc-bg, Canvas);
 `;
 
 /**
@@ -60,6 +61,29 @@ export class OrcRange extends HTMLElementBase {
           height: 24px;
           accent-color: var(--orc-green, #9dc76b);
           cursor: pointer;
+        }
+        /* Styling a Firefox thumb opts the entire slider out of native paint.
+           Keep the track and fill identical when focus comes and goes. */
+        @supports selector(input::-moz-range-thumb) {
+          input { appearance: none; background: transparent; }
+          input::-moz-range-track, input::-moz-range-progress {
+            height: 6px;
+            border-radius: var(--orc-radius-pill, 999px);
+            background: var(--orc-control-border, #757d79);
+          }
+          input::-moz-range-progress, input::-moz-range-thumb {
+            background: var(--orc-green, #9dc76b);
+          }
+          input::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border: 0;
+            border-radius: 50%;
+          }
+          @media (forced-colors: active) {
+            input::-moz-range-track { border: 1px solid ButtonText; }
+            input::-moz-range-thumb { border: 2px solid ButtonText; }
+          }
         }
         @supports selector(input::-webkit-slider-thumb) or selector(input::-moz-range-thumb) {
           input:focus-visible { outline: none; }
