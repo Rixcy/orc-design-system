@@ -33,11 +33,11 @@ const template = `
 
     footer[hidden] { display: none; }
   </style>
-  <label></label>
-  <div class="field">
-    <textarea></textarea>
+  <label part="label"></label>
+  <div class="field" part="field">
+    <textarea part="input"></textarea>
     <p class="sr-only description" hidden></p>
-    <footer hidden><slot name="footer"></slot></footer>
+    <footer part="footer" hidden><slot name="footer"></slot></footer>
   </div>
 `;
 

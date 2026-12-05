@@ -90,6 +90,7 @@ export class OrcCopyButton extends OrcButton {
 
     const label = doc.createElement("span");
     label.className = "state-label";
+    label.setAttribute("part", "label");
     root.querySelector("button")?.append(label);
 
     const live = doc.createElement("span");

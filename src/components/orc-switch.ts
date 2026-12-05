@@ -136,10 +136,10 @@ const template = `
       }
     }
   </style>
-  <label>
-    <input type="checkbox" role="switch" />
-    <span class="track"><span class="thumb"></span></span>
-    <span class="text"></span>
+  <label part="control">
+    <input type="checkbox" part="input" role="switch" />
+    <span class="track" part="track"><span class="thumb" part="thumb"></span></span>
+    <span class="text" part="label"></span>
   </label>
   <p class="sr-only description" hidden></p>
 `;

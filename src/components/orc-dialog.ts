@@ -9,7 +9,7 @@ let instanceCount = 0;
 // chrome (header, close button, light-dismiss) on top.
 // Hoisted so syncCloseButton() can put it back after a no-close removal.
 const CLOSE_BUTTON = `
-  <button type="button" class="close" aria-label="Close">
+  <button type="button" class="close" part="close" aria-label="Close">
     <svg viewBox="0 0 16 16" aria-hidden="true">
       <path d="M3 3 L13 13 M13 3 L3 13" />
     </svg>
@@ -35,9 +35,10 @@ const template = `
          keeps it horizontally centred, inside the top layer. */
       margin: var(--orc-dialog-margin, auto);
       padding: 0;
-      border: 1px solid var(--orc-border, #3b4540);
-      border-radius: var(--orc-radius-md, 10px);
-      background: var(--orc-panel, #16181b);
+      border: var(--orc-dialog-border-width, 1px) solid var(--orc-dialog-border-color, var(--orc-border, #3b4540));
+      border-radius: var(--orc-dialog-radius, var(--orc-radius-md, 10px));
+      background: var(--orc-dialog-bg, var(--orc-panel, #16181b));
+      box-shadow: var(--orc-dialog-shadow, none);
       color: var(--orc-text, #c7cfca);
       overflow: hidden;
     }
@@ -179,14 +180,14 @@ const template = `
       }
     }
   </style>
-  <dialog>
-    <header>
-      <h2></h2>
+  <dialog part="dialog">
+    <header part="header">
+      <h2 part="heading"></h2>
       ${CLOSE_BUTTON}
     </header>
     <div class="description" hidden><slot name="description"></slot></div>
-    <div class="body"><slot></slot></div>
-    <footer hidden><slot name="footer"></slot></footer>
+    <div class="body" part="body"><slot></slot></div>
+    <footer part="footer" hidden><slot name="footer"></slot></footer>
   </dialog>
 `;
 

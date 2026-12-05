@@ -117,8 +117,8 @@ const template = `
       color: var(--orc-accent-text, #78a9c2);
     }
   </style>
-  <div class="callout">
-    <p class="heading" hidden></p>
+  <div class="callout" part="callout">
+    <p class="heading" part="heading" hidden></p>
     <slot></slot>
   </div>
 `;

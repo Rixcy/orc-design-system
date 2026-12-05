@@ -38,6 +38,8 @@ const template = `
       cursor: not-allowed;
     }
 
+    :host([context]) .trigger { display: none; }
+
     .trigger {
       display: inline-flex;
       align-items: center;
@@ -142,7 +144,7 @@ const template = `
     }
 
     ::slotted([role="menuitem"]),
-    ::slotted([role="menuitemradio"]) {
+    ::slotted(:is([role="menuitemradio"], [role="menuitemcheckbox"])) {
       box-sizing: border-box;
       display: flex;
       align-items: center;
@@ -165,29 +167,29 @@ const template = `
     }
 
     ::slotted([role="menuitem"]:hover),
-    ::slotted([role="menuitemradio"]:hover),
+    ::slotted(:is([role="menuitemradio"], [role="menuitemcheckbox"]):hover),
     ::slotted([role="menuitem"]:focus-visible),
-    ::slotted([role="menuitemradio"]:focus-visible) {
+    ::slotted(:is([role="menuitemradio"], [role="menuitemcheckbox"]):focus-visible) {
       background: var(--orc-button-hover, #272d28);
       color: var(--orc-heading, #eef1ee);
     }
 
     ::slotted([role="menuitem"]:focus-visible),
-    ::slotted([role="menuitemradio"]:focus-visible) {
+    ::slotted(:is([role="menuitemradio"], [role="menuitemcheckbox"]):focus-visible) {
       outline: var(--orc-focus-ring, 1px solid #9dc76b);
       outline-offset: -2px;
     }
 
-    ::slotted([role="menuitemradio"][aria-checked="true"]) {
+    ::slotted(:is([role="menuitemradio"], [role="menuitemcheckbox"])[aria-checked="true"]) {
       border-inline-start-color: var(--orc-green, #9dc76b);
       color: var(--orc-green-text, var(--orc-green, #9dc76b));
       font-weight: 600;
     }
 
     ::slotted([role="menuitem"][aria-disabled="true"]),
-    ::slotted([role="menuitemradio"][aria-disabled="true"]),
+    ::slotted(:is([role="menuitemradio"], [role="menuitemcheckbox"])[aria-disabled="true"]),
     ::slotted([role="menuitem"]:disabled),
-    ::slotted([role="menuitemradio"]:disabled) {
+    ::slotted(:is([role="menuitemradio"], [role="menuitemcheckbox"]):disabled) {
       opacity: 0.55;
       cursor: not-allowed;
     }
@@ -213,11 +215,11 @@ const template = `
     @media (forced-colors: active) {
       .trigger:focus-visible,
       ::slotted([role="menuitem"]:focus-visible),
-      ::slotted([role="menuitemradio"]:focus-visible) {
+      ::slotted(:is([role="menuitemradio"], [role="menuitemcheckbox"]):focus-visible) {
         outline-color: Highlight;
       }
 
-      ::slotted([role="menuitemradio"][aria-checked="true"]) {
+      ::slotted(:is([role="menuitemradio"], [role="menuitemcheckbox"])[aria-checked="true"]) {
         border-inline-start-color: Highlight;
       }
     }
@@ -241,6 +243,7 @@ const template = `
  * slotted `menuitem` and `menuitemradio` content.
  *
  * @customElement orc-menu
+ * @attr {boolean} context - Hide the trigger when opening with showAt().
  * @attr {boolean} open - Reflects and controls menu visibility.
  * @attr {string} label - Accessible name for the menu surface. Falls back to the trigger text.
  * @attr {string} trigger-label - Accessible name for an icon-only trigger.
@@ -267,6 +270,8 @@ export class OrcMenu extends HTMLElementBase {
 
   private readonly elementId = `orc-menu-${++instanceCount}`;
   private floatingLayer: FloatingLayerController | undefined;
+  private invoker?: HTMLElement;
+  private point?: { x: number; y: number };
   private pendingCloseReason: OrcMenuCloseReason = "attribute";
   private restoreFocusAfterClose = false;
 
@@ -353,18 +358,6 @@ export class OrcMenu extends HTMLElementBase {
   }
 
   connectedCallback(): void {
-    const trigger = this.trigger;
-    const menu = this.menu;
-    if (trigger && menu) {
-      this.floatingLayer = new FloatingLayerController({
-        anchor: trigger,
-        layer: menu,
-        onDismiss: (reason) => this.requestDismiss(reason),
-        returnFocus: (reason) => {
-          if (reason === "escape") trigger.focus();
-        },
-      });
-    }
     this.syncLabelling();
     this.syncDisabledState();
     this.syncItems();
@@ -374,6 +367,8 @@ export class OrcMenu extends HTMLElementBase {
   disconnectedCallback(): void {
     this.floatingLayer?.destroy();
     this.floatingLayer = undefined;
+    this.invoker = undefined;
+    this.point = undefined;
   }
 
   attributeChangedCallback(name: string): void {
@@ -415,6 +410,15 @@ export class OrcMenu extends HTMLElementBase {
     this.trigger?.focus(options);
   }
 
+  /** Open at viewport coordinates, or below the invoking control for a keyboard request. */
+  showAt(invoker: HTMLElement, point?: { x: number; y: number }): void {
+    if (this.disabled || !this.isConnected || !invoker.isConnected) return;
+    this.close();
+    this.invoker = invoker;
+    this.point = point;
+    this.show();
+  }
+
   show(focus: "first" | "last" = "first"): void {
     if (this.disabled || !this.isConnected) return;
     if (!this.open) {
@@ -447,11 +451,22 @@ export class OrcMenu extends HTMLElementBase {
     }
 
     if (this.open && !this.disabled && this.isConnected) {
-      if (menu.classList.contains("open")) {
-        if (this.floatingLayer?.isOpen) this.floatingLayer.update();
-        else this.floatingLayer?.open();
+      if (this.floatingLayer?.isOpen) {
+        this.floatingLayer.update();
         return;
       }
+      const anchor = this.invoker ?? trigger;
+      const point = this.point;
+      this.floatingLayer = new FloatingLayerController({
+        anchor,
+        layer: menu,
+        getAnchorRect: point ? () => ({ left: point.x, top: point.y, bottom: point.y }) : undefined,
+        gap: point ? 0 : undefined,
+        onDismiss: reason => this.requestDismiss(reason),
+        returnFocus: reason => {
+          if (reason === "escape") anchor.focus();
+        },
+      });
       menu.classList.add("open");
       trigger.setAttribute("aria-expanded", "true");
       menu.setAttribute("aria-hidden", "false");
@@ -465,6 +480,10 @@ export class OrcMenu extends HTMLElementBase {
     trigger.setAttribute("aria-expanded", "false");
     menu.setAttribute("aria-hidden", "true");
     this.floatingLayer?.close();
+    this.floatingLayer = undefined;
+    const returnTo = this.invoker ?? trigger;
+    this.invoker = undefined;
+    this.point = undefined;
     if (!wasOpen) return;
 
     const reason = this.pendingCloseReason;
@@ -475,7 +494,7 @@ export class OrcMenu extends HTMLElementBase {
         detail: { reason },
       }),
     );
-    if (this.restoreFocusAfterClose) trigger.focus();
+    if (this.restoreFocusAfterClose) returnTo.focus();
     this.restoreFocusAfterClose = false;
   }
 
@@ -511,7 +530,7 @@ export class OrcMenu extends HTMLElementBase {
   // inside another element's shadow root (orc-split-button forwards its
   // `menu` slot here) sees the same items a light-DOM consumer would.
   private items(): HTMLElement[] {
-    const selector = '[role="menuitem"], [role="menuitemradio"]';
+    const selector = '[role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]';
     const slot = this.shadowRoot?.querySelector<HTMLSlotElement>("slot:not([name])");
     const roots = slot ? slot.assignedElements({ flatten: true }) : [...this.children];
     return roots
@@ -537,7 +556,8 @@ export class OrcMenu extends HTMLElementBase {
         (node): node is HTMLElement =>
           node instanceof HTMLElement &&
           (node.getAttribute("role") === "menuitem" ||
-            node.getAttribute("role") === "menuitemradio"),
+            node.getAttribute("role") === "menuitemradio" ||
+            node.getAttribute("role") === "menuitemcheckbox"),
       );
   }
 

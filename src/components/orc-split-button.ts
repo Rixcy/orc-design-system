@@ -41,6 +41,21 @@ const template = `
       flex: none;
     }
 
+    :host(:not([variant="ghost"])) orc-menu {
+      margin-inline-start: var(--orc-split-button-overlap, -1px);
+    }
+
+    /* The primary and chevron can be disabled independently. Only fade
+       their common surface when both are disabled. */
+    :host([disabled]:has(> orc-button[disabled]:not([slot]))) {
+      --orc-button-disabled-opacity: 1;
+      opacity: 0.5;
+    }
+
+    :host([disabled]:has(> orc-button[disabled]:not([slot]))) orc-menu::part(trigger) {
+      opacity: 1;
+    }
+
     orc-menu::part(trigger) {
       position: relative;
       box-sizing: border-box;
@@ -109,7 +124,22 @@ const template = `
     }
 
     @media (forced-colors: active) {
-      orc-menu::part(trigger) {
+      :host(:not([variant="ghost"])) orc-menu {
+      margin-inline-start: var(--orc-split-button-overlap, -1px);
+    }
+
+    /* The primary and chevron can be disabled independently. Only fade
+       their common surface when both are disabled. */
+    :host([disabled]:has(> orc-button[disabled]:not([slot]))) {
+      --orc-button-disabled-opacity: 1;
+      opacity: 0.5;
+    }
+
+    :host([disabled]:has(> orc-button[disabled]:not([slot]))) orc-menu::part(trigger) {
+      opacity: 1;
+    }
+
+    orc-menu::part(trigger) {
         border-color: ButtonText;
       }
     }

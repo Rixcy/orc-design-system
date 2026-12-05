@@ -56,7 +56,7 @@ const template = `
       }
     }
   </style>
-  <div role="radiogroup"></div>
+  <div role="radiogroup" part="group"></div>
 `;
 
 interface Segment {
@@ -199,6 +199,7 @@ export class OrcSegmented extends HTMLElementBase {
         const button = document.createElement("button");
         button.type = "button";
         button.role = "radio";
+        button.setAttribute("part", "option");
         button.setAttribute("value", segment.value);
         button.setAttribute("aria-checked", String(index === this.activeIndex));
         button.tabIndex = index === this.activeIndex ? 0 : -1;

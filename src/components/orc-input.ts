@@ -27,9 +27,9 @@ const template = `
       padding-block: 0;
     }
   </style>
-  <label></label>
-  <div class="field">
-    <input />
+  <label part="label"></label>
+  <div class="field" part="field">
+    <input part="input" />
     <p class="sr-only description" hidden></p>
   </div>
 `;

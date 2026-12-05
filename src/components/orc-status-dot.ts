@@ -61,7 +61,7 @@ const template = `
       border: 0;
     }
   </style>
-  <span class="dot" aria-hidden="true"></span>
+  <span class="dot" part="dot" aria-hidden="true"></span>
   <span class="sr-only"></span>
 `;
 
