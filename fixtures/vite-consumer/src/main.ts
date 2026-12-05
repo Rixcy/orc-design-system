@@ -4,6 +4,7 @@ import "@orc-tools/orc-design-system/fonts.css";
 import iconUrl from "@orc-tools/orc-design-system/assets/orc-icon.svg";
 import logoUrl from "@orc-tools/orc-design-system/assets/orc-logo.svg";
 import tokens from "@orc-tools/orc-design-system/tokens.json";
+import dtcgTokens from "@orc-tools/orc-design-system/tokens.dtcg.json";
 import { createThemeController } from "@orc-tools/orc-design-system/controller";
 import { defineOrcElements } from "@orc-tools/orc-design-system/define";
 
@@ -66,5 +67,10 @@ const controller = createThemeController({
   themeColor: { light: tokens.day.bg, dark: tokens.night.bg },
   announce: true,
 });
+
+document.documentElement.dataset.dtcgSchema = dtcgTokens.$schema;
+if (dtcgTokens.color.day.bg.$value.hex !== tokens.day.bg) {
+  throw new Error("DTCG day.bg hex does not match legacy tokens.json.");
+}
 
 if (import.meta.hot) import.meta.hot.dispose(() => controller.dispose());
