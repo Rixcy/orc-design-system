@@ -114,6 +114,17 @@ it("pauses the remaining delay while focused or hovered and cleans up on disconn
   pinned.dismiss();
 });
 
+it("targets the range thumb for keyboard focus in each engine", () => {
+  const range = document.body.appendChild(document.createElement("orc-range"));
+  const css = range.shadowRoot!.querySelector("style")!.textContent!;
+  for (const thumb of ["::-webkit-slider-thumb", "::-moz-range-thumb"]) {
+    const rule = css.split("input:focus-visible" + thumb + " {")[1]?.split("}")[0];
+    expect(rule).toContain("var(--orc-focus-ring");
+    expect(rule).toContain("border-radius: 50%");
+  }
+  expect(css).toContain("forced-colors: active");
+});
+
 it("submits, disables and resets a range, emitting a single change at commit", async () => {
   const form = document.body.appendChild(document.createElement("form"));
   form.innerHTML = '<orc-range label="Volume" name="gain" min="0" max="10" step="2" value="4"></orc-range>';
