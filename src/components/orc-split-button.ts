@@ -47,12 +47,12 @@ const template = `
 
     /* The primary and chevron can be disabled independently. Only fade
        their common surface when both are disabled. */
-    :host([disabled]:has(> orc-button[disabled]:not([slot]))) {
+    :host([disabled][data-primary-disabled]) {
       --orc-button-disabled-opacity: 1;
       opacity: 0.5;
     }
 
-    :host([disabled]:has(> orc-button[disabled]:not([slot]))) orc-menu::part(trigger) {
+    :host([disabled][data-primary-disabled]) orc-menu::part(trigger) {
       opacity: 1;
     }
 
@@ -124,22 +124,7 @@ const template = `
     }
 
     @media (forced-colors: active) {
-      :host(:not([variant="ghost"])) orc-menu {
-      margin-inline-start: var(--orc-split-button-overlap, -1px);
-    }
-
-    /* The primary and chevron can be disabled independently. Only fade
-       their common surface when both are disabled. */
-    :host([disabled]:has(> orc-button[disabled]:not([slot]))) {
-      --orc-button-disabled-opacity: 1;
-      opacity: 0.5;
-    }
-
-    :host([disabled]:has(> orc-button[disabled]:not([slot]))) orc-menu::part(trigger) {
-      opacity: 1;
-    }
-
-    orc-menu::part(trigger) {
+      orc-menu::part(trigger) {
         border-color: ButtonText;
       }
     }
@@ -174,6 +159,7 @@ const template = `
  * @fires open - Fired after the menu opens.
  * @fires close - Fired after close with an `OrcMenuCloseDetail` reason.
  * @fires cancel - Cancelable; fired before Escape, outside-pointer, or scroll dismissal.
+ * @cssprop [--orc-split-button-overlap=-1px] - Join adjustment for filled buttons.
  * @cssprop [--orc-split-button-radius] - Outer corner radius shared by both halves.
  *   Defaults to `--orc-radius-md`.
  * @cssprop [--orc-split-button-fill] - Chevron fill for the `primary` variant.
@@ -229,8 +215,23 @@ export class OrcSplitButton extends HTMLElementBase {
     menu?.addEventListener("cancel", this.onMenuCancel);
   }
 
+  // A shadow selector cannot inspect the disabled state of the slotted primary.
+  private readonly syncPrimary = (): void => {
+    const primary = this.querySelector(":scope > orc-button:not([slot])");
+    this.toggleAttribute("data-primary-disabled", !!primary?.hasAttribute("disabled"));
+  };
+  private readonly observer = new MutationObserver(this.syncPrimary);
+
   connectedCallback(): void {
     this.syncAttributes();
+    this.syncPrimary();
+    this.observer.observe(this, {
+      childList: true, subtree: true, attributes: true, attributeFilter: ["disabled", "slot"],
+    });
+  }
+
+  disconnectedCallback(): void {
+    this.observer.disconnect();
   }
 
   attributeChangedCallback(): void {
