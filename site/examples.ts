@@ -19,7 +19,7 @@ ${modePicker}
   placeholder="Describe the change…">
   <span slot="footer">
     <orc-status-dot tone="green"
-      label="Ready"></orc-status-dot> Ready
+      aria-hidden="true"></orc-status-dot> Ready
   </span>
   <orc-button slot="footer" size="compact">
     Send
@@ -60,7 +60,7 @@ export const examples = {
 <orc-checkbox label="Select all rows" indeterminate></orc-checkbox>
 <orc-checkbox label="Requires admin" disabled></orc-checkbox>`,
   segmented: modePicker,
-  "status-dot": '<orc-status-dot tone="green" pulse label="Build passing"></orc-status-dot> Build passing',
+  "status-dot": '<orc-status-dot tone="green" pulse aria-hidden="true"></orc-status-dot> Build passing',
   chip: `<orc-chip variant="green" dot>done</orc-chip>
 <orc-chip variant="orange" dot>gate</orc-chip>
 <orc-chip variant="accent" dot>working</orc-chip>
@@ -100,7 +100,7 @@ export const groups: Record<string, Example[]> = {
   Structure: ["navbar", "logomark", "theme-toggle", "tabs", "menu", "dialog"],
 };
 
-export function mountRun(stage: HTMLElement) {
+export function mountRun(stage: HTMLElement, onAnnounce?: (message: string) => void) {
   stage.innerHTML = runMarkup;
   const task = stage.querySelector("orc-textarea")!;
   const send = task.querySelector("orc-button")!;
@@ -118,8 +118,9 @@ export function mountRun(stage: HTMLElement) {
     status.textContent = "Sent locally";
   });
   cancel.addEventListener("click", () => {
-    mountRun(stage);
+    mountRun(stage, onAnnounce);
     stage.querySelector("orc-input")!.focus();
+    onAnnounce?.("Demo reset");
   });
   start.addEventListener("click", () => {
     stage.querySelector("orc-stepper")!.setAttribute("current", "Build");
