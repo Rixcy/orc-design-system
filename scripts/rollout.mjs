@@ -12,7 +12,14 @@ const openPr = args.includes("--pr");
 const only = args.filter((arg) => !arg.startsWith("--"));
 
 const version = JSON.parse(await readFile(resolve(root, "package.json"), "utf8")).version;
-const consumers = JSON.parse(await readFile(resolve(root, "consumers.json"), "utf8"))
+const consumersPath = resolve(root, "consumers.json");
+if (!existsSync(consumersPath)) {
+  console.error(
+    'No local consumers.json found (gitignored). Create one listing sibling repo paths, e.g. ["../my-app"].'
+  );
+  process.exit(1);
+}
+const consumers = JSON.parse(await readFile(consumersPath, "utf8"))
   .map((path) => resolve(root, path))
   .filter((path) => only.length === 0 || only.some((name) => path.endsWith(name)));
 

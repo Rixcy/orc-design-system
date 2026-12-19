@@ -227,8 +227,9 @@ Mechanical changes are applied; anything that is a design decision is reported
 for you to settle. A new breaking release needs a matching
 `migrations/<version>-<slug>.mjs`.
 
-To move every consumer at once, list them in `consumers.json` and run from this
-repo:
+To move multiple local consumers at once, create a local gitignored
+`consumers.json` (an array of relative paths, e.g. `["../my-app"]`) and run
+from this repo:
 
 ```bash
 bun run rollout --dry-run     # per-project report, no writes

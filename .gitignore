@@ -11,6 +11,7 @@ fixtures/vite-consumer/dist/
 fixtures/vite-consumer/public/orc-preflight.js
 *.log
 .DS_Store
+consumers.json
 site-dist/
 fixtures/vite-consumer/bun.lock
 
